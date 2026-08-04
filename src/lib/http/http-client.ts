@@ -137,7 +137,7 @@ export const createHttpClient = ({
 
 export type HttpClient = ReturnType<typeof createHttpClient>
 
-export const studydeskApiHttpClient = createHttpClient({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:3010',
+export const crmApiHttpClient = createHttpClient({
+  baseURL: import.meta.env.VITE_CRM_API_URL,
   withCredentials: true,
 })

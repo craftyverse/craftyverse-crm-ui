@@ -19,4 +19,4 @@ Add source SVGs to `extras/icons`, then regenerate the sprite and typed icon nam
 pnpm build:icons
 ```
 
-Render generated icons with `CvIcon` inside `IconProvider`.
+Render generated icons with `CrmIcon` inside `IconProvider`.

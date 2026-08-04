@@ -1,4 +1,4 @@
-export { CvCircularProgress } from '@/components/elements/CvCircularProgress'
-export type { CvCircularProgressProps, CvCircularProgressVariant } from '@/components/elements/CvCircularProgress'
-export { CvErrorMessage } from '@/components/elements/CvErrorMessage'
-export { CvIcon, type IconSize } from '@/components/elements/CvIcon'
+export { CrmCircularProgress } from '@/components/elements/CrmCircularProgress'
+export type { CrmCircularProgressProps, CrmCircularProgressVariant } from '@/components/elements/CrmCircularProgress'
+export { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
+export { CrmIcon, type IconSize } from '@/components/elements/CrmIcon'

@@ -1,7 +1,7 @@
 export {
   HttpClientError,
   createHttpClient,
-  studydeskApiHttpClient,
+  crmApiHttpClient,
   type HttpClient,
   type HttpClientOptions,
   type HttpClientRequestOptions,

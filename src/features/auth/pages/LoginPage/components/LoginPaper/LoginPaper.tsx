@@ -1,5 +1,5 @@
-import { CvFormField, CvSmartForm } from '@/components/controls'
-import { CvErrorMessage } from '@/components/elements'
+import { CrmFormField, CrmSmartForm } from '@/components/controls'
+import { CrmErrorMessage } from '@/components/elements'
 import { AuthSubmitButton } from '@/features/auth/components/AuthSubmitButton'
 import { OnboardingPaper } from '@/features/auth/components/OnboardingPaper'
 import { OnboardingPaperHeading } from '@/features/auth/components/OnboardingPaperHeading'
@@ -64,12 +64,12 @@ export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit, errorMsg }) =>
         />
       }
     >
-      <CvSmartForm<LoginFormValues, void>
+      <CrmSmartForm<LoginFormValues, void>
         methods={methods}
         statusMessages={loginStatusMessages}
         submitRequest={onSubmit}
       >
-        <CvFormField
+        <CrmFormField
           control={methods.control}
           name={'email'}
           variant='text'
@@ -80,7 +80,7 @@ export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit, errorMsg }) =>
             variant: 'filled',
           }}
         />
-        <CvFormField
+        <CrmFormField
           control={methods.control}
           fullWidth
           name={'password'}
@@ -94,9 +94,9 @@ export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit, errorMsg }) =>
         />
         <div className={styles.submitButton}>
           <AuthSubmitButton isLoading={methods.formState.isSubmitting}>Login</AuthSubmitButton>
-          {submitErrorMessage && <CvErrorMessage id='login-submit-error'>{submitErrorMessage}</CvErrorMessage>}
+          {submitErrorMessage && <CrmErrorMessage id='login-submit-error'>{submitErrorMessage}</CrmErrorMessage>}
         </div>
-      </CvSmartForm>
+      </CrmSmartForm>
     </OnboardingPaper>
   )
 }

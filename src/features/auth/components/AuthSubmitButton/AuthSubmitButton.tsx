@@ -1,5 +1,5 @@
-import { CvButton } from '@/components/controls'
-import { CvIcon } from '@/components/elements'
+import { CrmButton } from '@/components/controls'
+import { CrmIcon } from '@/components/elements'
 import styles from '@/features/auth/components/AuthSubmitButton/AuthSubmitButton.module.scss'
 import React, { type ReactNode } from 'react'
 
@@ -10,7 +10,7 @@ interface AuthSubmitButtonProps {
 
 export const AuthSubmitButton: React.FC<AuthSubmitButtonProps> = ({ children = 'Continue', isLoading }) => {
   return (
-    <CvButton
+    <CrmButton
       className={styles.submitCta}
       type={'submit'}
       variant='filled'
@@ -20,7 +20,7 @@ export const AuthSubmitButton: React.FC<AuthSubmitButtonProps> = ({ children = '
       fullWidth
     >
       <span>{children}</span>
-      <CvIcon name='arrow-right' size='medium' color='var(--color-greyscale-0)' />
-    </CvButton>
+      <CrmIcon name='arrow-right' size='medium' color='var(--color-greyscale-0)' />
+    </CrmButton>
   )
 }

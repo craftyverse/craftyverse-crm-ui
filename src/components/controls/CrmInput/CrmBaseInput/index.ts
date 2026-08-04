@@ -1,0 +1,1 @@
+export { CrmBaseInput } from './CrmBaseInput'

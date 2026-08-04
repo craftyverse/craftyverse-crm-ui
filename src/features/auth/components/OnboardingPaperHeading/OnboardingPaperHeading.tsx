@@ -1,4 +1,4 @@
-import { CvIcon } from '@/components/elements'
+import { CrmIcon } from '@/components/elements'
 import styles from '@/features/auth/components/OnboardingPaperHeading/OnboardingPaperHeading.module.scss'
 import type { IconName } from '@/IconName'
 import React from 'react'
@@ -18,7 +18,7 @@ interface TopCtaProps {
 export const TopCta: React.FC<TopCtaProps> = ({ onClick }) => {
   return (
     <div className={styles.topCtaContainer} onClick={onClick}>
-      <CvIcon name='arrow-left' size={'medium'} color='#a0aec0' />
+      <CrmIcon name='arrow-left' size={'medium'} color='#a0aec0' />
       <span>Back</span>
     </div>
   )
@@ -35,7 +35,7 @@ export const OnboardingPaperHeading: React.FC<OnboardingPaperHeadingProps> = ({
     <div className={styles.container}>
       {onBackClick && <TopCta onClick={onBackClick} />}
       <div className={styles.iconWrapper}>
-        <CvIcon name={icon} size='xlarge' color='var(--color-primary-400)' />
+        <CrmIcon name={icon} size='xlarge' color='var(--color-primary-400)' />
       </div>
       <div className={styles.contents}>
         <h4>{title}</h4>
