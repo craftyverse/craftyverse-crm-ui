@@ -1,0 +1,1 @@
+export { OnboardingPaper } from './OnboardingPaper'

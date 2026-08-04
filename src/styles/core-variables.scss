@@ -1,0 +1,179 @@
+:root {
+  --font-primary: 'Inter', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+
+  /* Spacings */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+
+  /* Border Radius */
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+
+  /* Headings */
+  --font-h1-size: 60px;
+  --font-h1-line-height: 72px;
+  --font-h1-letter-spacing: 0;
+  --font-h1-weight: bold;
+
+  --font-h2-size: 48px;
+  --font-h2-line-height: 56px;
+  --font-h2-letter-spacing: 0;
+  --font-h2-weight: bold;
+
+  --font-h3-size: 40px;
+  --font-h3-line-height: 48px;
+  --font-h3-letter-spacing: 0;
+  --font-h3-weight: bold;
+
+  --font-h4-size: 36px;
+  --font-h4-line-height: 38px;
+  --font-h4-letter-spacing: 0.1px;
+  --font-h4-weight: 700;
+
+  --font-h5-size: 24px;
+  --font-h5-line-height: 28px;
+  --font-h5-letter-spacing: 0.1px;
+  --font-h5-weight: bold;
+
+  --font-h6-size: 20px;
+  --font-h6-line-height: 24px;
+  --font-h6-letter-spacing: 0.1px;
+  --font-h6-weight: bold;
+
+  /* Body */
+  --font-body-large-size: 20px;
+  --font-body-large-line-height: 24px;
+  --font-body-large-letter-spacing: 0.1px;
+  --font-body-large-weight: 400;
+
+  --font-body-large-bold-size: 20px;
+  --font-body-large-bold-line-height: 24px;
+  --font-body-large-bold-letter-spacing: 0.1px;
+  --font-body-large-bold-weight: 600;
+
+  --font-body-default-size: 16px;
+  --font-body-default-line-height: 20px;
+  --font-body-default-letter-spacing: 0.1px;
+  --font-body-default-weight: 400;
+
+  --font-body-default-bold-size: 16px;
+  --font-body-default-bold-line-height: 20px;
+  --font-body-default-bold-letter-spacing: 0.1px;
+  --font-body-default-bold-weight: 600;
+
+  --font-body-small-size: 14px;
+  --font-body-small-line-height: 18px;
+  --font-body-small-letter-spacing: 0;
+  --font-body-small-weight: 400;
+
+  --font-body-small-bold-size: 14px;
+  --font-body-small-bold-line-height: 18px;
+  --font-body-small-bold-letter-spacing: 0;
+  --font-body-small-bold-weight: 600;
+
+  --font-body-large-hyperlink-size: 18px;
+  --font-body-large-hyperlink-line-height: 24px;
+  --font-body-large-hyperlink-letter-spacing: 0.1px;
+  --font-body-large-hyperlink-weight: 400;
+
+  --font-default-hyperlink-bold-size: 16px;
+  --font-default-hyperlink-bold-line-height: 20px;
+  --font-default-hyperlink-bold-letter-spacing: 0.1px;
+  --font-default-hyperlink-bold-weight: 400;
+
+  --font-body-hyperlink-small-size: 14px;
+  --font-body-hyperlink-small-line-height: 18px;
+  --font-body-hyperlink-small-letter-spacing: 0;
+  --font-body-hyperlink-small-weight: 400;
+
+  --font-body-XtraSmall-size: 12px;
+  --font-body-XtraSmall-line-height: 16px;
+  --font-body-XtraSmall-letter-spacing: 0;
+  --font-body-XtraSmall-weight: 400;
+
+  --font-body-XtraSmall-bold-size: 12px;
+  --font-body-XtraSmall-bold-line-height: 16px;
+  --font-body-XtraSmall-bold-letter-spacing: 0;
+  --font-body-XtraSmall-bold-weight: 600;
+
+  /* PRIMARY colors */
+  --color-primary-25: #fffafa;
+  --color-primary-50: #fef6f5;
+  --color-primary-100: #fce1db;
+  --color-primary-200: #f9c3b8;
+  --color-primary-300: #f7a594;
+  --color-primary-400: #f48771;
+  --color-primary-500: #b76555;
+  --color-primary-600: #7a4439;
+
+  /* GREYSCALE colors */
+  --color-greyscale-0: #ffffff;
+  --color-greyscale-50: #fafafa;
+  --color-greyscale-100: #f7fafc;
+  --color-greyscale-200: #edf2f7;
+  --color-greyscale-300: #e2e8f0;
+  --color-greyscale-400: #cbd5e0;
+  --color-greyscale-500: #a0aec0;
+  --color-greyscale-600: #718096;
+  --color-greyscale-700: #4a5568;
+  --color-greyscale-800: #2d3748;
+  --color-greyscale-900: #1a202c;
+
+  /* Danger */
+  --color-danger-100: #fff1f1;
+  --color-danger-200: #ffd6d6;
+  --color-danger-300: #fea6a6;
+  --color-danger-400: #fd8888;
+  --color-danger-500: #fd6a6a;
+  --color-danger-600: #ca5555;
+  --color-danger-700: #984040;
+  --color-danger-800: #652a2a;
+  --color-danger-900: #3f1b1b;
+
+  /* Warning */
+  --color-warning-100: #fffbeb;
+  --color-warning-200: #fef3c7;
+  --color-warning-300: #fde68a;
+  --color-warning-400: #fcd34d;
+  --color-warning-500: #fbbf24;
+  --color-warning-600: #f59e0b;
+  --color-warning-700: #d97706;
+  --color-warning-800: #b45309;
+  --color-warning-900: #92400e;
+
+  /* Info */
+  --color-info-100: #eff6ff;
+  --color-info-200: #dbeafe;
+  --color-info-300: #bfdbfe;
+  --color-info-400: #93c5fd;
+  --color-info-500: #60a5fa;
+  --color-info-600: #3b82f6;
+  --color-info-700: #2563eb;
+  --color-info-800: #1d4ed8;
+  --color-info-900: #1e40af;
+
+  /* Success */
+  --color-success-100: #f3fbf7;
+  --color-success-200: #e7f6ee;
+  --color-success-300: #c2e8d5;
+  --color-success-400: #9ddabd;
+  --color-success-500: #6dc79b;
+  --color-success-600: #3cb57a;
+  --color-success-700: #0ba259;
+  --color-success-800: #098247;
+  --color-success-900: #076135;
+}

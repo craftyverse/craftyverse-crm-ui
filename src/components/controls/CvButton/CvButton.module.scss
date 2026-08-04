@@ -1,0 +1,83 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-8);
+  border-radius: var(--radius-12);
+  position: relative;
+  overflow: hidden;
+  width: 205px;
+  transition:
+    background-color 160ms ease-in,
+    border-color 160ms ease-in,
+    color 160ms ease-in;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.content {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-8);
+  position: relative;
+  z-index: 1;
+}
+
+.loadingIndicator {
+  color: currentColor;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  pointer-events: none;
+}
+
+.small {
+  height: 36px;
+}
+
+.medium {
+  height: 40px;
+}
+
+.large {
+  height: 48px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.filled {
+  background-color: var(--color-primary-400);
+  color: var(--color-greyscale-0);
+
+  &:hover {
+    background-color: var(--color-primary-300);
+  }
+}
+
+.outlined {
+  background: var(--color-greyscale-0);
+  color: var(--color-primary-400);
+  border: 1px solid var(--color-primary-400);
+
+  &:hover {
+    border-color: var(--color-primary-300);
+  }
+}
+
+.disabled {
+  background-color: var(--color-primary-200);
+  cursor: not-allowed;
+
+  &:hover {
+    background-color: var(--color-primary-200);
+    border-color: transparent;
+  }
+}

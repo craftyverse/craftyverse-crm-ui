@@ -1,0 +1,14 @@
+.onboardingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  width: 100%;
+  padding: var(--spacing-32);
+  overflow-y: auto;
+  background: linear-gradient(125deg, #fef6f5 0%, #fff1f0 40%, #fdece8 80%, #fad5cd 100%), #fff;
+
+  @media (max-height: 760px) {
+    align-items: flex-start;
+  }
+}

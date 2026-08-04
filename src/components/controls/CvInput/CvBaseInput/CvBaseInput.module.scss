@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  span {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .inputContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-8);
+    height: 56px;
+    border-radius: var(--radius-12);
+    padding: var(--spacing-16);
+    background-color: var(--color-greyscale-0);
+    border: 1.2px solid transparent;
+    transition: border-color 70ms ease-in-out;
+
+    &:focus-within {
+      border-color: var(--color-primary-400);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      background-color: transparent;
+
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-text-fill-color: inherit;
+        box-shadow: 0 0 0 1000px var(--color-greyscale-50) inset;
+        transition: background-color 9999s ease-out;
+      }
+
+      &::placeholder {
+        color: var(--color-greyscale-500);
+        font-size: 16px;
+      }
+    }
+  }
+
+  .filled {
+    background-color: var(--color-greyscale-50);
+  }
+}
