@@ -19,7 +19,7 @@ export const LoginPage: React.FC = () => {
       setResponseError('Please check your email or password')
     }
 
-    navigate('/dashboard')
+    navigate('/overview')
   }
 
   return <LoginPaper onSubmit={handleSubmit} errorMsg={responseError} />

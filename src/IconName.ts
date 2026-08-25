@@ -9,13 +9,22 @@ export type IconName =
   | 'alert-square-rounded'
   | 'arrow-left'
   | 'arrow-right'
+  | 'book'
+  | 'building'
   | 'check'
+  | 'chevron-down'
+  | 'chevron-up'
   | 'clock'
   | 'email-open'
   | 'email-primary'
   | 'eye-off'
   | 'eye'
+  | 'layout-grid'
+  | 'plug-connected'
+  | 'question-circle-outlined'
+  | 'receipt'
   | 'repeat'
+  | 'settings'
   | 'shield'
   | 'square-rounded-check'
   | 'user-primary'
@@ -26,13 +35,22 @@ export const IconNames: readonly IconName[] = [
   'alert-square-rounded',
   'arrow-left',
   'arrow-right',
+  'book',
+  'building',
   'check',
+  'chevron-down',
+  'chevron-up',
   'clock',
   'email-open',
   'email-primary',
   'eye-off',
   'eye',
+  'layout-grid',
+  'plug-connected',
+  'question-circle-outlined',
+  'receipt',
   'repeat',
+  'settings',
   'shield',
   'square-rounded-check',
   'user-primary',
