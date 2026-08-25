@@ -1,5 +1,5 @@
+import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRoutes'
 import { AuthRoutes } from '@/features/auth/AuthRoutes'
-import { DashboardRoutes } from '@/features/dashboard/DashboardRoutes'
 import { IconProvider } from '@/providers'
 import { BrowserRouter } from 'react-router'
 
@@ -8,7 +8,7 @@ function App() {
     <IconProvider>
       <BrowserRouter>
         <AuthRoutes />
-        <DashboardRoutes />
+        <AdminDashboardRoutes />
       </BrowserRouter>
     </IconProvider>
   )

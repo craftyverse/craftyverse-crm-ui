@@ -1,0 +1,30 @@
+.crmSidebarGroupContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+
+  .groupContents {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    cursor: pointer;
+    border-radius: var(--radius-8);
+    padding: var(--spacing-12);
+
+    .leftContent {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+    }
+  }
+
+  .groupItemContents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    padding-left: var(--spacing-32);
+
+  }
+}
