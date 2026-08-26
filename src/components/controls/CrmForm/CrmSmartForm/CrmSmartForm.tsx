@@ -1,5 +1,4 @@
 import { CrmBaseForm, type CrmBaseFormProps } from '@/components/controls/CrmForm/CrmBaseForm'
-import { HttpClientError } from '@/lib/http'
 import type { FieldValues, SubmitHandler, UseFormReturn } from 'react-hook-form'
 
 type CrmSmartFormProps<TValues extends FieldValues, TResponse> = {
@@ -12,8 +11,8 @@ type CrmSmartFormProps<TValues extends FieldValues, TResponse> = {
   /** Called after `submitRequest` resolves successfully. */
   onSubmitSuccess?: (response: TResponse) => void
 
-  /** Called when `submitRequest` rejects with an `HttpClientError`. */
-  onSubmitError?: (error: HttpClientError) => void
+  /** Called when `submitRequest` rejects. */
+  onSubmitError?: (error: unknown) => void
 
   /**
    * Maps HTTP status codes to user-facing submission messages.
@@ -37,14 +36,8 @@ export const CrmSmartForm = <TValues extends FieldValues, TResponse>({
       const response = await submitRequest(values)
       onSubmitSuccess?.(response)
     } catch (error) {
-      if (!(error instanceof HttpClientError)) {
-        throw error
-      }
-
-      const message =
-        (error.status !== undefined ? statusMessages?.[error.status] : undefined) ??
-        statusMessages?.unknown ??
-        error.message
+      const status = (error as { status?: unknown }).status
+      const message = statusMessages?.[typeof status === 'number' ? status : 'unknown'] ?? 'Request failed'
 
       methods.setError('root.submit', {
         type: 'server',

@@ -14,7 +14,6 @@ export type LoginFormValues = {
 
 interface LoginPaperProps {
   onSubmit: (values: LoginFormValues) => Promise<void>
-  errorMsg?: string
 }
 
 const loginRules = {
@@ -44,7 +43,7 @@ const loginStatusMessages = {
   unknown: 'Unable to login! Please check your email or password',
 }
 
-export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit, errorMsg }) => {
+export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit }) => {
   const methods = useForm<LoginFormValues>({
     defaultValues: {
       email: '',
@@ -52,7 +51,7 @@ export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit, errorMsg }) =>
     },
     mode: 'onBlur',
   })
-  const submitErrorMessage = errorMsg || methods.formState.errors.root?.submit?.message
+  const submitErrorMessage = methods.formState.errors.root?.submit?.message
 
   return (
     <OnboardingPaper

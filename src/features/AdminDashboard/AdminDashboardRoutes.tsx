@@ -1,12 +1,13 @@
 import { AdminDashboardPage } from '@/features/AdminDashboard/pages'
 import { Route, Routes } from 'react-router'
-import { AdminDashboardNav } from './components/AdminDashboardNav/AdminDashboardNav'
+import { AdminDashboardLayout } from './layout/AdminDashboardLayout/AdminDashboardLayout'
 
 export const AdminDashboardRoutes = () => {
   return (
     <Routes>
-      <Route element={<AdminDashboardNav />}>
+      <Route element={<AdminDashboardLayout />}>
         <Route path='/overview' element={<AdminDashboardPage />} />
+        <Route path='/institutions' element={<>hiii</>} />
       </Route>
     </Routes>
   )
