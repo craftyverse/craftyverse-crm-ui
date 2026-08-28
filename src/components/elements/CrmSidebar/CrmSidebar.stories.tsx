@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { MemoryRouter } from 'react-router'
 
-import { IconProvider } from '@/providers'
 import { CrmSidebar } from './CrmSidebar'
 import type { CrmSidebarGroupConfig, CrmSidebarItemConfig, CrmSidebarSectionConfig } from './CrmSidebar.type'
 
@@ -119,17 +117,11 @@ const fullSidebarSections = [
 const meta = {
   title: 'Components/Elements/CrmSidebar',
   component: CrmSidebar,
-  decorators: [
-    (Story) => (
-      <MemoryRouter initialEntries={['/dashboard']}>
-        <IconProvider>
-          <Story />
-        </IconProvider>
-      </MemoryRouter>
-    ),
-  ],
   parameters: {
     layout: 'fullscreen',
+    router: {
+      initialEntries: ['/dashboard'],
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof CrmSidebar>

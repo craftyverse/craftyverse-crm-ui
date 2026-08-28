@@ -16,13 +16,8 @@
     "test:coverage": "vitest run --coverage --reporter=verbose"
   },
   "dependencies": {
-<<<<<<< Updated upstream
-    "@craftyverse/types": "^0.1.40",
-    "axios": "^1.18.0",
-=======
     "@craftyverse/types": "^0.1.48",
     "@reduxjs/toolkit": "^2.12.0",
->>>>>>> Stashed changes
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "react": "^19.2.8",

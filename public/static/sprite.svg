@@ -37,6 +37,9 @@
   <symbol viewBox="0 0 24 24" fill="none" id="chevron-down">
 <path d="M6 9L12 15L18 9" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
 </symbol>
+  <symbol viewBox="0 0 24 24" fill="none" id="chevron-right">
+<path d="M9 6L15 12L9 18" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</symbol>
   <symbol viewBox="0 0 24 24" fill="none" id="chevron-up">
 <path d="M6 15L12 9L18 15" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
 </symbol>

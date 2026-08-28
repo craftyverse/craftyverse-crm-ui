@@ -13,6 +13,7 @@ export type IconName =
   | 'building'
   | 'check'
   | 'chevron-down'
+  | 'chevron-right'
   | 'chevron-up'
   | 'clock'
   | 'email-open'
@@ -39,6 +40,7 @@ export const IconNames: readonly IconName[] = [
   'building',
   'check',
   'chevron-down',
+  'chevron-right',
   'chevron-up',
   'clock',
   'email-open',
