@@ -11,11 +11,18 @@
     "build-storybook": "storybook build",
     "lint": "eslint .",
     "code:format": "prettier --write \"**/*.{ts,tsx,js,jsx,css,scss,md,mdx}\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run --reporter=verbose",
+    "test:coverage": "vitest run --coverage --reporter=verbose"
   },
   "dependencies": {
+<<<<<<< Updated upstream
     "@craftyverse/types": "^0.1.40",
     "axios": "^1.18.0",
+=======
+    "@craftyverse/types": "^0.1.48",
+    "@reduxjs/toolkit": "^2.12.0",
+>>>>>>> Stashed changes
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "react": "^19.2.8",
@@ -27,15 +34,19 @@
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "^10.5.10",
     "@storybook/react-vite": "^10.5.10",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
+    "@vitest/coverage-v8": "^4.1.10",
     "eslint": "^10.8.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "glob": "^13.0.6",
     "globals": "^17.7.0",
+    "jsdom": "29.1.1",
     "node-html-parser": "^7.1.0",
     "prettier": "^3.8.4",
     "prettier-plugin-organize-imports": "^4.3.0",
@@ -44,6 +55,7 @@
     "tsx": "^4.22.4",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.65.0",
-    "vite": "^8.2.0"
+    "vite": "^8.2.0",
+    "vitest": "4.1.10"
   }
 }
