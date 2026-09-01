@@ -1,5 +1,5 @@
-import styles from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb.module.scss'
 import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'
+import styles from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb.module.scss'
 import { TestIconProvider } from '@/test/icons'
 import { render, screen, within } from '@testing-library/react'
 import type { ComponentProps, ReactElement } from 'react'

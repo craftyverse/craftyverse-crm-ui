@@ -1,6 +1,6 @@
 import { CrmSidebarGroup } from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup'
-import { createSidebarGroup, createSidebarItem } from '@/test/fixtures'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
+import { createSidebarGroup, createSidebarItem } from '@/test/fixtures'
 import { describe, expect, it } from 'vitest'
 
 const reportsGroup = createSidebarGroup({

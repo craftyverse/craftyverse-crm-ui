@@ -1,7 +1,7 @@
 .container {
   display: flex;
   align-items: center;
-  gap:  var(--spacing-16);
+  gap: var(--spacing-16);
 
   .profile {
     display: flex;
@@ -11,7 +11,7 @@
     height: 48px;
     background-color: var(--color-primary-300);
     border-radius: 99px;
-    color: var(--color-greyscale-0)
+    color: var(--color-greyscale-0);
   }
 
   .profileContents {

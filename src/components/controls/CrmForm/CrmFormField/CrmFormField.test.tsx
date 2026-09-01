@@ -1,6 +1,6 @@
 import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField/CrmFormField'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'
 
 type FormValues = {
@@ -52,14 +52,15 @@ const PasswordFieldHarness = ({ fullWidth }: { fullWidth?: boolean }) => {
 }
 
 const NumberFieldHarness = () => {
-  const methods = useForm<FormValues>({
+  const { control } = useForm<FormValues>({
     defaultValues: { count: 2 },
   })
+  const count = useWatch({ control, name: 'count' })
 
   return (
     <>
-      <CrmFormField control={methods.control} fullWidth inputProps={{ label: 'Count' }} name='count' variant='number' />
-      <span data-testid='count-value'>{JSON.stringify(methods.watch('count'))}</span>
+      <CrmFormField control={control} fullWidth inputProps={{ label: 'Count' }} name='count' variant='number' />
+      <span data-testid='count-value'>{JSON.stringify(count)}</span>
     </>
   )
 }

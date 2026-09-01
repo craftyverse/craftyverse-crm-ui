@@ -15,7 +15,12 @@ const formatRemainingTime = (ms: number) => {
   return `${minutes}:${seconds.toString().padStart(2, '0')}`
 }
 
-export const CrmCountdownTimer: React.FC<CrmCountdownTimerProps> = ({ durationMs, autoStart, onComplete, className }) => {
+export const CrmCountdownTimer: React.FC<CrmCountdownTimerProps> = ({
+  durationMs,
+  autoStart,
+  onComplete,
+  className,
+}) => {
   const [currentTime, setCurrentTime] = useState<number>(() => Date.now())
   const [endAt, setEndAt] = useState<number | undefined>(() => (autoStart ? Date.now() + durationMs : undefined))
   const [hasCompleted, setHasCompleted] = useState(false)

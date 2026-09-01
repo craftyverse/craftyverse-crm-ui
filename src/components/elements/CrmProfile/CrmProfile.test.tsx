@@ -5,7 +5,11 @@ import { describe, expect, it } from 'vitest'
 describe('CrmProfile', () => {
   it('renders initials and the mapped role label', () => {
     renderWithProviders(
-      <CrmProfile firstName={mockCurrentUser.firstName} lastName={mockCurrentUser.lastName} role={mockCurrentUser.role} />,
+      <CrmProfile
+        firstName={mockCurrentUser.firstName}
+        lastName={mockCurrentUser.lastName}
+        role={mockCurrentUser.role}
+      />,
     )
 
     expect(screen.getByText('AL')).toBeInTheDocument()
@@ -15,18 +19,10 @@ describe('CrmProfile', () => {
 
   it('renders a profile image when a href is provided', () => {
     renderWithProviders(
-      <CrmProfile
-        firstName='Ada'
-        lastName='Lovelace'
-        profileHref='https://example.com/ada.png'
-        role='teacher'
-      />,
+      <CrmProfile firstName='Ada' lastName='Lovelace' profileHref='https://example.com/ada.png' role='teacher' />,
     )
 
-    expect(screen.getByRole('img', { name: 'profile picture' })).toHaveAttribute(
-      'src',
-      'https://example.com/ada.png',
-    )
+    expect(screen.getByRole('img', { name: 'profile picture' })).toHaveAttribute('src', 'https://example.com/ada.png')
     expect(screen.getByText('Teacher')).toBeInTheDocument()
   })
 

@@ -26,9 +26,7 @@ describe('CrmAlert', () => {
   })
 
   it('applies inline mode and a custom icon', () => {
-    const { container } = renderWithProviders(
-      <CrmAlert icon='shield' mode='inline' title='Notice' variant='info' />,
-    )
+    const { container } = renderWithProviders(<CrmAlert icon='shield' mode='inline' title='Notice' variant='info' />)
 
     expect(container.firstChild).toHaveClass(styles.inline)
   })
