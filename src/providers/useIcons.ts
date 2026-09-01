@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 
-import { IconContext } from './IconContext'
+import { IconContext } from '@/providers/IconContext'
 
 export function useIcons() {
   const context = useContext(IconContext)

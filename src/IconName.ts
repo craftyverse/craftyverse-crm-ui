@@ -21,6 +21,8 @@ export type IconName =
   | 'eye-off'
   | 'eye'
   | 'layout-grid'
+  | 'pencil-filled'
+  | 'pencil'
   | 'plug-connected'
   | 'question-circle-outlined'
   | 'receipt'
@@ -48,6 +50,8 @@ export const IconNames: readonly IconName[] = [
   'eye-off',
   'eye',
   'layout-grid',
+  'pencil-filled',
+  'pencil',
   'plug-connected',
   'question-circle-outlined',
   'receipt',

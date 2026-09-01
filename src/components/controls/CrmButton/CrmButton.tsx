@@ -2,7 +2,14 @@ import styles from '@/components/controls/CrmButton/CrmButton.module.scss'
 import { CrmCircularProgress } from '@/components/elements'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
-import React, { type FocusEventHandler, type MouseEventHandler, type ReactNode, useRef, useState } from 'react'
+import React, {
+  type CSSProperties,
+  type FocusEventHandler,
+  type MouseEventHandler,
+  type ReactNode,
+  useRef,
+  useState,
+} from 'react'
 
 export type ButtonColour = 'primary' | 'secondary' | 'tertiary' | 'alert' | 'success' | 'warning' | 'successDark'
 
@@ -18,6 +25,7 @@ interface CrmButtonProps {
   onFocus?: FocusEventHandler
   onBlur?: FocusEventHandler
   fullWidth?: boolean
+  width?: CSSProperties['width']
   startAdornment?: ReactNode
   endAdornment?: ReactNode
   className?: string
@@ -71,6 +79,7 @@ const CrmButtonRipple: React.FC<CrmButtonRippleProps> = ({ onComplete, ripple })
 )
 
 export const CrmButton: React.FC<CrmButtonProps> = ({
+  buttonColor,
   buttonSize,
   children,
   disabled,
@@ -83,6 +92,7 @@ export const CrmButton: React.FC<CrmButtonProps> = ({
   startAdornment,
   endAdornment,
   fullWidth,
+  width,
   className,
 }) => {
   const rippleId = useRef(0)
@@ -112,6 +122,7 @@ export const CrmButton: React.FC<CrmButtonProps> = ({
         [styles.large]: buttonSize === 'large',
         [styles.filled]: variant === 'filled',
         [styles.outlined]: variant === 'outlined',
+        [styles.secondary]: buttonColor === 'secondary',
         [styles.disabled]: disabled,
         [styles.fullWidth]: fullWidth,
       })}
@@ -120,6 +131,7 @@ export const CrmButton: React.FC<CrmButtonProps> = ({
       onClick={onClick}
       onFocus={onFocus}
       onPointerDown={handlePointerDown}
+      style={{ width: fullWidth ? undefined : width }}
       type={type}
     >
       {isLoading ? (

@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CrmSidebar } from './CrmSidebar'
-import type { CrmSidebarGroupConfig, CrmSidebarItemConfig, CrmSidebarSectionConfig } from './CrmSidebar.type'
+import { CrmSidebar } from '@/components/elements/CrmSidebar/CrmSidebar'
+import type {
+  CrmSidebarGroupConfig,
+  CrmSidebarItemConfig,
+  CrmSidebarSectionConfig,
+} from '@/components/elements/CrmSidebar/CrmSidebar.type'
 
 const dashboardGroup = {
   id: 'dashboard',

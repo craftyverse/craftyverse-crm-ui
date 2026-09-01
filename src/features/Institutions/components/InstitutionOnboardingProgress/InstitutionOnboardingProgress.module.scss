@@ -1,0 +1,89 @@
+.progressContainer {
+  width: 100%;
+  border: 1px solid var(--color-greyscale-400);
+  border-radius: var(--radius-16);
+  background-color: var(--color-greyscale-0);
+
+  .title {
+    padding: var(--spacing-16);
+    border-bottom: 1px solid var(--color-greyscale-400);
+
+    & > span {
+      color: var(--color-greyscale-600);
+      font-weight: var(--font-body-default-bold-weight)
+    }
+  }
+
+  .contents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    padding: var(--spacing-16);
+  }
+}
+
+.badgeContainer {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  border-radius: var(--radius-12);
+  
+
+
+
+  .uncheckedChecker {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border: 2px solid var(--color-greyscale-300);
+    border-radius: 50%;
+  }
+
+  .activeStepIcon {
+    display: flex;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-primary-400);
+
+    & > svg {
+      display: block
+    }
+  }
+
+  .badgeContents {
+    display: flex;
+    flex-direction: column;
+
+    .badgeTitle {
+      color: var(--color-greyscale-400);
+      font-weight: var(--font-body-default-bold-weight)
+    }
+
+    .activeBadgeTitle {
+      color: var(--color-primary-500);
+      font-weight: var(--font-body-default-bold-weight)
+
+    }
+
+    .badgeSubtitle {
+      color: var(--color-greyscale-300);
+      font-weight: var(--font-body-default-weight);
+    }
+
+    .activeBadgeSubtitle {
+      color: var(--color-primary-300);
+      font-weight: var(--font-body-default-weight);
+    }
+  }
+}
+
+.activeBadge {
+  border: 1px solid var(--color-primary-100);
+  background-color: var(--color-primary-50);
+}

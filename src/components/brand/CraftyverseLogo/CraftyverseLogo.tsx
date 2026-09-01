@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 
-import logoSvg from '../../../../extras/logo/craftyverse-logo.svg?raw'
+import logoSvg from '@extras/logo/craftyverse-logo.svg?raw'
 
 type LogoColor = 'brand' | 'dark' | 'light'
 

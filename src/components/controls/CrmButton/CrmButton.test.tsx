@@ -82,6 +82,27 @@ describe('CrmButton', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(styles.disabled)
   })
 
+  it('applies the secondary colour class', () => {
+    renderButton({ buttonColor: 'secondary' })
+
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(styles.secondary)
+  })
+
+  it('accepts a custom width while allowing fullWidth to take precedence', () => {
+    const { rerender } = renderButton({ width: 320 })
+
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveStyle({ width: '320px' })
+
+    rerender(
+      <CrmButton buttonColor='primary' buttonSize='medium' fullWidth type='button' width='20rem'>
+        Save
+      </CrmButton>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass(styles.fullWidth)
+    expect(screen.getByRole('button', { name: 'Save' })).not.toHaveStyle({ width: '20rem' })
+  })
+
   it('renders start and end adornments and forwards className to the label', () => {
     renderButton({
       className: 'custom-label',

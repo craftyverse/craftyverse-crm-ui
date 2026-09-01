@@ -1,8 +1,8 @@
+import { AdminDashboardNav } from '@/features/AdminDashboard/components/AdminDashboardNav/AdminDashboardNav'
+import { AdminDashboardTopNav } from '@/features/AdminDashboard/components/AdminDashboardTopNav/AdminDashboardTopNav'
 import styles from '@/features/AdminDashboard/layout/AdminDashboardLayout/AdminDashboardLayout.module.scss'
 import React from 'react'
 import { Outlet } from 'react-router'
-import { AdminDashboardNav } from '../../components/AdminDashboardNav/AdminDashboardNav'
-import { AdminDashboardTopNav } from '../../components/AdminDashboardTopNav/AdminDashboardTopNav'
 
 export const AdminDashboardLayout: React.FC = () => {
   return (

@@ -1,1 +1,4 @@
-export { OnboardingPaperHeading, TopCta } from './OnboardingPaperHeading'
+export {
+  OnboardingPaperHeading,
+  TopCta,
+} from '@/features/auth/components/OnboardingPaperHeading/OnboardingPaperHeading'

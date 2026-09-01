@@ -1,18 +1,20 @@
+import { CrmCircularProgress } from '@/components/elements'
 import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRoutes'
 import { AuthRoutes } from '@/features/auth/AuthRoutes'
+import { InstitutionsRoutes } from '@/features/Institutions/InstitutionsRoutes'
 import { IconProvider } from '@/providers'
+import { useCurrentActiveUserQuery } from '@/store/api/auth.api'
 import type { PropsWithChildren } from 'react'
 import { BrowserRouter } from 'react-router'
-import { CrmCircularProgress } from './components/elements'
-import { InstitutionsRoutes } from './features/Institutions/InstitutionsRoutes'
-import { useCurrentActiveUserQuery } from './store/api/auth.api'
 
 const AuthBootstrap = ({ children }: PropsWithChildren) => {
-  const { isLoading, isError } = useCurrentActiveUserQuery()
+  const { isLoading, error } = useCurrentActiveUserQuery()
 
   if (isLoading) return <CrmCircularProgress />
-  if (isError) {
-    return <>An error has occured</>
+  const isUnauthorized = error && 'status' in error && error.status === 401
+
+  if (error && !isUnauthorized) {
+    return <>An error has occurred</>
   }
 
   return children

@@ -28,7 +28,7 @@ export default defineConfig({
         '**/index.ts',
         'src/components/utils/**',
         'src/components/controls/CrmInput/CrmTextInput/CrmEmailInput.tsx',
-        'src/features/Institutions/components/**',
+        'src/features/Institutions/components/InstitutionOverviewCard/**',
         'src/features/Institutions/pages/InstitutionOverviewPage/**',
       ],
     },

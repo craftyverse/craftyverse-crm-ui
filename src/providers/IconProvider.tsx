@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 
 import type { IconName } from '@/IconName'
-import { IconContext, type IconMap } from './IconContext'
+import { IconContext, type IconMap } from '@/providers/IconContext'
 
 type IconProviderProps = {
   children: ReactNode

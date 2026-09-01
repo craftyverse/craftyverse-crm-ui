@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import type { CSSProperties } from 'react'
 
-import styles from './CrmCircularProgress.module.scss'
+import styles from '@/components/elements/CrmCircularProgress/CrmCircularProgress.module.scss'
 
 export type CrmCircularProgressVariant = 'determinate' | 'indeterminate'
 

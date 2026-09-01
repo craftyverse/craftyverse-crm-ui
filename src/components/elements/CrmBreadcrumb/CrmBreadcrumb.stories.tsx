@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CrmBreadcrumb } from './CrmBreadcrumb'
+import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'
 
 const meta = {
   title: 'Components/Elements/CrmBreadcrumb',

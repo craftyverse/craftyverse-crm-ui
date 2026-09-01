@@ -34,23 +34,39 @@ vi.mock('@/features/Institutions/InstitutionsRoutes', () => ({
 
 describe('App', () => {
   it('shows a loading indicator while the current user is loading', () => {
-    useCurrentActiveUserQuery.mockReturnValue({ isError: false, isLoading: true })
+    useCurrentActiveUserQuery.mockReturnValue({ error: undefined, isLoading: true })
 
     renderWithProviders(<App />, { withRouter: false })
 
     expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeInTheDocument()
   })
 
-  it('shows an error message when the current user request fails', () => {
-    useCurrentActiveUserQuery.mockReturnValue({ isError: true, isLoading: false })
+  it('renders application routes when the current user is unauthenticated', () => {
+    useCurrentActiveUserQuery.mockReturnValue({
+      error: { data: {}, status: 401 },
+      isLoading: false,
+    })
 
     renderWithProviders(<App />, { withRouter: false })
 
-    expect(screen.getByText('An error has occured')).toBeInTheDocument()
+    expect(screen.getByText('Auth routes')).toBeInTheDocument()
+    expect(screen.getByText('Admin routes')).toBeInTheDocument()
+    expect(screen.getByText('Institution routes')).toBeInTheDocument()
+  })
+
+  it('shows an error message when the current user request fails unexpectedly', () => {
+    useCurrentActiveUserQuery.mockReturnValue({
+      error: { data: {}, status: 500 },
+      isLoading: false,
+    })
+
+    renderWithProviders(<App />, { withRouter: false })
+
+    expect(screen.getByText('An error has occurred')).toBeInTheDocument()
   })
 
   it('renders application routes after the current user has loaded', () => {
-    useCurrentActiveUserQuery.mockReturnValue({ isError: false, isLoading: false })
+    useCurrentActiveUserQuery.mockReturnValue({ error: undefined, isLoading: false })
 
     renderWithProviders(<App />, { withRouter: false })
 

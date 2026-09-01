@@ -1,8 +1,8 @@
 import styles from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb.module.scss'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import clsx from 'clsx'
 import React from 'react'
 import { Link } from 'react-router'
-import { CrmIcon } from '../CrmIcon'
 
 interface CrmBreadcrumbItem {
   label: string
