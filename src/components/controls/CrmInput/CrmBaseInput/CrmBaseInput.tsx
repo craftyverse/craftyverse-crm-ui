@@ -28,6 +28,7 @@ export const CrmBaseInput: React.FC<CrmBaseInputProps> = ({
   borderRadius,
   height,
   width,
+  required,
   variant = 'outlined',
   onBlur,
   onChange,
@@ -40,9 +41,16 @@ export const CrmBaseInput: React.FC<CrmBaseInputProps> = ({
 
   return (
     <div className={styles.container} style={{ width }}>
-      <label htmlFor={inputId}>
-        <span>{label}</span>
-      </label>
+      <div className={styles.labelContainer}>
+        <label htmlFor={inputId}>
+          <span>{label}</span>
+        </label>
+        {required && label && (
+          <span aria-hidden='true' className={styles.requiredMarker}>
+            *
+          </span>
+        )}
+      </div>
       <div
         className={clsx(styles.inputContainer, { [styles.filled]: variant === 'filled' })}
         style={{ borderRadius, height }}
@@ -58,6 +66,7 @@ export const CrmBaseInput: React.FC<CrmBaseInputProps> = ({
           onClick={onClick}
           onFocus={onFocus}
           placeholder={placeholder}
+          required={required}
           type={type}
         />
         {endAdornment}

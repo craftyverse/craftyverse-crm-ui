@@ -22,7 +22,7 @@ export const AdminDashboardNav: React.FC = () => {
             {
               id: 'institutions',
               label: 'Institutions',
-              icon: 'building',
+              icon: 'building-with-plant',
               tabIndex: 2,
               type: 'internal',
               requiresRole: ['platform-admin'],

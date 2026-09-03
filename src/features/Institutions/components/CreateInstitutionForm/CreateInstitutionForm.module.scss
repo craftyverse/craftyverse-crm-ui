@@ -1,0 +1,121 @@
+
+// *******************
+// FormSection styples
+// *******************
+
+.formSectionContainer {
+  padding: var(--spacing-24);
+  border: 1px solid var(--color-greyscale-400);
+  background-color: var(--color-greyscale-0);
+  border-radius: var(--radius-16);
+
+  .formSectionTitleContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    font-weight: var(--font-body-default-bold-weight);
+    padding-bottom: var(--spacing-24);
+
+    .formSectionIconContainer {
+      display: flex;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      background-color: var(--color-primary-50);
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-8);
+      
+    }
+  }
+
+  .formSectionContents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+  }
+}
+
+// *******************
+// InstitutionTypeSelector
+// *******************
+
+.institutionTypeContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-greyscale-400);
+  border-radius: var(--radius-16);
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 1;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+
+  &:hover {
+    border: 1px solid var(--color-primary-400);
+    background-color: var(--color-primary-50);
+  }
+
+  .institutionTypeIcon { 
+    display: flex;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    background-color: var(--color-greyscale-100);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-8);
+    color: var(--color-greyscale-700);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .activeInstitutionTypeIcon {
+    background-color: var(--color-primary-400);
+    color: var(--color-greyscale-0);
+  }
+
+  .institutionTypeTitle {
+    font-weight: var(--font-body-default-bold-weight);
+    color: var(--color-greyscale-900);
+
+
+  }
+
+  .activeInstitutionTypeTitle {
+    color: var(--color-primary-400)
+  }
+
+  .institutionTypeSubtitle {
+    color: var(--color-greyscale-500)
+  }
+}
+
+.activeSelector {
+  border: 1px solid var(--color-primary-400);
+  background-color: var(--color-primary-50);
+}
+
+
+// *******************
+// CreateInstitutionForm
+// *******************
+.tpyeSelectorWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+
+  .requiredMarker {
+    color: var(--color-primary-500);
+  }
+
+  .typeSelectorContianer {
+    display: flex;
+    gap: var(--spacing-8)
+  }
+}

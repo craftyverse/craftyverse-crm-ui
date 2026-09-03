@@ -83,6 +83,9 @@ describe('CrmFormField', () => {
 
     const input = screen.getByLabelText('Email')
 
+    expect(input).toBeRequired()
+    expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true')
+
     fireEvent.change(input, { target: { value: '' } })
     fireEvent.submit(screen.getByRole('button', { name: 'Save' }).closest('form') as HTMLFormElement)
 
@@ -123,6 +126,7 @@ describe('CrmFormField', () => {
     renderWithProviders(<PasswordFieldHarness />)
 
     expect(screen.getByLabelText('Password')).toHaveAttribute('type', 'password')
+    expect(screen.getByLabelText('Password')).not.toBeRequired()
     expect(screen.getByLabelText('Password').parentElement?.parentElement).toHaveStyle({ width: '180px' })
   })
 

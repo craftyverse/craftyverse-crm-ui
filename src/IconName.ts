@@ -10,6 +10,7 @@ export type IconName =
   | 'arrow-left'
   | 'arrow-right'
   | 'book'
+  | 'building-with-plant'
   | 'building'
   | 'check'
   | 'chevron-down'
@@ -20,13 +21,18 @@ export type IconName =
   | 'email-primary'
   | 'eye-off'
   | 'eye'
+  | 'graduation-cap'
+  | 'landmark'
   | 'layout-grid'
+  | 'map-pin'
   | 'pencil-filled'
   | 'pencil'
   | 'plug-connected'
+  | 'presentation'
   | 'question-circle-outlined'
   | 'receipt'
   | 'repeat'
+  | 'school'
   | 'settings'
   | 'shield'
   | 'square-rounded-check'
@@ -39,6 +45,7 @@ export const IconNames: readonly IconName[] = [
   'arrow-left',
   'arrow-right',
   'book',
+  'building-with-plant',
   'building',
   'check',
   'chevron-down',
@@ -49,13 +56,18 @@ export const IconNames: readonly IconName[] = [
   'email-primary',
   'eye-off',
   'eye',
+  'graduation-cap',
+  'landmark',
   'layout-grid',
+  'map-pin',
   'pencil-filled',
   'pencil',
   'plug-connected',
+  'presentation',
   'question-circle-outlined',
   'receipt',
   'repeat',
+  'school',
   'settings',
   'shield',
   'square-rounded-check',

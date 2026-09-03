@@ -1,0 +1,26 @@
+import styles from '@/features/Institutions/pages/CreateInstitutionPage/CreateInstitutionPage.module.scss'
+import React from 'react'
+import {
+  CreateInstitutionForm,
+  type CreateInstitutionFormValues,
+} from '../../components/CreateInstitutionForm/CreateInstitutionForm'
+
+export const CreateInstitutionPage: React.FC = () => {
+  return (
+    <div>
+      <div className={styles.pageTitleContianer}>
+        <h4>Create Institution</h4>
+        <p>
+          Start by creating your institution's profile. You'll define the academic structure in the next step, while
+          advanced configurations like integrations and team permissions can be managed from the dashboard once setup is
+          complete.
+        </p>
+      </div>
+      <CreateInstitutionForm
+        onSubmit={function (values: CreateInstitutionFormValues): Promise<void> {
+          throw new Error('Function not implemented.')
+        }}
+      />
+    </div>
+  )
+}
