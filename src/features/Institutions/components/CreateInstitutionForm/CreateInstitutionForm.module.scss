@@ -1,20 +1,18 @@
-
 .formContainer {
   padding-bottom: var(--spacing-36);
   .submitActions {
     display: flex;
     flex-direction: row;
     gap: var(--spacing-16);
-  
+
     > :first-child {
       flex: 15 1 0;
       min-width: 0;
     }
-  
+
     > :last-child {
       flex: 85 1 0;
       min-width: 0;
     }
   }
-  
 }

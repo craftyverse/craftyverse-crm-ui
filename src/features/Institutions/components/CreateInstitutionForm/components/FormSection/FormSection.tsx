@@ -75,10 +75,7 @@ export const FormSection: React.FC<FormSectionProps> = ({
           </div>
         </div>
         {collapsible && (
-          <span
-            className={clsx(styles.toggleIcon, { [styles.toggleIconExpanded]: expanded })}
-            aria-hidden='true'
-          >
+          <span className={clsx(styles.toggleIcon, { [styles.toggleIconExpanded]: expanded })} aria-hidden='true'>
             <CrmIcon name='chevron-down' color='var(--color-greyscale-500)' />
           </span>
         )}

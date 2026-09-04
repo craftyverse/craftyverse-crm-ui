@@ -16,10 +16,7 @@ type FormValues = {
   institutionType: string
 }
 
-type FormDropdownStoryProps = Omit<
-  CrmFormDropdownInputProps<FormValues, 'institutionType'>,
-  'control' | 'name'
-> & {
+type FormDropdownStoryProps = Omit<CrmFormDropdownInputProps<FormValues, 'institutionType'>, 'control' | 'name'> & {
   initialValue: string
 }
 
