@@ -1,11 +1,11 @@
+import {
+  CreateInstitutionForm,
+  type CreateInstitutionFormValues,
+} from '@/features/Institutions/components/CreateInstitutionForm/CreateInstitutionForm'
 import styles from '@/features/Institutions/pages/CreateInstitutionPage/CreateInstitutionPage.module.scss'
 import { useCreateInstituttionMutation } from '@/store/api/institution.api'
 import React from 'react'
 import { useNavigate } from 'react-router'
-import {
-  CreateInstitutionForm,
-  type CreateInstitutionFormValues,
-} from '../../components/CreateInstitutionForm/CreateInstitutionForm'
 
 export const CreateInstitutionPage: React.FC = () => {
   const navigate = useNavigate()

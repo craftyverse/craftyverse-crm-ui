@@ -1,12 +1,12 @@
 import { CrmButton, CrmSmartForm } from '@/components/controls'
 import { CrmErrorMessage } from '@/components/elements'
 import { BasicInformationSection } from '@/features/Institutions/components/CreateInstitutionForm/components/BasicInformationSection/BasicInformationSection'
+import { DigitalIdentitySection } from '@/features/Institutions/components/CreateInstitutionForm/components/DigitalIdentitySection/DigitalIdentitySection'
 import { InstitutionLocationSection } from '@/features/Institutions/components/CreateInstitutionForm/components/InstitutionLocationSection/InstitutionLocationSection'
 import styles from '@/features/Institutions/components/CreateInstitutionForm/CreateInstitutionForm.module.scss'
 import type { CommonTypes } from '@craftyverse/types'
 import React from 'react'
 import { useForm } from 'react-hook-form'
-import { DigitalIdentitySection } from './components/DigitalIdentitySection/DigitalIdentitySection'
 
 export type CreateInstitutionFormValues = {
   name: string

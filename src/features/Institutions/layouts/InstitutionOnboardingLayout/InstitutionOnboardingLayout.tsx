@@ -1,13 +1,13 @@
 import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
 import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'
-import styles from '@/features/Institutions/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
-import React from 'react'
-import { Outlet, useLocation } from 'react-router'
 import {
   InstitutionOnboardingProgress,
   type InstitutionOnboardingStep,
-} from '../../components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
+} from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
+import styles from '@/features/Institutions/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
+import React from 'react'
+import { Outlet, useLocation } from 'react-router'
 
 const stepByPaths: Record<string, InstitutionOnboardingStep> = {
   '/institution-onboarding/details': 'basic-details',
