@@ -1,11 +1,20 @@
 import styles from '@/features/Institutions/pages/CreateInstitutionPage/CreateInstitutionPage.module.scss'
+import { useCreateInstituttionMutation } from '@/store/api/institution.api'
 import React from 'react'
+import { useNavigate } from 'react-router'
 import {
   CreateInstitutionForm,
   type CreateInstitutionFormValues,
 } from '../../components/CreateInstitutionForm/CreateInstitutionForm'
 
 export const CreateInstitutionPage: React.FC = () => {
+  const navigate = useNavigate()
+  const [createInstituttion] = useCreateInstituttionMutation()
+
+  const handleSubmit = async (values: CreateInstitutionFormValues) => {
+    await createInstituttion(values).unwrap()
+    navigate('/institution-onboarding/faculty')
+  }
   return (
     <div>
       <div className={styles.pageTitleContianer}>
@@ -16,11 +25,7 @@ export const CreateInstitutionPage: React.FC = () => {
           complete.
         </p>
       </div>
-      <CreateInstitutionForm
-        onSubmit={function (values: CreateInstitutionFormValues): Promise<void> {
-          throw new Error('Function not implemented.')
-        }}
-      />
+      <CreateInstitutionForm onSubmit={handleSubmit} />
     </div>
   )
 }

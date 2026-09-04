@@ -1,9 +1,9 @@
 import styles from '@/components/controls/CrmDropdownInput/CrmDropdownInput.module.scss'
-import { CrmIcon } from '@/components/elements'
+import { CrmErrorMessage, CrmIcon } from '@/components/elements'
 import type { IconName } from '@/IconName'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
-import React, { useState } from 'react'
+import React, { useId, useState, type ReactNode } from 'react'
 
 export type DropdownInputOption<T = string | number> = {
   label: string
@@ -19,6 +19,8 @@ interface CrmDropdownInputProps {
   disabled?: boolean
   fullWidth?: boolean
   placeholder?: string
+  isRequired?: boolean
+  errorMsg?: ReactNode
   onChange?: (value: string | number) => void
   onBlur?: () => void
   onOpen?: () => void
@@ -76,10 +78,15 @@ export const CrmDropdownInput: React.FC<CrmDropdownInputProps> = ({
   fullWidth,
   placeholder,
   onChange,
+  onBlur,
+  isRequired,
+  errorMsg,
+  disabled,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const shouldReduceMotion = useReducedMotion()
   const selectedOption = options.find((option) => option.value === value)
+  const errorMessageId = `${useId()}-error`
 
   const handleOpenOptions = () => {
     setIsOpen((prev) => !prev)
@@ -92,8 +99,18 @@ export const CrmDropdownInput: React.FC<CrmDropdownInputProps> = ({
   return (
     <div className={clsx(styles.wrapper, { [styles.fullwidth]: fullWidth })}>
       <div className={styles.dropdownInputContainer}>
-        <span>{label}</span>
-        <button className={styles.container} type='button' onClick={handleOpenOptions}>
+        <span>
+          {label} {isRequired && <span className={styles.requiredMarker}>*</span>}
+        </span>
+        <button
+          aria-describedby={errorMsg ? errorMessageId : undefined}
+          aria-invalid={Boolean(errorMsg)}
+          className={styles.container}
+          disabled={disabled}
+          type='button'
+          onBlur={onBlur}
+          onClick={handleOpenOptions}
+        >
           <div className={styles.dropdownValueContainer}>
             <span
               className={clsx({
@@ -115,6 +132,10 @@ export const CrmDropdownInput: React.FC<CrmDropdownInputProps> = ({
 
       <AnimatePresence initial={false}>
         {isOpen && <CrmDropdownOptionsContainer options={options} onSelect={handleSelect} />}
+      </AnimatePresence>
+
+      <AnimatePresence initial={false}>
+        {errorMsg && <CrmErrorMessage id={errorMessageId}>{errorMsg}</CrmErrorMessage>}
       </AnimatePresence>
     </div>
   )

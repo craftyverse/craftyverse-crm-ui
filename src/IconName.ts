@@ -21,6 +21,7 @@ export type IconName =
   | 'email-primary'
   | 'eye-off'
   | 'eye'
+  | 'global'
   | 'graduation-cap'
   | 'landmark'
   | 'layout-grid'
@@ -56,6 +57,7 @@ export const IconNames: readonly IconName[] = [
   'email-primary',
   'eye-off',
   'eye',
+  'global',
   'graduation-cap',
   'landmark',
   'layout-grid',

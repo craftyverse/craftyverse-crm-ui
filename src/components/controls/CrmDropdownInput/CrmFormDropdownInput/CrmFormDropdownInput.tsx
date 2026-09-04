@@ -17,7 +17,7 @@ export const CrmFormDropdownInput = <TValues extends FieldValues, TName extends 
   disabled,
   ...dropdownProps
 }: CrmFormDropdownInputProps<TValues, TName>) => {
-  const { field } = useController<TValues, TName>({
+  const { field, fieldState } = useController<TValues, TName>({
     control,
     name,
     rules,
@@ -28,6 +28,7 @@ export const CrmFormDropdownInput = <TValues extends FieldValues, TName extends 
     <CrmDropdownInput
       {...dropdownProps}
       disabled={field.disabled}
+      errorMsg={fieldState.error?.message}
       value={field.value}
       onBlur={field.onBlur}
       onChange={field.onChange}

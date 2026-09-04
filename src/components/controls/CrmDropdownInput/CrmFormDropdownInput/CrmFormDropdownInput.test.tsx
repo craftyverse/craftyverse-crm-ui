@@ -13,13 +13,13 @@ const options = [
 ]
 
 const FormHarness = ({ defaultValue = '' }: { defaultValue?: string }) => {
-  const { control } = useForm<FormValues>({
+  const { control, handleSubmit } = useForm<FormValues>({
     defaultValues: { institutionType: defaultValue },
   })
   const value = useWatch({ control, name: 'institutionType' })
 
   return (
-    <>
+    <form onSubmit={handleSubmit(() => undefined)}>
       <CrmFormDropdownInput
         control={control}
         label='Institution type'
@@ -29,7 +29,8 @@ const FormHarness = ({ defaultValue = '' }: { defaultValue?: string }) => {
         rules={{ required: 'Select an institution type' }}
       />
       <output data-testid='form-value'>{value || '(empty)'}</output>
-    </>
+      <button type='submit'>Submit</button>
+    </form>
   )
 }
 
@@ -52,5 +53,18 @@ describe('CrmFormDropdownInput', () => {
 
     expect(screen.getByRole('button', { name: 'University' })).toBeInTheDocument()
     expect(screen.getByTestId('form-value')).toHaveTextContent('university')
+  })
+
+  it('renders the custom validation error for an invalid form value', async () => {
+    renderWithProviders(<FormHarness />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+
+    const error = await screen.findByRole('alert')
+    const dropdown = screen.getByRole('button', { name: 'Select an institution type' })
+
+    expect(error).toHaveTextContent('Select an institution type')
+    expect(dropdown).toHaveAttribute('aria-invalid', 'true')
+    expect(dropdown).toHaveAttribute('aria-describedby', error.id)
   })
 })

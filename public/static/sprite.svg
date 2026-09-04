@@ -67,6 +67,13 @@
 <path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M22 12C19.333 16.667 16 19 12 19C8 19 4.667 16.667 2 12C4.667 7.333 8 5 12 5C16 5 19.333 7.333 22 12Z" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
 </symbol>
+  <symbol viewBox="0 0 24 24" fill="none" id="global">
+<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M7.99998 3H8.99998C7.04998 8.84 7.04998 15.16 8.99998 21H7.99998" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 3C16.95 8.84 16.95 15.16 15 21" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3 16V15C8.84 16.95 15.16 16.95 21 15V16" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3 9.00001C8.84 7.05001 15.16 7.05001 21 9.00001" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</symbol>
   <symbol viewBox="0 0 24 24" fill="none" id="graduation-cap">
 <path d="M22 10V16M21.42 10.922C21.5991 10.843 21.751 10.7133 21.857 10.5488C21.963 10.3843 22.0184 10.1924 22.0164 9.99674C22.0143 9.80108 21.955 9.61032 21.8456 9.44808C21.7362 9.28584 21.5817 9.15925 21.401 9.084L12.83 5.18C12.5695 5.06115 12.2864 4.99964 12 4.99964C11.7137 4.99964 11.4306 5.06115 11.17 5.18L2.60004 9.08C2.42201 9.15797 2.27056 9.28613 2.16421 9.44881C2.05786 9.61149 2.00122 9.80164 2.00122 9.996C2.00122 10.1904 2.05786 10.3805 2.16421 10.5432C2.27056 10.7059 2.42201 10.834 2.60004 10.912L11.17 14.82C11.4306 14.9388 11.7137 15.0004 12 15.0004C12.2864 15.0004 12.5695 14.9388 12.83 14.82L21.42 10.922Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M6 12.5V16C6 16.7956 6.63214 17.5587 7.75736 18.1213C8.88258 18.6839 10.4087 19 12 19C13.5913 19 15.1174 18.6839 16.2426 18.1213C17.3679 17.5587 18 16.7956 18 16V12.5" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>

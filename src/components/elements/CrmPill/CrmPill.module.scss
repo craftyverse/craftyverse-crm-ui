@@ -1,0 +1,9 @@
+.container {
+  padding: var(--spacing-4) var(--spacing-8);
+  background-color: var(--color-greyscale-200);
+  border-radius: var(--radius-8);
+  & > span {
+    font-size: var(--font-body-small-size);
+    color: var(--color-greyscale-500);
+  }
+}

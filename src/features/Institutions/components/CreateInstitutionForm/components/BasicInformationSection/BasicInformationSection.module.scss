@@ -1,0 +1,14 @@
+.typeSelectorWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  .requiredMarker {
+    color: var(--color-primary-600);
+  }
+
+  .typeSelectorContainer {
+    display: flex;
+    gap: var(--spacing-8);
+  }
+}
