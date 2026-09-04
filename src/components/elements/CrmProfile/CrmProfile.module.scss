@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+
+  .profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-primary-300);
+    border-radius: 99px;
+    color: var(--color-greyscale-0);
+  }
+
+  .profileContents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+
+    .profileName {
+      font-size: var(--font-body-large-bold-size);
+      line-height: var(--font-body-large-bold-line-height);
+      font-weight: var(--font-body-large-bold-weight);
+    }
+  }
+}

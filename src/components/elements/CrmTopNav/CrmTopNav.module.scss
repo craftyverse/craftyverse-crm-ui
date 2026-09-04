@@ -1,0 +1,14 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-40);
+  height: 96px;
+
+  .subtitle {
+    font-size: var(--font-body-small-size);
+    line-height: var(--font-body-small-bold-line-height);
+    color: var(--color-greyscale-600);
+  }
+}

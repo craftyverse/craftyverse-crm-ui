@@ -1,0 +1,80 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  width: 290px;
+
+  .dropdownInputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+
+    .requiredMarker {
+      color: var(--color-primary-600);
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      height: 56px;
+      border-radius: var(--radius-16);
+      padding: 0 var(--spacing-16);
+      background-color: var(--color-greyscale-100);
+
+      &:focus {
+        border: 1px solid var(--color-primary-400);
+      }
+
+      .dropdownValueContainer {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+        .dropdownPlaceholder {
+          color: var(--color-greyscale-500);
+        }
+
+        .dropdownChevron {
+          display: flex;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+}
+
+.fullwidth {
+  width: 100%;
+}
+
+// ***********************************
+// DROPDOWN OPTIONS STYLES
+// ***********************************
+
+.drowpdownOptionsContainer {
+  position: absolute;
+  top: calc(100% + var(--spacing-4));
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding: var(--spacing-8);
+  border-radius: var(--radius-16);
+  background-color: var(--color-greyscale-0);
+  box-shadow: 5px 5px 50px 0 rgba(26, 32, 44, 0.06);
+  transform-origin: top;
+
+  .optionContianer {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-16);
+    cursor: pointer;
+
+    &:nth-child(even) {
+      background-color: var(--color-greyscale-100);
+      border-radius: var(--spacing-8);
+    }
+  }
+}

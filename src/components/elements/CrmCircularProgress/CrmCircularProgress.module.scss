@@ -1,0 +1,36 @@
+.indeterminateSvg {
+  animation: cv-circular-progress-rotate 1.4s linear infinite;
+}
+
+.indeterminateCircle {
+  animation: cv-circular-progress-dash 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  stroke-dasharray: var(--cv-circular-progress-short-dash) var(--cv-circular-progress-short-gap);
+  stroke-dashoffset: 0;
+}
+
+@keyframes cv-circular-progress-rotate {
+  from {
+    transform: rotate(-90deg);
+  }
+
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes cv-circular-progress-dash {
+  0% {
+    stroke-dasharray: var(--cv-circular-progress-short-dash) var(--cv-circular-progress-short-gap);
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: var(--cv-circular-progress-long-dash) var(--cv-circular-progress-long-gap);
+    stroke-dashoffset: var(--cv-circular-progress-middle-offset);
+  }
+
+  100% {
+    stroke-dasharray: var(--cv-circular-progress-short-dash) var(--cv-circular-progress-short-gap);
+    stroke-dashoffset: var(--cv-circular-progress-end-offset);
+  }
+}

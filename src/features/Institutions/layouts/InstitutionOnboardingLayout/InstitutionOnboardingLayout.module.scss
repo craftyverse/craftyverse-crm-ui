@@ -1,0 +1,32 @@
+.container {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-greyscale-100);
+  padding: 24px 180px;
+
+  .breadcrumbs {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--spacing-24);
+
+    .exitButton {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--spacing-4);
+    }
+  }
+
+  .onboardingContent {
+    display: grid;
+    gap: var(--spacing-32);
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 7.5fr);
+    width: 100%;
+
+    .outlet {
+      min-width: 0;
+    }
+  }
+}

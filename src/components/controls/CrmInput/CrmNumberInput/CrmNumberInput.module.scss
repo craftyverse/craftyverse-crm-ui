@@ -1,0 +1,11 @@
+.input {
+  appearance: textfield;
+  font-weight: 700;
+  text-align: center;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}
