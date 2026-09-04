@@ -2,7 +2,7 @@ import { CrmNumberInput, CrmPasswordInput, CrmTextInput } from '@/components/con
 import React from 'react'
 import { type FieldPath, type FieldValues, type UseControllerProps, useController } from 'react-hook-form'
 
-type FormManagedInputProps = 'name' | 'value' | 'defaultValue' | 'onChange' | 'onBlur' | 'ref' | 'errorMsg'
+type FormManagedInputProps = 'name' | 'value' | 'defaultValue' | 'onChange' | 'onBlur' | 'ref' | 'errorMsg' | 'required'
 
 type SharedFormFieldProps<TValues extends FieldValues, TName extends FieldPath<TValues>> = Pick<
   UseControllerProps<TValues, TName>,
@@ -49,6 +49,12 @@ export const CrmFormField = <TValues extends FieldValues, TName extends FieldPat
     disabled,
   })
 
+  const requiredRule = rules?.required
+  const isRequired =
+    requiredRule === true ||
+    typeof requiredRule === 'string' ||
+    (typeof requiredRule === 'object' && requiredRule.value === true)
+
   const sharedProps = {
     name: controller.field.name,
     ref: controller.field.ref,
@@ -56,6 +62,7 @@ export const CrmFormField = <TValues extends FieldValues, TName extends FieldPat
     disabled: controller.field.disabled || disabled,
     onBlur: controller.field.onBlur,
     errorMsg: controller.fieldState.error?.message,
+    required: isRequired,
   }
 
   switch (props.variant) {

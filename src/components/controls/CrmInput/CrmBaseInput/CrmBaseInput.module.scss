@@ -9,6 +9,16 @@
     line-height: 20px;
   }
 
+  .labelContainer {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .requiredMarker {
+    margin-inline-start: 2px;
+    color: var(--color-danger-700);
+  }
+
   .inputContainer {
     display: flex;
     align-items: center;

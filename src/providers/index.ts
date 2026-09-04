@@ -1,3 +1,3 @@
-export type { IconMap } from './IconContext'
-export { IconProvider } from './IconProvider'
-export { useIcons } from './useIcons'
+export type { IconMap } from '@/providers/IconContext'
+export { IconProvider } from '@/providers/IconProvider'
+export { useIcons } from '@/providers/useIcons'

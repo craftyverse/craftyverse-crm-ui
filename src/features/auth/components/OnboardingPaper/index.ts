@@ -1,1 +1,1 @@
-export { OnboardingPaper } from './OnboardingPaper'
+export { OnboardingPaper } from '@/features/auth/components/OnboardingPaper/OnboardingPaper'

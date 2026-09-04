@@ -1,12 +1,14 @@
+import { AdminDashboardLayout } from '@/features/AdminDashboard/layout/AdminDashboardLayout/AdminDashboardLayout'
 import { AdminDashboardPage } from '@/features/AdminDashboard/pages'
+import { ListInstitutionPage } from '@/features/Institutions/pages/ListInstitutionsPage/ListInstitutionsPage'
 import { Route, Routes } from 'react-router'
-import { AdminDashboardNav } from './components/AdminDashboardNav/AdminDashboardNav'
 
 export const AdminDashboardRoutes = () => {
   return (
     <Routes>
-      <Route element={<AdminDashboardNav />}>
+      <Route element={<AdminDashboardLayout />}>
         <Route path='/overview' element={<AdminDashboardPage />} />
+        <Route path='/institutions' element={<ListInstitutionPage />} />
       </Route>
     </Routes>
   )
