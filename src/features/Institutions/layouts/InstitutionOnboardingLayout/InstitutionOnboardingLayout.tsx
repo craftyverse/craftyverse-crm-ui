@@ -32,7 +32,7 @@ const contentByPath: Record<string, InstitutionOnboardingContent> = {
 
 export const InstitutionOnboardingLayout: React.FC = () => {
   const { pathname } = useLocation()
-  const { activeStep, title, description } = contentByPath[pathname]
+  const { activeStep, title, description } = contentByPath[pathname] ?? contentByPath['/institution-onboarding/details']
   return (
     <div className={styles.container}>
       <div className={styles.breadcrumbs}>
