@@ -5,7 +5,6 @@ import { DigitalIdentitySection } from '@/features/Institutions/components/Creat
 import { InstitutionLocationSection } from '@/features/Institutions/components/CreateInstitutionForm/components/InstitutionLocationSection/InstitutionLocationSection'
 import styles from '@/features/Institutions/components/CreateInstitutionForm/CreateInstitutionForm.module.scss'
 import type { CommonTypes } from '@craftyverse/types'
-import React from 'react'
 import { useForm } from 'react-hook-form'
 
 export type CreateInstitutionFormValues = {

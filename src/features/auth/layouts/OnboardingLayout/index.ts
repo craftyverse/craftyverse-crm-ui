@@ -1,1 +1,1 @@
-export { OnboardingLayout } from '@/features/auth/layouts/OnboardingLayout/OnboardingLayout'
+export { OnboardingLayout } from '@/features/Auth/layouts/OnboardingLayout/OnboardingLayout'

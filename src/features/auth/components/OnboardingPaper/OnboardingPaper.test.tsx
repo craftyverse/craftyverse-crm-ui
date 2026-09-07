@@ -1,4 +1,4 @@
-import { OnboardingPaper } from '@/features/auth/components/OnboardingPaper/OnboardingPaper'
+import { OnboardingPaper } from '@/features/Auth/components/OnboardingPaper/OnboardingPaper'
 import styles from '@/features/auth/components/OnboardingPaper/OnboardingPaper.module.scss'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'

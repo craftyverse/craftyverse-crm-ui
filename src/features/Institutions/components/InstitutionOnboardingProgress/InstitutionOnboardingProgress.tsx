@@ -1,7 +1,6 @@
 import { CrmIcon } from '@/components/elements'
 import styles from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
 import clsx from 'clsx'
-import React from 'react'
 
 export type InstitutionOnboardingStep = 'basic-details' | 'create-faculties' | 'review'
 
@@ -31,16 +30,22 @@ interface InstitutionOnboardingBadgeProps {
   title: string
   subtitle: string
   isActive: boolean
+  isCompleted?: boolean
 }
 
 export const InstitutionOnboardingBadge: React.FC<InstitutionOnboardingBadgeProps> = ({
   title,
   subtitle,
   isActive,
+  isCompleted = false,
 }) => {
   return (
     <div className={clsx(styles.badgeContainer, { [styles.activeBadge]: isActive })}>
-      {!isActive ? (
+      {isCompleted ? (
+        <div className={styles.completedStepIcon} role='img' aria-label='Completed'>
+          <CrmIcon name='check' color='var(--color-greyscale-0)' stroke='currentColor' size={'medium'} />
+        </div>
+      ) : !isActive ? (
         <div className={styles.uncheckedChecker} />
       ) : (
         <div className={styles.activeStepIcon}>
@@ -48,8 +53,22 @@ export const InstitutionOnboardingBadge: React.FC<InstitutionOnboardingBadgeProp
         </div>
       )}
       <div className={styles.badgeContents}>
-        <span className={clsx(styles.badgeTitle, { [styles.activeBadgeTitle]: isActive })}>{title}</span>
-        <span className={clsx(styles.badgeSubtitle, { [styles.activeBadgeSubtitle]: isActive })}>{subtitle}</span>
+        <span
+          className={clsx(styles.badgeTitle, {
+            [styles.activeBadgeTitle]: isActive,
+            [styles.completedBadgeTitle]: isCompleted,
+          })}
+        >
+          {title}
+        </span>
+        <span
+          className={clsx(styles.badgeSubtitle, {
+            [styles.activeBadgeSubtitle]: isActive,
+            [styles.completedBadgeSubtitle]: isCompleted,
+          })}
+        >
+          {subtitle}
+        </span>
       </div>
     </div>
   )
@@ -60,17 +79,20 @@ interface InstitutionOnboardingProgressProps {
 }
 
 export const InstitutionOnboardingProgress: React.FC<InstitutionOnboardingProgressProps> = ({ activeStep }) => {
+  const activeStepIndex = institutionOnboardingSteps.findIndex((step) => step.id === activeStep)
+
   return (
     <div className={styles.progressContainer}>
       <div className={styles.title}>
         <span>{'getting started'.toLocaleUpperCase()}</span>
       </div>
       <div className={styles.contents}>
-        {institutionOnboardingSteps.map((step) => {
+        {institutionOnboardingSteps.map((step, index) => {
           return (
             <InstitutionOnboardingBadge
               key={step.id}
               isActive={step.id === activeStep}
+              isCompleted={index < activeStepIndex}
               title={step.title}
               subtitle={step.subtitle}
             />

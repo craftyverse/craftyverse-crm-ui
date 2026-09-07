@@ -20,7 +20,7 @@ vi.mock('@/providers', () => ({
   IconProvider: ({ children }: { children?: ReactNode }) => children,
 }))
 
-vi.mock('@/features/auth/AuthRoutes', () => ({
+vi.mock('@/features/Auth/AuthRoutes', () => ({
   AuthRoutes: () => <div>Auth routes</div>,
 }))
 

@@ -1,4 +1,4 @@
-import { OnboardingPaperHeading } from '@/features/auth/components/OnboardingPaperHeading/OnboardingPaperHeading'
+import { OnboardingPaperHeading } from '@/features/Auth/components/OnboardingPaperHeading/OnboardingPaperHeading'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 

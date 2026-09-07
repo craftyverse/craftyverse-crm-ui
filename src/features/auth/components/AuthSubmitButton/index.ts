@@ -1,1 +1,1 @@
-export { AuthSubmitButton } from '@/features/auth/components/AuthSubmitButton/AuthSubmitButton'
+export { AuthSubmitButton } from '@/features/Auth/components/AuthSubmitButton/AuthSubmitButton'

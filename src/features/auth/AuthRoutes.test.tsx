@@ -1,8 +1,8 @@
-import { AuthRoutes } from '@/features/auth/AuthRoutes'
+import { AuthRoutes } from '@/features/Auth/AuthRoutes'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/features/auth/pages/LoginPage', () => ({
+vi.mock('@/features/Auth/pages/LoginPage', () => ({
   LoginPage: () => <div>Login page</div>,
 }))
 

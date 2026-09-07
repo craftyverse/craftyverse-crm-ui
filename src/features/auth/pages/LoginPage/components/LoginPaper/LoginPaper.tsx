@@ -1,10 +1,9 @@
 import { CrmFormField, CrmSmartForm } from '@/components/controls'
 import { CrmErrorMessage } from '@/components/elements'
-import { AuthSubmitButton } from '@/features/auth/components/AuthSubmitButton'
-import { OnboardingPaper } from '@/features/auth/components/OnboardingPaper'
-import { OnboardingPaperHeading } from '@/features/auth/components/OnboardingPaperHeading'
+import { AuthSubmitButton } from '@/features/Auth/components/AuthSubmitButton'
+import { OnboardingPaper } from '@/features/Auth/components/OnboardingPaper'
+import { OnboardingPaperHeading } from '@/features/Auth/components/OnboardingPaperHeading'
 import styles from '@/features/auth/pages/LoginPage/components/LoginPaper/LoginPaper.module.scss'
-import React from 'react'
 import { useForm, type RegisterOptions } from 'react-hook-form'
 
 export type LoginFormValues = {

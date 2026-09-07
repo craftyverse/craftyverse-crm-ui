@@ -1,1 +1,1 @@
-export { LoginPage } from '@/features/auth/pages/LoginPage/LoginPage'
+export { LoginPage } from '@/features/Auth/pages/LoginPage/LoginPage'

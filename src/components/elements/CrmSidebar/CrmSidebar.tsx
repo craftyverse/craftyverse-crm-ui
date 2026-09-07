@@ -3,7 +3,6 @@ import type { CrmSidebarSectionConfig } from '@/components/elements/CrmSidebar/C
 import { CrmSidebarGroup } from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup'
 import { CrmSidebarHeader } from '@/components/elements/CrmSidebar/CrmSidebarHeader/CrmSidebarHeader'
 import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem'
-import React from 'react'
 
 interface CrmSidebarProps {
   sections: CrmSidebarSectionConfig[]

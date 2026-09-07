@@ -6,7 +6,6 @@ import {
   type InstitutionOnboardingStep,
 } from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
 import styles from '@/features/Institutions/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
-import React from 'react'
 import { Outlet, useLocation } from 'react-router'
 
 const stepByPaths: Record<string, InstitutionOnboardingStep> = {

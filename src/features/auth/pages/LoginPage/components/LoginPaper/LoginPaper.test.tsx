@@ -1,4 +1,4 @@
-import { LoginPaper } from '@/features/auth/pages/LoginPage/components/LoginPaper/LoginPaper'
+import { LoginPaper } from '@/features/Auth/pages/LoginPage/components/LoginPaper/LoginPaper'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 

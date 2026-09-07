@@ -4,7 +4,6 @@ import {
 } from '@/features/Institutions/components/CreateInstitutionForm/CreateInstitutionForm'
 import styles from '@/features/Institutions/pages/CreateInstitutionPage/CreateInstitutionPage.module.scss'
 import { useCreateInstituttionMutation } from '@/store/api/institution.api'
-import React from 'react'
 import { useNavigate } from 'react-router'
 
 export const CreateInstitutionPage: React.FC = () => {

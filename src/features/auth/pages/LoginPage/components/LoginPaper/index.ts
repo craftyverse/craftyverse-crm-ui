@@ -1,1 +1,1 @@
-export { LoginPaper, type LoginFormValues } from '@/features/auth/pages/LoginPage/components/LoginPaper/LoginPaper'
+export { LoginPaper, type LoginFormValues } from '@/features/Auth/pages/LoginPage/components/LoginPaper/LoginPaper'

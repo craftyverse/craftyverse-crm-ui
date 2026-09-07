@@ -1,6 +1,5 @@
 import styles from '@/components/elements/CrmProfile/CrmProfile.module.scss'
 import type { CrmType } from '@craftyverse/types'
-import React from 'react'
 
 interface CrmProfileProps {
   profileHref?: string

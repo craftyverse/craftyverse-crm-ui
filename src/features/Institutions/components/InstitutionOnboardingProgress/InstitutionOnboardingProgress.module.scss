@@ -54,6 +54,21 @@
     }
   }
 
+  .completedStepIcon {
+    display: flex;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-success-800);
+
+    & > svg {
+      display: block;
+    }
+  }
+
   .badgeContents {
     display: flex;
     flex-direction: column;
@@ -68,6 +83,11 @@
       font-weight: var(--font-body-default-bold-weight);
     }
 
+    .completedBadgeTitle {
+      color: var(--color-success-800);
+      font-weight: var(--font-body-default-bold-weight);
+    }
+
     .badgeSubtitle {
       color: var(--color-greyscale-300);
       font-weight: var(--font-body-default-weight);
@@ -75,6 +95,11 @@
 
     .activeBadgeSubtitle {
       color: var(--color-primary-300);
+      font-weight: var(--font-body-default-weight);
+    }
+
+    .completedBadgeSubtitle {
+      color: var(--color-success-600);
       font-weight: var(--font-body-default-weight);
     }
   }

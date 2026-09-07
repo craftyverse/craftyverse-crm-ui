@@ -1,7 +1,6 @@
 import { CrmIcon } from '@/components/elements'
 import styles from '@/features/auth/components/OnboardingPaperHeading/OnboardingPaperHeading.module.scss'
 import type { IconName } from '@/IconName'
-import React from 'react'
 
 interface OnboardingPaperHeadingProps {
   description: string

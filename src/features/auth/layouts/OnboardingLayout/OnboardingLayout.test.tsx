@@ -1,4 +1,4 @@
-import { OnboardingLayout } from '@/features/auth/layouts/OnboardingLayout/OnboardingLayout'
+import { OnboardingLayout } from '@/features/Auth/layouts/OnboardingLayout/OnboardingLayout'
 import { renderWithProviders, screen } from '@/test'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'

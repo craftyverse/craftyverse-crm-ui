@@ -1,7 +1,7 @@
 import { CraftyverseLogo } from '@/components/brand'
 import styles from '@/features/auth/components/OnboardingPaper/OnboardingPaper.module.scss'
 import clsx from 'clsx'
-import React, { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 interface OnboardingPaperProps {
   topCta?: ReactNode

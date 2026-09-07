@@ -61,7 +61,10 @@ describe('InstitutionOnboardingProgress', () => {
 
     expect(screen.getByText(activeTitle)).toHaveClass(styles.activeBadgeTitle)
     expect(container.querySelectorAll(`.${styles.activeBadge}`)).toHaveLength(1)
+    const completedCount = steps.findIndex((step) => step.activeStep === activeStep)
+    expect(screen.queryAllByRole('img', { name: 'Completed' })).toHaveLength(completedCount)
     expect(container.querySelectorAll(`.${styles.activeStepIcon}`)).toHaveLength(1)
-    expect(container.querySelectorAll(`.${styles.uncheckedChecker}`)).toHaveLength(2)
+    expect(container.querySelectorAll(`.${styles.completedStepIcon}`)).toHaveLength(completedCount)
+    expect(container.querySelectorAll(`.${styles.uncheckedChecker}`)).toHaveLength(2 - completedCount)
   })
 })

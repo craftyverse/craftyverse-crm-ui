@@ -1,4 +1,4 @@
-import { AuthSubmitButton } from '@/features/auth/components/AuthSubmitButton/AuthSubmitButton'
+import { AuthSubmitButton } from '@/features/Auth/components/AuthSubmitButton/AuthSubmitButton'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
 

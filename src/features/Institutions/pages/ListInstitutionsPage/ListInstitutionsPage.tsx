@@ -1,5 +1,4 @@
 import { CrmButton } from '@/components/controls'
-import React from 'react'
 import { useNavigate } from 'react-router'
 
 export const ListInstitutionPage = () => {

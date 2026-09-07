@@ -2,7 +2,7 @@ import styles from '@/components/controls/CrmButton/CrmButton.module.scss'
 import { CrmCircularProgress } from '@/components/elements'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
-import React, {
+import {
   type CSSProperties,
   type FocusEventHandler,
   type MouseEventHandler,

@@ -1,5 +1,5 @@
-import { OnboardingLayout } from '@/features/auth/layouts/OnboardingLayout'
-import { LoginPage } from '@/features/auth/pages/LoginPage'
+import { OnboardingLayout } from '@/features/Auth/layouts/OnboardingLayout'
+import { LoginPage } from '@/features/Auth/pages/LoginPage'
 import { Navigate, Route, Routes } from 'react-router'
 
 export const AuthRoutes = () => {

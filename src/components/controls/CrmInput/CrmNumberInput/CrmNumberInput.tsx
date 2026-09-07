@@ -1,6 +1,5 @@
 import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput'
 import styles from '@/components/controls/CrmInput/CrmNumberInput/CrmNumberInput.module.scss'
-import React from 'react'
 
 type CrmNumberInputType = 'number'
 

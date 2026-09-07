@@ -1,4 +1,4 @@
 export {
   OnboardingPaperHeading,
   TopCta,
-} from '@/features/auth/components/OnboardingPaperHeading/OnboardingPaperHeading'
+} from '@/features/Auth/components/OnboardingPaperHeading/OnboardingPaperHeading'

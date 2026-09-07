@@ -1,4 +1,4 @@
-import { LoginPage } from '@/features/auth/pages/LoginPage/LoginPage'
+import { LoginPage } from '@/features/Auth/pages/LoginPage/LoginPage'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
@@ -19,7 +19,7 @@ vi.mock('@/store/api/auth.api', async (importOriginal) => {
   }
 })
 
-vi.mock('@/features/auth/pages/LoginPage/components/LoginPaper', () => ({
+vi.mock('@/features/Auth/pages/LoginPage/components/LoginPaper', () => ({
   LoginPaper: ({ onSubmit }: { onSubmit: (values: { email: string; password: string }) => Promise<void> }) => (
     <button
       type='button'
