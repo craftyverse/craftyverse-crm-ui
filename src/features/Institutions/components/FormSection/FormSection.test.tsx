@@ -1,7 +1,7 @@
-import { FormSection } from '@/features/Institutions/components/CreateInstitutionForm/components/FormSection/FormSection'
-import styles from '@/features/Institutions/components/CreateInstitutionForm/components/FormSection/FormSection.module.scss'
+import { FormSection } from '@/features/Institutions/components'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { describe, expect, it } from 'vitest'
+import styles from './FormSection.module.scss'
 
 describe('FormSection', () => {
   it('renders its icon, title, and contents in the section layout', () => {

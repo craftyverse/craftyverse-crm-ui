@@ -1,6 +1,6 @@
 import { CrmIcon } from '@/components/elements'
-import styles from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
 import clsx from 'clsx'
+import styles from './InstitutionOnboardingProgress.module.scss'
 
 export type InstitutionOnboardingStep = 'basic-details' | 'create-faculties' | 'review'
 

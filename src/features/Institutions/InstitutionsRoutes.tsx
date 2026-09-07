@@ -1,7 +1,7 @@
-import { InstitutionOnboardingLayout } from '@/features/Institutions/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout'
-import { CreateInstitutionPage } from '@/features/Institutions/pages/CreateInstitutionPage/CreateInstitutionPage'
+import { InstitutionOnboardingLayout } from '@/features/Institutions/layouts'
+import { CreateInstitutionPage } from '@/features/Institutions/pages/CreateInstitutionPage'
 import { Route, Routes } from 'react-router'
-import { CreateFacultiesPage } from './pages/CreateFacultiesPage/CreateFacultiesPage'
+import { CreateFacultiesPage } from './pages/CreateFacultiesPage'
 
 export const InstitutionsRoutes = () => {
   return (

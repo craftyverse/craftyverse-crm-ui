@@ -2,10 +2,10 @@ import {
   InstitutionOnboardingBadge,
   InstitutionOnboardingProgress,
   type InstitutionOnboardingStep,
-} from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
-import styles from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
+} from '@/features/Institutions/components'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
+import styles from './InstitutionOnboardingProgress.module.scss'
 
 describe('InstitutionOnboardingBadge', () => {
   it('renders an inactive badge with an unchecked indicator', () => {

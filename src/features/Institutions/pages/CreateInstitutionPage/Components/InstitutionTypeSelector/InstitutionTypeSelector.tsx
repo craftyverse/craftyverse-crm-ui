@@ -1,7 +1,7 @@
 import { CrmIcon } from '@/components/elements'
-import styles from '@/features/Institutions/components/CreateInstitutionForm/components/InstitutionTypeSelector/InstitutionTypeSelector.module.scss'
 import type { IconName } from '@/IconName'
 import clsx from 'clsx'
+import styles from './InstitutionTypeSelector.module.scss'
 
 interface InstitutionTypeSelectorProps {
   icon: IconName

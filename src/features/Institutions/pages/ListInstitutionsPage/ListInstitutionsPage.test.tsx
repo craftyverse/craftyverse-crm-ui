@@ -1,4 +1,4 @@
-import { ListInstitutionPage } from '@/features/Institutions/pages/ListInstitutionsPage/ListInstitutionsPage'
+import { ListInstitutionPage } from '@/features/Institutions/pages/ListInstitutionsPage'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'

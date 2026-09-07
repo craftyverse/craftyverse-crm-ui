@@ -1,9 +1,9 @@
 import { CrmFormField } from '@/components/controls'
 import { CrmFormDropdownInput } from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput/CrmFormDropdownInput'
-import type { CreateInstitutionFormValues } from '@/features/Institutions/components/CreateInstitutionForm/CreateInstitutionForm'
-import { FormSection } from '@/features/Institutions/components/CreateInstitutionForm/components/FormSection/FormSection'
-import styles from '@/features/Institutions/components/CreateInstitutionForm/components/InstitutionLocationSection/InstitutionLocationSection.module.scss'
+import { FormSection } from '@/features/Institutions/components'
 import type { Control } from 'react-hook-form'
+import type { CreateInstitutionFormValues } from '../../CreateInstitutionForm'
+import styles from './InstitutionLocationSection.module.scss'
 
 interface InstitutionLocationSectionProps {
   control: Control<CreateInstitutionFormValues>
