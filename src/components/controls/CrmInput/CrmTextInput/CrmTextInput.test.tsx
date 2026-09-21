@@ -29,12 +29,15 @@ describe('CrmTextInput', () => {
     expect(() => fireEvent.click(screen.getByRole('button'))).not.toThrow()
   })
 
+  it('hides the clear control when the value is unset', () => {
+    renderWithProviders(<CrmTextInput label='Name' onChange={vi.fn()} value={undefined} />)
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
   it('hides the clear control when empty, disabled, read-only, or not clearable', () => {
     const { rerender } = renderWithProviders(<CrmTextInput label='Name' onChange={vi.fn()} value='' />)
 
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
-
-    rerender(<CrmTextInput label='Name' onChange={vi.fn()} value={null} />)
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
 
     rerender(<CrmTextInput disabled label='Name' onChange={vi.fn()} value='Ada' />)

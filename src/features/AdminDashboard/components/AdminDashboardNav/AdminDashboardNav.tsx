@@ -1,5 +1,4 @@
 import { CrmSidebar } from '@/components/elements/CrmSidebar/CrmSidebar'
-import React from 'react'
 
 export const AdminDashboardNav: React.FC = () => {
   return (

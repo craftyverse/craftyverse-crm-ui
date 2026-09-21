@@ -2,7 +2,7 @@ import styles from '@/components/elements/CrmAlert/CrmAlert.module.scss'
 import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { IconName } from '@/IconName'
 import clsx from 'clsx'
-import React, { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 type CrmAlertVariant = 'success' | 'warning' | 'error' | 'info'
 

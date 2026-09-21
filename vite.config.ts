@@ -21,7 +21,13 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text'],
-      include: ['src/App.tsx', 'src/components/**/*.tsx', 'src/features/**/*.tsx', 'src/providers/**/*.{ts,tsx}'],
+      include: [
+        'src/App.tsx',
+        'src/components/**/*.tsx',
+        'src/features/**/*.tsx',
+        'src/providers/**/*.{ts,tsx}',
+        'src/utils/**/*.ts',
+      ],
       exclude: [
         '**/*.test.*',
         '**/*.stories.*',

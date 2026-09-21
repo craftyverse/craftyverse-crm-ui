@@ -1,0 +1,28 @@
+.contents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-16);
+  height: 300px;
+
+  & > span {
+    font-weight: var(--font-body-default-bold-weight);
+  }
+
+  & > p {
+    color: var(--color-greyscale-500);
+  }
+
+  .addFacultyBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+
+  .iconWrapper {
+    padding: var(--spacing-24);
+    background-color: var(--color-greyscale-100);
+    border-radius: var(--radius-16);
+  }
+}

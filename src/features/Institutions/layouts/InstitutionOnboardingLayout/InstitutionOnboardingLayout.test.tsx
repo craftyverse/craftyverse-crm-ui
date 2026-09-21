@@ -1,17 +1,21 @@
 import progressStyles from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
-import { InstitutionOnboardingLayout } from '@/features/Institutions/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout'
-import styles from '@/features/Institutions/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
+import { InstitutionOnboardingLayout } from '@/features/Institutions/layouts'
 import { renderWithProviders } from '@/test'
 import { screen, within } from '@testing-library/react'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'
+import styles from './InstitutionOnboardingLayout.module.scss'
 
 describe('InstitutionOnboardingLayout', () => {
   const routes = [
-    { path: '/institution-onboarding/details', activeTitle: 'Institution Details' },
-    { path: '/institution-onboarding/faculties', activeTitle: 'Add Faculties' },
-    { path: '/institution-onboarding/review', activeTitle: 'Review' },
-    { path: '/institution-onboarding/unknown', activeTitle: 'Institution Details' },
+    { path: '/institution-onboarding/details', activeTitle: 'Institution Details', heading: 'Create Institution' },
+    {
+      path: '/institution-onboarding/faculties/institution-1',
+      activeTitle: 'Add Faculties',
+      heading: 'Create Faculties',
+    },
+    { path: '/institution-onboarding/review', activeTitle: 'Review', heading: 'Review Institution' },
+    { path: '/institution-onboarding/unknown', activeTitle: 'Institution Details', heading: 'Create Institution' },
   ]
 
   const renderLayout = (path: string) =>
@@ -24,8 +28,10 @@ describe('InstitutionOnboardingLayout', () => {
       { initialEntries: [path] },
     )
 
-  it.each(routes)('selects the correct progress step at $path', ({ path, activeTitle }) => {
+  it.each(routes)('selects the correct progress step at $path', ({ path, activeTitle, heading }) => {
     const { container } = renderLayout(path)
+
+    expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
 
     const activeBadge = container.querySelector(`.${progressStyles.activeBadge}`)
 
@@ -44,7 +50,8 @@ describe('InstitutionOnboardingLayout', () => {
 
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard')
     expect(screen.getByRole('link', { name: 'Institutions' })).toHaveAttribute('href', '/institutions')
-    expect(screen.getByText('Create Institution')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Create Institution' })).toBeInTheDocument()
+    expect(screen.getByText(/Start by creating your institution's profile/)).toBeInTheDocument()
 
     const exitButton = screen.getByRole('button', { name: 'Exit' })
 

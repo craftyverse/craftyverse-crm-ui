@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@craftyverse/types':
-        specifier: ^0.1.48
-        version: 0.1.48
+        specifier: ^0.2.10
+        version: 0.2.10
       '@reduxjs/toolkit':
         specifier: ^2.12.0
         version: 2.12.0(react-redux@9.3.0(@types/react@19.2.18)(react@19.2.8)(redux@5.0.1))(react@19.2.8)
@@ -217,8 +217,8 @@ packages:
     resolution: {integrity: sha512-ctxtJ/eA+t+6q2++vj5j7FYX3nRu311q1wfYH3xjlLOsczhlhxAg2FWNUXhpGvAw3BWo1xBcvOV6/YLc2r5FJw==}
     hasBin: true
 
-  '@craftyverse/types@0.1.48':
-    resolution: {integrity: sha512-4c1LsmZ7sCEicB1nTek8mi1YQsfnfIYq38GYIvLutMrMnvg4A8sk2/pao7iHavF4txZpTZ6VJkc7QA7Ylc2sSg==}
+  '@craftyverse/types@0.2.10':
+    resolution: {integrity: sha512-rsSaaUySQs7RMjogCSmsLgYvSZ4ulcLxM1wN8w7CvLAkzVfMYDf76xsFm49b5uxtK0iM52Psto/QcErQ+d5ldQ==}
 
   '@csstools/color-helpers@6.1.1':
     resolution: {integrity: sha512-gLNsunvwf3mCi5u5o46/Z/JcJMnhbHSaZ69rkgPzNM3J4s8hWwpPUQB6/tt0EDFyCiWzxANlx+2LJwpYj4zS1w==}
@@ -2536,7 +2536,7 @@ snapshots:
     dependencies:
       css-tree: 3.2.1
 
-  '@craftyverse/types@0.1.48':
+  '@craftyverse/types@0.2.10':
     dependencies:
       '@sinclair/typebox': 0.34.52
 

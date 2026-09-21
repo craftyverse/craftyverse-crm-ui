@@ -1,0 +1,26 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+
+  & > textarea {
+    background-color: var(--color-greyscale-50);
+    border-radius: var(--radius-16);
+    padding: var(--spacing-16);
+    resize: none;
+    border: none;
+    outline: none;
+    height: 220px;
+    font: inherit;
+    border: 1px solid var(--color-greyscale-200);
+
+    &::placeholder {
+      color: var(--color-greyscale-500);
+      opacity: 1;
+    }
+
+    &:focus-within {
+      border-color: var(--color-primary-400);
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField/CrmFormField'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { useForm, useWatch } from 'react-hook-form'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 type FormValues = {
   email: string
@@ -144,5 +144,131 @@ describe('CrmFormField', () => {
 
     fireEvent.change(input, { target: { value: '9' } })
     expect(screen.getByTestId('count-value')).toHaveTextContent('9')
+  })
+})
+
+const TextareaHarness = ({
+  onSubmit,
+  disabled = false,
+}: {
+  onSubmit: (values: { description: string }) => void
+  disabled?: boolean
+}) => {
+  const { control, handleSubmit, reset } = useForm({
+    defaultValues: { description: '' },
+    mode: 'onBlur',
+  })
+  return (
+    <form noValidate onSubmit={handleSubmit(onSubmit)}>
+      <CrmFormField
+        variant='textarea'
+        name='description'
+        control={control}
+        disabled={disabled}
+        fullWidth
+        rules={{ required: 'Enter a description' }}
+        inputProps={{
+          label: 'Description',
+          placeholder: 'Enter details',
+          id: 'description',
+          'aria-describedby': 'description-hint',
+        }}
+      />
+      <span id='description-hint'>Include relevant details</span>
+      <button type='submit'>Save</button>
+      <button type='button' onClick={() => reset()}>
+        Reset
+      </button>
+    </form>
+  )
+}
+
+describe('CrmFormField textarea', () => {
+  it('validates on blur, focuses invalid fields, submits multiline text, and resets', async () => {
+    const onSubmit = vi.fn()
+    renderWithProviders(<TextareaHarness onSubmit={onSubmit} />)
+    const textarea = screen.getByRole('textbox', { name: 'Description' })
+    expect(textarea.tagName).toBe('TEXTAREA')
+    expect(textarea).toHaveValue('')
+    expect(textarea).toHaveAttribute('placeholder', 'Enter details')
+    expect(textarea).toBeRequired()
+    expect(textarea.parentElement).toHaveStyle({ width: '100%' })
+
+    fireEvent.blur(textarea)
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Enter a description'))
+    expect(textarea).toHaveAttribute('aria-invalid', 'true')
+    expect(textarea).toHaveAttribute('aria-describedby', 'description-hint description-error')
+
+    fireEvent.submit(screen.getByRole('button', { name: 'Save' }).closest('form')!)
+    await waitFor(() => expect(textarea).toHaveFocus())
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    fireEvent.change(textarea, { target: { value: 'First line\nSecond line' } })
+    fireEvent.submit(screen.getByRole('button', { name: 'Save' }).closest('form')!)
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled())
+    expect(onSubmit.mock.calls[0][0]).toEqual({ description: 'First line\nSecond line' })
+    expect(textarea).toHaveAttribute('aria-describedby', 'description-hint')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await waitFor(() => expect(textarea).toHaveValue(''))
+  })
+
+  it('disables the native textarea', () => {
+    renderWithProviders(<TextareaHarness onSubmit={vi.fn()} disabled />)
+    expect(screen.getByRole('textbox', { name: 'Description' })).toBeDisabled()
+  })
+})
+
+const OptionalTextareaHarness = ({
+  bare = false,
+  required,
+}: {
+  bare?: boolean
+  required?: boolean | { value: boolean; message: string }
+}) => {
+  const { control } = useForm<{ description: string | null }>({ defaultValues: { description: null } })
+  return (
+    <CrmFormField
+      control={control}
+      name='description'
+      variant='textarea'
+      rules={required === undefined ? undefined : { required }}
+      inputProps={bare ? undefined : { label: 'Description', width: 280 }}
+    />
+  )
+}
+
+describe('CrmFormField textarea options', () => {
+  it('normalizes a null value and respects a configured width', () => {
+    renderWithProviders(<OptionalTextareaHarness />)
+    const textarea = screen.getByRole('textbox', { name: 'Description' })
+    expect(textarea).toHaveValue('')
+    expect(textarea.parentElement).toHaveStyle({ width: '280px' })
+    expect(textarea).not.toBeRequired()
+    fireEvent.change(textarea, { target: { value: 'Notes' } })
+    expect(textarea).toHaveValue('Notes')
+  })
+
+  it('works without input props or a configured width', () => {
+    renderWithProviders(<OptionalTextareaHarness bare />)
+    const textarea = screen.getByRole('textbox')
+    expect(textarea).toHaveValue('')
+    expect(textarea.parentElement?.style.width).toBe('')
+  })
+
+  it.each([
+    { rule: true, expected: true },
+    { rule: false, expected: false },
+    { rule: { value: true, message: 'Required' }, expected: true },
+    { rule: { value: false, message: 'Optional' }, expected: false },
+  ])('maps required rule $rule to native required=$expected', ({ rule, expected }) => {
+    renderWithProviders(<OptionalTextareaHarness required={rule} />)
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).required).toBe(expected)
+    expect(screen.queryByText('*') !== null).toBe(expected)
+  })
+
+  it('stretches password fields to full width', () => {
+    renderWithProviders(<PasswordFieldHarness fullWidth />)
+    expect(screen.getByLabelText('Password').parentElement?.parentElement).toHaveStyle({ width: '100%' })
   })
 })

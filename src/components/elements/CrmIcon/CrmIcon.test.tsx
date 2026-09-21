@@ -1,5 +1,5 @@
 import { CrmIcon } from '@/components/elements/CrmIcon/CrmIcon'
-import { IconContext, type IconMap } from '@/providers/IconContext'
+import { IconContext, type IconMap } from '@/providers/Icon/IconContext'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { testIcons } from '@/test/icons'
 import type { ReactElement } from 'react'

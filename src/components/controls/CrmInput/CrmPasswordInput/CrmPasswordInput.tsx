@@ -1,6 +1,6 @@
 import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput'
 import { CrmIcon } from '@/components/elements'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 type CrmPasswordInputType = 'password'
 

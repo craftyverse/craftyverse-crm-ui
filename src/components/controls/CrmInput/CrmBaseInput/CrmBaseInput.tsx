@@ -2,7 +2,7 @@ import styles from '@/components/controls/CrmInput/CrmBaseInput/CrmBaseInput.mod
 import { CrmErrorMessage } from '@/components/elements'
 import clsx from 'clsx'
 import { AnimatePresence } from 'framer-motion'
-import React, { useId, type CSSProperties, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 
 interface CrmBaseInputProps extends Omit<React.ComponentPropsWithRef<'input'>, 'type' | 'height' | 'width'> {
   type: 'text' | 'email' | 'password' | 'number' | 'search' | 'url' | 'tel'

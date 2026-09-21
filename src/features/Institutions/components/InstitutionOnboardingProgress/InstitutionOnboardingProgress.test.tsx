@@ -2,10 +2,10 @@ import {
   InstitutionOnboardingBadge,
   InstitutionOnboardingProgress,
   type InstitutionOnboardingStep,
-} from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
-import styles from '@/features/Institutions/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
+} from '@/features/Institutions/components'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
+import styles from './InstitutionOnboardingProgress.module.scss'
 
 describe('InstitutionOnboardingBadge', () => {
   it('renders an inactive badge with an unchecked indicator', () => {
@@ -61,7 +61,10 @@ describe('InstitutionOnboardingProgress', () => {
 
     expect(screen.getByText(activeTitle)).toHaveClass(styles.activeBadgeTitle)
     expect(container.querySelectorAll(`.${styles.activeBadge}`)).toHaveLength(1)
+    const completedCount = steps.findIndex((step) => step.activeStep === activeStep)
+    expect(screen.queryAllByRole('img', { name: 'Completed' })).toHaveLength(completedCount)
     expect(container.querySelectorAll(`.${styles.activeStepIcon}`)).toHaveLength(1)
-    expect(container.querySelectorAll(`.${styles.uncheckedChecker}`)).toHaveLength(2)
+    expect(container.querySelectorAll(`.${styles.completedStepIcon}`)).toHaveLength(completedCount)
+    expect(container.querySelectorAll(`.${styles.uncheckedChecker}`)).toHaveLength(2 - completedCount)
   })
 })

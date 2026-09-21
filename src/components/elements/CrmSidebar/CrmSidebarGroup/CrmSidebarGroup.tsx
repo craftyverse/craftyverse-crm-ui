@@ -3,7 +3,7 @@ import type { CrmSidebarGroupConfig } from '@/components/elements/CrmSidebar/Crm
 import styles from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup.module.scss'
 import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem'
 import { AnimatePresence, motion, type Transition, type Variants } from 'framer-motion'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 export interface CrmSidebarGroupProps {
   group: CrmSidebarGroupConfig

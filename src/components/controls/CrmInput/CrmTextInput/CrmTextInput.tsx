@@ -1,6 +1,6 @@
 import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput'
 import { CrmIcon } from '@/components/elements'
-import React, { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 /** HTML input types intended for text-based values. */
 type CrmTextInputType = 'text' | 'email' | 'search' | 'url' | 'tel'

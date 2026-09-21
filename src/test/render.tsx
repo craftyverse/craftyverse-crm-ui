@@ -1,3 +1,4 @@
+import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { createAppStore, type AppPreloadedState, type AppStore } from '@/store'
 import { TestIconProvider } from '@/test/icons'
 import { render, type RenderOptions } from '@testing-library/react'
@@ -23,10 +24,11 @@ export const renderWithProviders = (
   }: RenderWithProvidersOptions = {},
 ) => {
   const Wrapper = ({ children }: PropsWithChildren) => {
+    const modalContent = <CrmModalManagerProvider>{children}</CrmModalManagerProvider>
     const content: ReactNode = withRouter ? (
-      <MemoryRouter initialEntries={initialEntries}>{children}</MemoryRouter>
+      <MemoryRouter initialEntries={initialEntries}>{modalContent}</MemoryRouter>
     ) : (
-      children
+      modalContent
     )
 
     return (

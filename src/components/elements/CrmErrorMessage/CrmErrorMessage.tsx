@@ -1,7 +1,7 @@
 import { CrmIcon } from '@/components/elements'
 import styles from '@/components/elements/CrmErrorMessage/CrmErrorMessage.module.scss'
 import { motion, useReducedMotion, type MotionProps } from 'framer-motion'
-import React, { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 interface CrmErrorMessageProps {
   children: ReactNode

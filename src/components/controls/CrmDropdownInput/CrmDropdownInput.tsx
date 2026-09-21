@@ -3,7 +3,7 @@ import { CrmErrorMessage, CrmIcon } from '@/components/elements'
 import type { IconName } from '@/IconName'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
-import React, { useId, useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 
 export type DropdownInputOption<T = string | number> = {
   label: string

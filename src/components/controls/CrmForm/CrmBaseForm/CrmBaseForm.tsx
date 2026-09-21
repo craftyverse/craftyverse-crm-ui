@@ -1,6 +1,6 @@
 import styles from '@/components/controls/CrmForm/CrmBaseForm/CrmBaseForm.module.scss'
 import clsx from 'clsx'
-import React, { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import {
   type FieldValues,
   type FormState,

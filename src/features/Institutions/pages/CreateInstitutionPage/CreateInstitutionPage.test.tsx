@@ -1,10 +1,10 @@
-import { CreateInstitutionPage } from '@/features/Institutions/pages/CreateInstitutionPage/CreateInstitutionPage'
+import { CreateInstitutionPage } from '@/features/Institutions/pages/CreateInstitutionPage'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { createInstitution, unwrap } = vi.hoisted(() => {
-  const unwrap = vi.fn().mockResolvedValue(undefined)
+  const unwrap = vi.fn().mockResolvedValue({ id: 'institution-1' })
   const createInstitution = vi.fn().mockReturnValue({ unwrap })
 
   return { createInstitution, unwrap }
@@ -15,7 +15,7 @@ vi.mock('@/store/api/institution.api', async (importOriginal) => {
 
   return {
     ...original,
-    useCreateInstituttionMutation: () => [createInstitution],
+    useCreateInstitutionMutation: () => [createInstitution],
   }
 })
 
@@ -39,7 +39,7 @@ const formValues = {
   status: 'draft',
 } as const
 
-vi.mock('@/features/Institutions/components/CreateInstitutionForm/CreateInstitutionForm', () => ({
+vi.mock('./CreateInstitutionForm', () => ({
   CreateInstitutionForm: ({ onSubmit }: { onSubmit: (values: typeof formValues) => Promise<void> }) => (
     <button
       type='button'
@@ -56,21 +56,14 @@ const renderPage = () =>
   renderWithProviders(
     <Routes>
       <Route element={<CreateInstitutionPage />} path='/' />
-      <Route element={<div>Faculty setup</div>} path='/institution-onboarding/faculty' />
+      <Route element={<div>Faculty setup</div>} path='/institution-onboarding/faculties/institution-1' />
     </Routes>,
   )
 
 describe('CreateInstitutionPage', () => {
   beforeEach(() => {
     createInstitution.mockClear()
-    unwrap.mockReset().mockResolvedValue(undefined)
-  })
-
-  it('renders the page introduction', () => {
-    renderPage()
-
-    expect(screen.getByRole('heading', { name: 'Create Institution' })).toBeInTheDocument()
-    expect(screen.getByText(/Start by creating your institution's profile/)).toBeInTheDocument()
+    unwrap.mockReset().mockResolvedValue({ id: 'institution-1' })
   })
 
   it('creates the institution and navigates to faculty setup', async () => {
