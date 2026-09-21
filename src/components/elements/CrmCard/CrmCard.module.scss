@@ -62,7 +62,7 @@
 
     .facultyInfoContainer {
       display: flex;
-      gap: var(--spacing-4)
+      gap: var(--spacing-4);
     }
     .institutionName {
       font-size: var(--font-body-large-bold-size);
@@ -71,7 +71,7 @@
       font-weight: var(--font-body-large-bold-weight);
     }
 
-    .institutionDescripiton{
+    .institutionDescripiton {
       color: var(--color-greyscale-500);
     }
 
@@ -80,7 +80,7 @@
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      
+
       .status {
         color: var(--color-primary-500);
         font-weight: var(--font-body-default-bold-weight);
@@ -89,13 +89,11 @@
         display: flex;
         align-items: center;
         gap: var(--spacing-4);
-  
+
         & > span {
-          color: var(--color-primary-400)
+          color: var(--color-primary-400);
         }
       }
     }
-
-    
   }
 }

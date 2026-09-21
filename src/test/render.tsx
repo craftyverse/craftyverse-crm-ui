@@ -1,3 +1,4 @@
+import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { createAppStore, type AppPreloadedState, type AppStore } from '@/store'
 import { TestIconProvider } from '@/test/icons'
 import { render, type RenderOptions } from '@testing-library/react'
@@ -42,4 +43,3 @@ export const renderWithProviders = (
     ...render(ui, { wrapper: Wrapper, ...renderOptions }),
   }
 }
-import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'

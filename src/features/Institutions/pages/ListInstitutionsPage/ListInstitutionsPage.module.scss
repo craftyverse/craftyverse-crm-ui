@@ -53,8 +53,6 @@
   border-radius: var(--radius-16);
   cursor: pointer;
 
-
-
   .addInstitutionCardContents {
     display: flex;
     flex-direction: column;
@@ -67,15 +65,13 @@
       letter-spacing: var(--font-body-large-bold-letter-spacing);
       font-weight: var(--font-body-large-bold-weight);
     }
-  
-     & > span {
+
+    & > span {
       width: 200px;
       text-align: center;
       color: var(--color-greyscale-500);
-     }
+    }
   }
-
-
 
   .addInstitutionCardIconWrapper {
     background-color: var(--color-greyscale-0);
