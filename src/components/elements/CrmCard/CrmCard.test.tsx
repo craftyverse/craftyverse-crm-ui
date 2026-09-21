@@ -9,6 +9,7 @@ const defaultProps = {
   description: 'A specialist institution focused on applied digital learning.',
   location: { city: 'Sydney', state: 'NSW' },
   facultyCount: 12,
+  status: 'Active',
   defaultWidth: '360px',
 } satisfies ComponentProps<typeof CrmCard>
 
@@ -16,6 +17,7 @@ describe('CrmCard', () => {
   it('renders institution details and the requested card width', () => {
     const { container } = renderWithProviders(<CrmCard {...defaultProps} />)
 
+    expect(screen.getByText(defaultProps.status)).toBeInTheDocument()
     expect(screen.getByText(defaultProps.name)).toBeInTheDocument()
     expect(screen.getByText(defaultProps.description)).toBeInTheDocument()
     expect(screen.getByText('Sydney, NSW')).toBeInTheDocument()
@@ -54,6 +56,15 @@ describe('CrmCard', () => {
     expect(onCardClick).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: 'View Institution' }))
 
+    expect(onCardClick).toHaveBeenCalledOnce()
+  })
+
+  it('renders a custom CTA and calls its click handler', () => {
+    const onCardClick = vi.fn()
+    renderWithProviders(<CrmCard {...defaultProps} ctaLabel='Continue setup' onCardClick={onCardClick} />)
+
+    expect(screen.queryByRole('button', { name: 'View Institution' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Continue setup' }))
     expect(onCardClick).toHaveBeenCalledOnce()
   })
 

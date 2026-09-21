@@ -1,7 +1,7 @@
 import { CrmCircularProgress } from '@/components/elements'
 import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRoutes'
 import { AuthRoutes } from '@/features/Auth/AuthRoutes'
-import { InstitutionsRoutes } from '@/features/Institutions/InstitutionsRoutes'
+import { InstitutionOnboardingRoutes } from '@/features/InstitutionOnboarding/InstitutionOnboardingRoutes'
 import { IconProvider } from '@/providers'
 import { useCurrentActiveUserQuery } from '@/store/api/auth.api'
 import type { PropsWithChildren } from 'react'
@@ -29,7 +29,7 @@ function App() {
           <AuthBootstrap>
             <AuthRoutes />
             <AdminDashboardRoutes />
-            <InstitutionsRoutes />
+            <InstitutionOnboardingRoutes />
           </AuthBootstrap>
         </CrmModalManagerProvider>
       </BrowserRouter>
