@@ -15,6 +15,7 @@ interface FormSectionProps {
   defaultExpanded?: boolean
   isExpanded?: boolean
   onExpand?: (expanded: boolean) => void
+  isSectionCentered?: boolean
 }
 
 const sectionContentsTransition: Transition = {
@@ -41,6 +42,7 @@ export const FormSection: React.FC<FormSectionProps> = ({
   defaultExpanded,
   collapsible,
   onExpand,
+  isSectionCentered,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(defaultExpanded ?? false)
   const shouldReduceMotion = useReducedMotion()
@@ -84,7 +86,7 @@ export const FormSection: React.FC<FormSectionProps> = ({
         {(!collapsible || expanded) && (
           <motion.div
             animate='expanded'
-            className={styles.content}
+            className={clsx(styles.content, { [styles.sectionCentered]: isSectionCentered })}
             exit='collapsed'
             initial='collapsed'
             transition={shouldReduceMotion ? { duration: 0 } : sectionContentsTransition}

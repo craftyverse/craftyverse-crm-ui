@@ -1,5 +1,5 @@
 import { IconNames, type IconName } from '@/IconName'
-import { IconContext, type IconMap } from '@/providers/IconContext'
+import { IconContext, type IconMap } from '@/providers/Icon/IconContext'
 import type { PropsWithChildren } from 'react'
 
 const stubSymbol = (name: IconName) =>

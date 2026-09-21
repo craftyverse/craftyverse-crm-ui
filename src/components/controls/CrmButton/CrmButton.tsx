@@ -19,7 +19,7 @@ interface CrmButtonProps {
   disabled?: boolean
   isLoading?: boolean
   children: ReactNode
-  variant?: 'filled' | 'outlined'
+  variant?: 'filled' | 'outlined' | 'tertiary'
   buttonSize: 'large' | 'medium' | 'small'
   onClick?: MouseEventHandler<HTMLButtonElement>
   onFocus?: FocusEventHandler
@@ -29,6 +29,7 @@ interface CrmButtonProps {
   startAdornment?: ReactNode
   endAdornment?: ReactNode
   className?: string
+  alignment?: 'left' | 'center' | 'right'
 }
 
 interface Ripple {
@@ -94,13 +95,14 @@ export const CrmButton: React.FC<CrmButtonProps> = ({
   fullWidth,
   width,
   className,
+  alignment = 'center',
 }) => {
   const rippleId = useRef(0)
   const [ripples, setRipples] = useState<Ripple[]>([])
   const shouldReduceMotion = useReducedMotion()
 
   const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (disabled || isLoading || shouldReduceMotion) {
+    if (variant === 'tertiary' || disabled || isLoading || shouldReduceMotion) {
       return
     }
 
@@ -122,6 +124,9 @@ export const CrmButton: React.FC<CrmButtonProps> = ({
         [styles.large]: buttonSize === 'large',
         [styles.filled]: variant === 'filled',
         [styles.outlined]: variant === 'outlined',
+        [styles.tertiary]: variant === 'tertiary',
+        [styles.alignLeft]: alignment === 'left',
+        [styles.alignRight]: alignment === 'right',
         [styles.secondary]: buttonColor === 'secondary',
         [styles.disabled]: disabled,
         [styles.fullWidth]: fullWidth,

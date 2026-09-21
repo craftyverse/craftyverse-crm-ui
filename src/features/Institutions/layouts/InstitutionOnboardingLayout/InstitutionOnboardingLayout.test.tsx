@@ -9,7 +9,7 @@ import styles from './InstitutionOnboardingLayout.module.scss'
 describe('InstitutionOnboardingLayout', () => {
   const routes = [
     { path: '/institution-onboarding/details', activeTitle: 'Institution Details', heading: 'Create Institution' },
-    { path: '/institution-onboarding/faculties', activeTitle: 'Add Faculties', heading: 'Add Faculties' },
+    { path: '/institution-onboarding/faculties/institution-1', activeTitle: 'Add Faculties', heading: 'Create Faculties' },
     { path: '/institution-onboarding/review', activeTitle: 'Review', heading: 'Review Institution' },
     { path: '/institution-onboarding/unknown', activeTitle: 'Institution Details', heading: 'Create Institution' },
   ]

@@ -2,7 +2,7 @@ import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
 import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'
 import { InstitutionOnboardingProgress, type InstitutionOnboardingStep } from '@/features/Institutions/components'
-import { Outlet, useLocation } from 'react-router'
+import { matchPath, Outlet, useLocation } from 'react-router'
 import styles from './InstitutionOnboardingLayout.module.scss'
 
 interface InstitutionOnboardingContent {
@@ -18,10 +18,11 @@ const contentByPath: Record<string, InstitutionOnboardingContent> = {
     description:
       "Start by creating your institution's profile. You'll define the academic structure in the next step, while advanced configurations like integrations and team permissions can be managed from the dashboard once setup is complete.",
   },
-  '/institution-onboarding/faculties': {
+  '/institution-onboarding/faculties/:institutionId': {
     activeStep: 'create-faculties',
-    title: 'Add Faculties',
-    description: "Define your institution's academic structure by adding faculties and departments.",
+    title: 'Create Faculties',
+    description:
+      "Faculties are the highest level of your academic structure. You'll organise courses, year groups and subjects within these in the next step.",
   },
   '/institution-onboarding/review': {
     activeStep: 'review',
@@ -32,7 +33,8 @@ const contentByPath: Record<string, InstitutionOnboardingContent> = {
 
 export const InstitutionOnboardingLayout: React.FC = () => {
   const { pathname } = useLocation()
-  const { activeStep, title, description } = contentByPath[pathname] ?? contentByPath['/institution-onboarding/details']
+  const matchedPath = Object.keys(contentByPath).find((path) => matchPath(path, pathname))
+  const { activeStep, title, description } = contentByPath[matchedPath ?? '/institution-onboarding/details']
   return (
     <div className={styles.container}>
       <div className={styles.breadcrumbs}>

@@ -1,5 +1,5 @@
-import { IconProvider } from '@/providers/IconProvider'
-import { useIcons } from '@/providers/useIcons'
+import { useIcons } from '@/providers/Icon/useIcons'
+import { IconProvider } from '@/providers/Icon/IconProvider'
 import { renderWithProviders, screen, waitFor } from '@/test'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 

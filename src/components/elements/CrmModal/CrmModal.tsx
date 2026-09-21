@@ -1,6 +1,7 @@
 import styles from '@/components/elements/CrmModal/CrmModal.module.scss'
 import { CrmModalHeader, type CrmModalHeaderProps } from '@/components/elements/CrmModal/CrmModalHeader/CrmModalHeader'
-import { useCallback, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useCallback, useId, type ReactNode } from 'react'
 
 interface CrmModalProps extends CrmModalHeaderProps {
   children: ReactNode
@@ -12,6 +13,9 @@ interface CrmModalProps extends CrmModalHeaderProps {
 }
 
 export const CrmModal: React.FC<CrmModalProps> = ({ defaultWidth, ...props }) => {
+  const titleId = useId()
+  const reduceMotion = useReducedMotion()
+  const transition = { duration: reduceMotion ? 0 : 0.2, ease: 'easeInOut' as const }
   const { canClose } = props
   const handleClose = useCallback(() => {
     props.onClose?.()
@@ -23,18 +27,39 @@ export const CrmModal: React.FC<CrmModalProps> = ({ defaultWidth, ...props }) =>
     handleClose?.()
   }, [handleClose, canClose])
   return (
-    <div className={styles.wrapper} style={{ width: `${defaultWidth}` }}>
+    <motion.div
+      className={styles.wrapper}
+      initial='hidden'
+      animate='visible'
+      exit='hidden'
+      variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+      transition={transition}
+    >
       <div className={styles.splash} onClick={handleClickAwayOrClose}>
-        <div className={styles.container} onClick={(event) => event.stopPropagation()}>
-          <CrmModalHeader
-            title={props.title}
-            subtitle={props.subtitle}
-            showCloseButton={props.showCloseButton}
-            onClose={handleClickAwayOrClose}
-          />
+        <motion.div
+          variants={{
+            hidden: { scale: reduceMotion ? 1 : 0.96, y: reduceMotion ? 0 : 12 },
+            visible: { scale: 1, y: 0 },
+          }}
+          transition={transition}
+          className={styles.container}
+          style={{ width: defaultWidth }}
+          role='dialog'
+          aria-modal='true'
+          aria-labelledby={props.title ? titleId : undefined}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div id={titleId}>
+            <CrmModalHeader
+              title={props.title}
+              subtitle={props.subtitle}
+              showCloseButton={props.showCloseButton}
+              onClose={handleClickAwayOrClose}
+            />
+          </div>
           {props.children}
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   )
 }

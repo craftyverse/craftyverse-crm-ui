@@ -1,4 +1,4 @@
-import { useIcons } from '@/providers/useIcons'
+import { useIcons } from '@/providers/Icon/useIcons'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 

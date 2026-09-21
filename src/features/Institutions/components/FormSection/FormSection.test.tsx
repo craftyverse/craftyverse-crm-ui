@@ -4,6 +4,22 @@ import { describe, expect, it } from 'vitest'
 import styles from './FormSection.module.scss'
 
 describe('FormSection', () => {
+  it.each([true, false])('supports centered content: %s', (isSectionCentered) => {
+    renderWithProviders(
+      <FormSection icon='network' title='Faculties' isSectionCentered={isSectionCentered}>
+        <span>Section contents</span>
+      </FormSection>,
+    )
+
+    const content = screen.getByText('Section contents').parentElement
+    expect(content).toHaveClass(styles.content)
+    if (isSectionCentered) {
+      expect(content).toHaveClass(styles.sectionCentered)
+    } else {
+      expect(content).not.toHaveClass(styles.sectionCentered)
+    }
+  })
+
   it('renders its icon, title, and contents in the section layout', () => {
     const { container } = renderWithProviders(
       <FormSection icon='building' title='Basic Information'>

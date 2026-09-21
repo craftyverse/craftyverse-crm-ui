@@ -8,7 +8,7 @@ export const InstitutionsRoutes = () => {
     <Routes>
       <Route element={<InstitutionOnboardingLayout />}>
         <Route path='/institution-onboarding/details' element={<CreateInstitutionPage />} />
-        <Route path='/institution-onboarding/faculties' element={<CreateFacultiesPage />} />
+        <Route path='/institution-onboarding/faculties/:institutionId' element={<CreateFacultiesPage />} />
       </Route>
     </Routes>
   )

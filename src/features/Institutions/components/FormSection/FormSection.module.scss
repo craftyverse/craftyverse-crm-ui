@@ -68,6 +68,12 @@
     gap: var(--spacing-24);
     overflow: hidden;
   }
+
+  .sectionCentered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

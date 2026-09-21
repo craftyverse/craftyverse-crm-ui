@@ -21,14 +21,17 @@ export type IconName =
   | 'email-primary'
   | 'eye-off'
   | 'eye'
+  | 'folder-open'
   | 'global'
   | 'graduation-cap'
   | 'landmark'
   | 'layout-grid'
   | 'map-pin'
+  | 'network'
   | 'pencil-filled'
   | 'pencil'
   | 'plug-connected'
+  | 'plus'
   | 'presentation'
   | 'question-circle-outlined'
   | 'receipt'
@@ -57,14 +60,17 @@ export const IconNames: readonly IconName[] = [
   'email-primary',
   'eye-off',
   'eye',
+  'folder-open',
   'global',
   'graduation-cap',
   'landmark',
   'layout-grid',
   'map-pin',
+  'network',
   'pencil-filled',
   'pencil',
   'plug-connected',
+  'plus',
   'presentation',
   'question-circle-outlined',
   'receipt',

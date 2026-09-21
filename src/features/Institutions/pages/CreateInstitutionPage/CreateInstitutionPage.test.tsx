@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { createInstitution, unwrap } = vi.hoisted(() => {
-  const unwrap = vi.fn().mockResolvedValue(undefined)
+  const unwrap = vi.fn().mockResolvedValue({ id: 'institution-1' })
   const createInstitution = vi.fn().mockReturnValue({ unwrap })
 
   return { createInstitution, unwrap }
@@ -15,7 +15,7 @@ vi.mock('@/store/api/institution.api', async (importOriginal) => {
 
   return {
     ...original,
-    useCreateInstituttionMutation: () => [createInstitution],
+    useCreateInstitutionMutation: () => [createInstitution],
   }
 })
 
@@ -56,14 +56,14 @@ const renderPage = () =>
   renderWithProviders(
     <Routes>
       <Route element={<CreateInstitutionPage />} path='/' />
-      <Route element={<div>Faculty setup</div>} path='/institution-onboarding/faculty' />
+      <Route element={<div>Faculty setup</div>} path='/institution-onboarding/faculties/institution-1' />
     </Routes>,
   )
 
 describe('CreateInstitutionPage', () => {
   beforeEach(() => {
     createInstitution.mockClear()
-    unwrap.mockReset().mockResolvedValue(undefined)
+    unwrap.mockReset().mockResolvedValue({ id: 'institution-1' })
   })
 
   it('creates the institution and navigates to faculty setup', async () => {

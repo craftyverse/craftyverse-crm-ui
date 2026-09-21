@@ -23,10 +23,11 @@ export const renderWithProviders = (
   }: RenderWithProvidersOptions = {},
 ) => {
   const Wrapper = ({ children }: PropsWithChildren) => {
+    const modalContent = <CrmModalManagerProvider>{children}</CrmModalManagerProvider>
     const content: ReactNode = withRouter ? (
-      <MemoryRouter initialEntries={initialEntries}>{children}</MemoryRouter>
+      <MemoryRouter initialEntries={initialEntries}>{modalContent}</MemoryRouter>
     ) : (
-      children
+      modalContent
     )
 
     return (
@@ -41,3 +42,4 @@ export const renderWithProviders = (
     ...render(ui, { wrapper: Wrapper, ...renderOptions }),
   }
 }
+import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'

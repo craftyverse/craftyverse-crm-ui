@@ -1,4 +1,5 @@
 import { CrmNumberInput, CrmPasswordInput, CrmTextInput } from '@/components/controls/CrmInput'
+import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput/CrmTextareaInput'
 import { type FieldPath, type FieldValues, type UseControllerProps, useController } from 'react-hook-form'
 
 type FormManagedInputProps = 'name' | 'value' | 'defaultValue' | 'onChange' | 'onBlur' | 'ref' | 'errorMsg' | 'required'
@@ -10,6 +11,8 @@ type SharedFormFieldProps<TValues extends FieldValues, TName extends FieldPath<T
   fullWidth?: boolean
 }
 
+type TextareaInputProps = Omit<React.ComponentProps<typeof CrmTextareaInput>, FormManagedInputProps>
+
 type TextInputProps = Omit<React.ComponentProps<typeof CrmTextInput>, FormManagedInputProps>
 type PasswordInputProps = Omit<React.ComponentProps<typeof CrmPasswordInput>, FormManagedInputProps | 'type'>
 type NumberInputProps = Omit<React.ComponentProps<typeof CrmNumberInput>, FormManagedInputProps | 'type'>
@@ -19,6 +22,10 @@ type CrmFormFieldProps<TValues extends FieldValues, TName extends FieldPath<TVal
   TName
 > &
   (
+    | {
+        variant: 'textarea'
+        inputProps?: TextareaInputProps
+      }
     | {
         variant: 'text'
         inputProps?: TextInputProps
@@ -65,6 +72,16 @@ export const CrmFormField = <TValues extends FieldValues, TName extends FieldPat
   }
 
   switch (props.variant) {
+    case 'textarea':
+      return (
+        <CrmTextareaInput
+          {...props.inputProps}
+          width={fullWidth ? '100%' : props.inputProps?.width}
+          {...sharedProps}
+          value={controller.field.value ?? ''}
+          onChange={controller.field.onChange}
+        />
+      )
     case 'text':
       return (
         <CrmTextInput
