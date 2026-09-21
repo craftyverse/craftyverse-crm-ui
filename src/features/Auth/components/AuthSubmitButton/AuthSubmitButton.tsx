@@ -1,6 +1,6 @@
 import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
-import styles from '@/features/auth/components/AuthSubmitButton/AuthSubmitButton.module.scss'
+import styles from '@/features/Auth/components/AuthSubmitButton/AuthSubmitButton.module.scss'
 import { type ReactNode } from 'react'
 
 interface AuthSubmitButtonProps {

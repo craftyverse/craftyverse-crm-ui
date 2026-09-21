@@ -1,5 +1,5 @@
 import { CrmIcon } from '@/components/elements'
-import styles from '@/features/auth/components/OnboardingPaperHeading/OnboardingPaperHeading.module.scss'
+import styles from '@/features/Auth/components/OnboardingPaperHeading/OnboardingPaperHeading.module.scss'
 import type { IconName } from '@/IconName'
 
 interface OnboardingPaperHeadingProps {

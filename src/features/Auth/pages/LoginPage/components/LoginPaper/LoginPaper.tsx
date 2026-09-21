@@ -3,7 +3,7 @@ import { CrmErrorMessage } from '@/components/elements'
 import { AuthSubmitButton } from '@/features/Auth/components/AuthSubmitButton'
 import { OnboardingPaper } from '@/features/Auth/components/OnboardingPaper'
 import { OnboardingPaperHeading } from '@/features/Auth/components/OnboardingPaperHeading'
-import styles from '@/features/auth/pages/LoginPage/components/LoginPaper/LoginPaper.module.scss'
+import styles from '@/features/Auth/pages/LoginPage/components/LoginPaper/LoginPaper.module.scss'
 import { useForm, type RegisterOptions } from 'react-hook-form'
 
 export type LoginFormValues = {

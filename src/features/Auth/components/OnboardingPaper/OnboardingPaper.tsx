@@ -1,5 +1,5 @@
 import { CraftyverseLogo } from '@/components/brand'
-import styles from '@/features/auth/components/OnboardingPaper/OnboardingPaper.module.scss'
+import styles from '@/features/Auth/components/OnboardingPaper/OnboardingPaper.module.scss'
 import clsx from 'clsx'
 import { type ReactNode } from 'react'
 
