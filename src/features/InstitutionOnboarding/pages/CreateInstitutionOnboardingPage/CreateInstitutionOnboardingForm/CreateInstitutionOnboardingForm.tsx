@@ -1,9 +1,13 @@
 import { CrmButton, CrmSmartForm } from '@/components/controls'
 import { CrmErrorMessage } from '@/components/elements'
+import {
+  BasicInformationSection,
+  DigitalIdentitySection,
+  InstitutionOnboardingLocationSection,
+} from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components'
+import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm.module.scss'
 import type { CommonTypes } from '@craftyverse/types'
 import { useForm } from 'react-hook-form'
-import { BasicInformationSection, DigitalIdentitySection, InstitutionOnboardingLocationSection } from '../Components'
-import styles from './CreateInstitutionOnboardingForm.module.scss'
 
 export type CreateInstitutionOnboardingFormValues = {
   name: string

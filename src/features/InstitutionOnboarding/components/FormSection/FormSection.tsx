@@ -1,9 +1,9 @@
 import { CrmIcon } from '@/components/elements'
+import styles from '@/features/InstitutionOnboarding/components/FormSection/FormSection.module.scss'
 import type { IconName } from '@/IconName'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
 import { useState, type ReactNode } from 'react'
-import styles from './FormSection.module.scss'
 
 interface FormSectionProps {
   children: ReactNode

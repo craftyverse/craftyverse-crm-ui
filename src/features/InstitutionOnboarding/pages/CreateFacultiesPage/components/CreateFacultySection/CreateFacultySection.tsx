@@ -1,12 +1,15 @@
 import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
+import {
+  CreateFacultyModal,
+  type CreateFacultyFormValues,
+} from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal/CreateFacultyModal'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultySection/CreateFacultySection.module.scss'
+import { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import { useCreateFacultyMutation } from '@/store/api/institution-onboarding.api'
 import type { CrmType } from '@craftyverse/types'
-import { CreateFacultyModal, type CreateFacultyFormValues } from '../CreateFacultyModal/CreateFacultyModal'
-import { FacultyRow } from '../FacultyRow/FacultyRow'
 
 interface CreateFacultySectionProps {
   institutionId: string

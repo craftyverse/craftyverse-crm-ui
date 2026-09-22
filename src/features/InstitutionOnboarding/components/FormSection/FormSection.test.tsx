@@ -1,7 +1,7 @@
 import { FormSection } from '@/features/InstitutionOnboarding/components'
+import styles from '@/features/InstitutionOnboarding/components/FormSection/FormSection.module.scss'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { describe, expect, it } from 'vitest'
-import styles from './FormSection.module.scss'
 
 describe('FormSection', () => {
   it.each([true, false])('supports centered content: %s', (isSectionCentered) => {

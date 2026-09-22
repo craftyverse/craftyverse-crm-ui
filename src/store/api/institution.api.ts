@@ -12,7 +12,16 @@ export const institutionApi = crmApi.injectEndpoints({
         params,
       }),
     }),
+
+    retrieveInstitution: builder.query<
+      CrmType.institutionOnboarding.RetrieveInstitutionReply,
+      CrmType.institutionOnboarding.RetrieveInstitutionRequest
+    >({
+      query: (param) => ({
+        url: `/institution/${encodeURIComponent(param.institutionId)}`,
+      }),
+    }),
   }),
 })
 
-export const { useListInstitutionQuery } = institutionApi
+export const { useListInstitutionQuery, useRetrieveInstitutionQuery } = institutionApi

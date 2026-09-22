@@ -5,8 +5,8 @@ import {
   InstitutionOnboardingProgress,
   type InstitutionOnboardingStep,
 } from '@/features/InstitutionOnboarding/components'
+import styles from '@/features/InstitutionOnboarding/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
 import { matchPath, Outlet, useLocation } from 'react-router'
-import styles from './InstitutionOnboardingLayout.module.scss'
 
 interface InstitutionOnboardingContent {
   activeStep: InstitutionOnboardingStep

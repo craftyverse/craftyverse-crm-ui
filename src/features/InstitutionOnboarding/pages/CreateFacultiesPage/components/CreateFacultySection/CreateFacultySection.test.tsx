@@ -1,8 +1,8 @@
 import { CreateFacultySection } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components'
+import type { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { ComponentProps } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { FacultyRow } from '../FacultyRow/FacultyRow'
 
 const { createFaculty, unwrap } = vi.hoisted(() => {
   const unwrap = vi.fn()
@@ -15,7 +15,7 @@ vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
 }))
 
 // Keep row presentation isolated; exercise its real behavior in FacultyRow.test.tsx.
-vi.mock('../FacultyRow/FacultyRow', () => ({
+vi.mock('@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow', () => ({
   FacultyRow: ({ name, code, description, onEdit }: ComponentProps<typeof FacultyRow>) => (
     <article aria-label={name}>
       <h3>{name}</h3>

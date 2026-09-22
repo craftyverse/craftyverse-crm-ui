@@ -3,6 +3,10 @@ import { renderWithProviders, screen } from '@/test'
 import { useParams } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
+vi.mock('@/features/InstitutionOnboarding/pages/ConfirmationPage/ConfirmationPage', () => ({
+  ConfirmationPage: () => <div>Institution confirmation</div>,
+}))
+
 vi.mock('@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage', () => ({
   CreateInstitutionOnboardingPage: () => <div>Institution details form</div>,
 }))
@@ -40,8 +44,7 @@ describe('InstitutionOnboardingRoutes', () => {
       initialEntries: ['/institution-onboarding/confirm/institution-1'],
     })
 
-    // Confirmation currently renders a placeholder until the page is implemented.
-    expect(screen.getByText('hiii')).toBeInTheDocument()
+    expect(screen.getByText('Institution confirmation')).toBeInTheDocument()
     expect(screen.queryByText('GETTING STARTED')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Exit' })).not.toBeInTheDocument()
     expect(screen.queryByText('Institution details form')).not.toBeInTheDocument()

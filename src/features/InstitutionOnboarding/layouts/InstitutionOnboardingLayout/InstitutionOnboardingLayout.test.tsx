@@ -1,10 +1,10 @@
 import progressStyles from '@/features/InstitutionOnboarding/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
 import { InstitutionOnboardingLayout } from '@/features/InstitutionOnboarding/layouts'
+import styles from '@/features/InstitutionOnboarding/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
 import { renderWithProviders } from '@/test'
 import { screen, within } from '@testing-library/react'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import styles from './InstitutionOnboardingLayout.module.scss'
 
 describe('InstitutionOnboardingLayout', () => {
   const routes = [
