@@ -28,8 +28,8 @@ vi.mock('@/features/AdminDashboard/AdminDashboardRoutes', () => ({
   AdminDashboardRoutes: () => <div>Admin routes</div>,
 }))
 
-vi.mock('@/features/Institutions/InstitutionsRoutes', () => ({
-  InstitutionsRoutes: () => <div>Institution routes</div>,
+vi.mock('@/features/InstitutionOnboarding/InstitutionOnboardingRoutes', () => ({
+  InstitutionOnboardingRoutes: () => <div>Institution onboarding routes</div>,
 }))
 
 describe('App', () => {
@@ -51,7 +51,7 @@ describe('App', () => {
 
     expect(screen.getByText('Auth routes')).toBeInTheDocument()
     expect(screen.getByText('Admin routes')).toBeInTheDocument()
-    expect(screen.getByText('Institution routes')).toBeInTheDocument()
+    expect(screen.getByText('Institution onboarding routes')).toBeInTheDocument()
   })
 
   it('shows an error message when the current user request fails unexpectedly', () => {
@@ -72,6 +72,6 @@ describe('App', () => {
 
     expect(screen.getByText('Auth routes')).toBeInTheDocument()
     expect(screen.getByText('Admin routes')).toBeInTheDocument()
-    expect(screen.getByText('Institution routes')).toBeInTheDocument()
+    expect(screen.getByText('Institution onboarding routes')).toBeInTheDocument()
   })
 })

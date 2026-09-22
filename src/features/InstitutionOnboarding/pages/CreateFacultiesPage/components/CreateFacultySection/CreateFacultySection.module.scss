@@ -1,0 +1,55 @@
+.wrapper {
+  overflow-y: scroll;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-16);
+  height: 300px;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  .emptyFacultyRow {
+    display: flex;
+    gap: var(--spacing-8);
+    border: 2px dotted var(--color-greyscale-500);
+    padding: var(--spacing-24);
+    border-radius: var(--radius-16);
+    width: 100%;
+    color: var(--color-greyscale-600);
+    cursor: pointer;
+  }
+
+  .contents {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-16);
+    text-align: center;
+
+    & > span {
+      font-weight: var(--font-body-default-bold-weight);
+    }
+
+    & > p {
+      color: var(--color-greyscale-500);
+    }
+
+    .addFacultyBtn {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+    }
+
+    .iconWrapper {
+      padding: var(--spacing-24);
+      background-color: var(--color-greyscale-100);
+      border-radius: var(--radius-16);
+    }
+  }
+}

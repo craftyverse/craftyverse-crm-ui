@@ -6,6 +6,17 @@ import { useListInstitutionQuery } from '@/store/api/institution.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { useNavigate } from 'react-router'
 
+const institutionStatusMapper = (status: string | undefined) => {
+  switch (status) {
+    case 'pending_review':
+      return 'pending review'
+    case 'faculty_setup_required':
+      return 'setup faculty'
+    default:
+      return status ?? ''
+  }
+}
+
 const AddInstitutionCard: React.FC<{ onClick: () => void }> = ({ onClick }) => {
   return (
     <div className={styles.addInstitutionCardContainer} onClick={onClick}>
@@ -28,7 +39,7 @@ export const ListInstitutionPage = () => {
     navigate('/institution-onboarding/details')
   }
 
-  const onCardClick = (institutionId: string) => {
+  const handleCardClick = (institutionId: string) => {
     navigate(`/institution/${encodeURIComponent(institutionId)}`)
   }
 
@@ -67,12 +78,20 @@ export const ListInstitutionPage = () => {
         {response?.data.map((institution) => {
           return (
             <CrmCard
+              key={institution.id}
               location={{ city: institution.location.city, state: institution.location.state }}
               facultyCount={institution.facultyCount}
               name={institution.name}
               type={institution.type}
-              onCardClick={() => onCardClick(institution.id)}
-              status={capitalise(institution.status)}
+              onCardClick={() => {
+                if (institution.status === 'faculty_setup_required') {
+                  navigate(`/institution-onboarding/faculties/${encodeURIComponent(institution.id)}`)
+                } else {
+                  handleCardClick(institution.id)
+                }
+              }}
+              status={capitalise(institutionStatusMapper(institution.status) ?? '')}
+              ctaLabel={institution.status === 'faculty_setup_required' ? 'Continue setup' : undefined}
             />
           )
         })}

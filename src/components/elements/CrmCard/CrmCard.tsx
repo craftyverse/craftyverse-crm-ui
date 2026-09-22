@@ -18,6 +18,7 @@ interface CrmCardProps {
   defaultWidth?: string
   onCardClick?: () => void
   status: string
+  ctaLabel?: string
 }
 export const CrmCard: React.FC<CrmCardProps> = ({
   cardCoverImage,
@@ -29,6 +30,7 @@ export const CrmCard: React.FC<CrmCardProps> = ({
   defaultWidth,
   onCardClick,
   status,
+  ctaLabel,
 }) => {
   return (
     <div className={styles.container} style={{ width: `${defaultWidth}` }}>
@@ -69,8 +71,17 @@ export const CrmCard: React.FC<CrmCardProps> = ({
               alignment='left'
               onClick={onCardClick}
             >
-              <span>View Institution</span>
-              <CrmIcon name='arrow-right' color={'var(--color-primary-400)'} />
+              {!ctaLabel ? (
+                <>
+                  <span>View Institution</span>
+                  <CrmIcon name='arrow-right' color={'var(--color-primary-400)'} />
+                </>
+              ) : (
+                <>
+                  <span>{ctaLabel}</span>
+                  <CrmIcon name='arrow-right' color={'var(--color-primary-400)'} />
+                </>
+              )}
             </CrmButton>
             <span className={styles.status}>{status}</span>
           </div>

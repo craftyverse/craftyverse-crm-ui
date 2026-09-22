@@ -43,6 +43,7 @@ const renderPage = () =>
       <Route element={<ListInstitutionPage />} path='/' />
       <Route element={<div>Onboarding details</div>} path='/institution-onboarding/details' />
       <Route element={<InstitutionDestination />} path='/institution/:institutionId' />
+      <Route element={<InstitutionDestination />} path='/institution-onboarding/faculties/:institutionId' />
     </Routes>,
   )
 
@@ -87,6 +88,53 @@ describe('ListInstitutionPage', () => {
     expect(screen.getByText('Draft')).toBeInTheDocument()
     expect(screen.getByText('Active')).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: 'View Institution' })).toHaveLength(2)
+  })
+
+  it.each([
+    ['pending_review', 'Pending review', 'View Institution'],
+    ['faculty_setup_required', 'Setup faculty', 'Continue setup'],
+    ['draft', 'Draft', 'View Institution'],
+    ['approved', 'Approved', 'View Institution'],
+    ['rejected', 'Rejected', 'View Institution'],
+    ['cancelled', 'Cancelled', 'View Institution'],
+    ['active', 'Active', 'View Institution'],
+  ])('renders the status and action for %s', (status, label, action) => {
+    useListInstitutionQuery.mockReturnValue({
+      data: { data: [{ ...institutions[0], status }] },
+      isLoading: false,
+      isError: false,
+    })
+    renderPage()
+
+    expect(screen.getByText(label)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: action })).toBeEnabled()
+  })
+
+  it('renders the default action when the status is missing', () => {
+    useListInstitutionQuery.mockReturnValue({
+      data: { data: [{ ...institutions[0], status: undefined }] },
+      isLoading: false,
+      isError: false,
+    })
+    renderPage()
+
+    expect(screen.getByRole('button', { name: 'View Institution' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Continue setup' })).not.toBeInTheDocument()
+  })
+
+  it.each(['institution-1', 'campus/north ?#'])('resumes faculty setup for %s', (id) => {
+    useListInstitutionQuery.mockReturnValue({
+      data: { data: [{ ...institutions[0], id, status: 'faculty_setup_required' }] },
+      isLoading: false,
+      isError: false,
+    })
+    renderPage()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Continue setup' }))
+
+    expect(
+      screen.getByText(`Institution details: /institution-onboarding/faculties/${encodeURIComponent(id)}`),
+    ).toBeInTheDocument()
   })
 
   it('keeps the add institution actions available for an empty list', () => {

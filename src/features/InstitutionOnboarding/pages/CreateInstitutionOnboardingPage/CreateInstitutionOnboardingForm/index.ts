@@ -1,0 +1,2 @@
+export { CreateInstitutionOnboardingForm } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
+export type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
