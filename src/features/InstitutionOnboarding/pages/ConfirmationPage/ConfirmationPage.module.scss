@@ -68,7 +68,7 @@
             display: flex;
             gap: var(--spacing-4);
             & > span {
-              color: var(--color-greyscale-600)
+              color: var(--color-greyscale-600);
             }
           }
         }
@@ -78,7 +78,7 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: var(--spacing-8)
+      gap: var(--spacing-8);
     }
   }
 }
