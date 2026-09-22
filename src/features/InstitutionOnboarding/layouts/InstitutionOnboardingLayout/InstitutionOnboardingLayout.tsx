@@ -27,11 +27,6 @@ const contentByPath: Record<string, InstitutionOnboardingContent> = {
     description:
       "Faculties are the highest level of your academic structure. You'll organise courses, year groups and subjects within these in the next step.",
   },
-  '/institution-onboarding/review': {
-    activeStep: 'review',
-    title: 'Review Institution',
-    description: 'Verify your institution details and academic structure before finalising setup.',
-  },
 }
 
 export const InstitutionOnboardingLayout: React.FC = () => {

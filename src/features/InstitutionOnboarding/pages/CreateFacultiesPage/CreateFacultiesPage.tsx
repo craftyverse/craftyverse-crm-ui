@@ -5,11 +5,12 @@ import type { RootState } from '@/store'
 import { useListFacultyQuery } from '@/store/api/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query/react'
 import { useSelector } from 'react-redux'
-import { Navigate, useParams } from 'react-router'
+import { Navigate, useNavigate, useParams } from 'react-router'
 import { CreateFacultySection } from './components/CreateFacultySection/CreateFacultySection'
 
 export const CreateFacultiesPage: React.FC = () => {
   const { institutionId } = useParams<{ institutionId: string }>()
+  const navigate = useNavigate()
   const currentUserId = useSelector((state: RootState) => state.user.currentUser?.id)
   const { data: response } = useListFacultyQuery(institutionId ? { institutionId } : skipToken)
 
@@ -21,6 +22,10 @@ export const CreateFacultiesPage: React.FC = () => {
     return <p role='status'>Loading user…</p>
   }
 
+  const handleClick = () => {
+    navigate(`/institution-onboarding/confirm/${encodeURIComponent(institutionId)}`)
+  }
+
   return (
     <div className={styles.container}>
       <CreateFacultySection
@@ -28,7 +33,14 @@ export const CreateFacultiesPage: React.FC = () => {
         institutionId={institutionId}
         createdByUserId={currentUserId}
       />
-      <CrmButton type='button' buttonColor='primary' buttonSize='large' variant='filled' className={styles.continueBtn}>
+      <CrmButton
+        type='button'
+        buttonColor='primary'
+        buttonSize='large'
+        variant='filled'
+        className={styles.continueBtn}
+        onClick={handleClick}
+      >
         Create Institution <CrmIcon name='arrow-right' color='var(--color-greyscale-0)' />
       </CrmButton>
     </div>

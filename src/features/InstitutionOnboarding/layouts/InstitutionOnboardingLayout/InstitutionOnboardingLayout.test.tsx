@@ -14,7 +14,6 @@ describe('InstitutionOnboardingLayout', () => {
       activeTitle: 'Add Faculties',
       heading: 'Create Faculties',
     },
-    { path: '/institution-onboarding/review', activeTitle: 'Review', heading: 'Review Institution' },
     { path: '/institution-onboarding/unknown', activeTitle: 'Institution Details', heading: 'Create Institution' },
   ]
 

@@ -10,6 +10,7 @@ export const InstitutionOnboardingRoutes = () => {
         <Route path='/institution-onboarding/details' element={<CreateInstitutionOnboardingPage />} />
         <Route path='/institution-onboarding/faculties/:institutionId' element={<CreateFacultiesPage />} />
       </Route>
+      <Route path={'/institution-onboarding/confirm/:institutionId'} element={<>hiii</>} />
     </Routes>
   )
 }

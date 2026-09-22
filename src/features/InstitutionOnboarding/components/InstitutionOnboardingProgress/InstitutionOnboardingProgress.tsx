@@ -19,11 +19,6 @@ const institutionOnboardingSteps: Array<{
     title: 'Add Faculties',
     subtitle: 'Define the academic faculties and departments.',
   },
-  {
-    id: 'review',
-    title: 'Review',
-    subtitle: 'Verify all details before finalising',
-  },
 ]
 
 interface InstitutionOnboardingBadgeProps {

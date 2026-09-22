@@ -45,7 +45,6 @@ describe('InstitutionOnboardingProgress', () => {
   const steps: Array<{ activeStep: InstitutionOnboardingStep; activeTitle: string }> = [
     { activeStep: 'basic-details', activeTitle: 'Institution Details' },
     { activeStep: 'create-faculties', activeTitle: 'Add Faculties' },
-    { activeStep: 'review', activeTitle: 'Review' },
   ]
 
   it.each(steps)('highlights $activeStep and renders every onboarding step', ({ activeStep, activeTitle }) => {
@@ -56,8 +55,9 @@ describe('InstitutionOnboardingProgress', () => {
     expect(screen.getByText('Create the institution profile.')).toBeInTheDocument()
     expect(screen.getByText('Add Faculties')).toBeInTheDocument()
     expect(screen.getByText('Define the academic faculties and departments.')).toBeInTheDocument()
-    expect(screen.getByText('Review')).toBeInTheDocument()
-    expect(screen.getByText('Verify all details before finalising')).toBeInTheDocument()
+    expect(screen.queryByText('Review')).not.toBeInTheDocument()
+    expect(screen.queryByText('Verify all details before finalising')).not.toBeInTheDocument()
+    expect(container.querySelectorAll(`.${styles.badgeContainer}`)).toHaveLength(2)
 
     expect(screen.getByText(activeTitle)).toHaveClass(styles.activeBadgeTitle)
     expect(container.querySelectorAll(`.${styles.activeBadge}`)).toHaveLength(1)
@@ -65,6 +65,6 @@ describe('InstitutionOnboardingProgress', () => {
     expect(screen.queryAllByRole('img', { name: 'Completed' })).toHaveLength(completedCount)
     expect(container.querySelectorAll(`.${styles.activeStepIcon}`)).toHaveLength(1)
     expect(container.querySelectorAll(`.${styles.completedStepIcon}`)).toHaveLength(completedCount)
-    expect(container.querySelectorAll(`.${styles.uncheckedChecker}`)).toHaveLength(2 - completedCount)
+    expect(container.querySelectorAll(`.${styles.uncheckedChecker}`)).toHaveLength(steps.length - 1 - completedCount)
   })
 })
