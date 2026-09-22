@@ -1,11 +1,11 @@
 import { CrmFormField } from '@/components/controls'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
+import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/BasicInformationSection/BasicInformationSection.module.scss'
+import { InstitutionOnboardingTypeSelector } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingTypeSelector/InstitutionOnboardingTypeSelector'
+import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm'
 import type { IconName } from '@/IconName'
 import type { CommonTypes } from '@craftyverse/types'
 import { type Control, useController } from 'react-hook-form'
-import type { CreateInstitutionOnboardingFormValues } from '../../CreateInstitutionOnboardingForm'
-import { InstitutionOnboardingTypeSelector } from '../InstitutionOnboardingTypeSelector/InstitutionOnboardingTypeSelector'
-import styles from './BasicInformationSection.module.scss'
 
 interface BasicInformationSectionProps {
   control: Control<CreateInstitutionOnboardingFormValues>

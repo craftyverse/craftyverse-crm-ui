@@ -13,6 +13,40 @@ afterEach(() => vi.unstubAllGlobals())
 const faculty = { name: 'Science', code: 'SCI', description: 'Science faculty' }
 const request = { ...faculty, institutionId: 'institution-1', createdById: 'user-1' }
 
+describe('institution list request', () => {
+  it.each([{}, { page: 2, pageSize: 25 }])('uses the CRM institution route with pagination %j', async (params) => {
+    const response = {
+      data: [{ id: 'institution-1', name: 'Sydney Learning Centre' }],
+      pagination: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+    }
+    const fetchMock = vi.fn(
+      async () => new Response(JSON.stringify(response), { headers: { 'Content-Type': 'application/json' } }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    const store = configureStore({
+      reducer: { [institutionOnboardingApi.reducerPath]: institutionOnboardingApi.reducer },
+      middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(institutionOnboardingApi.middleware),
+    })
+    const query = store.dispatch(institutionOnboardingApi.endpoints.listInstitution.initiate(params))
+    try {
+      await expect(query.unwrap()).resolves.toEqual(response)
+      expect(fetchMock).toHaveBeenCalledExactlyOnceWith(expect.any(Request))
+      const sentRequest = vi.mocked(fetch).mock.calls[0]![0] as Request
+      const url = new URL(sentRequest.url)
+      expect(url.origin).toBe('https://crm.test')
+      expect(url.pathname).toBe('/institution')
+      expect(Object.fromEntries(url.searchParams)).toEqual(
+        Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(value)])),
+      )
+      expect(sentRequest.method).toBe('GET')
+      expect(sentRequest.credentials).toBe('include')
+    } finally {
+      query.unsubscribe()
+      store.dispatch(institutionOnboardingApi.util.resetApiState())
+    }
+  })
+})
+
 describe('faculty list cache invalidation', () => {
   it.each([true, false])(
     'refreshes only the matching list after a successful create (success: %s)',

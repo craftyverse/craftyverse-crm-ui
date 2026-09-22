@@ -1,7 +1,8 @@
 import { InstitutionOnboardingLayout } from '@/features/InstitutionOnboarding/layouts'
+import { ConfirmationPage } from '@/features/InstitutionOnboarding/pages/ConfirmationPage/ConfirmationPage'
+import { CreateFacultiesPage } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage'
 import { CreateInstitutionOnboardingPage } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage'
 import { Route, Routes } from 'react-router'
-import { CreateFacultiesPage } from './pages/CreateFacultiesPage'
 
 export const InstitutionOnboardingRoutes = () => {
   return (
@@ -10,7 +11,7 @@ export const InstitutionOnboardingRoutes = () => {
         <Route path='/institution-onboarding/details' element={<CreateInstitutionOnboardingPage />} />
         <Route path='/institution-onboarding/faculties/:institutionId' element={<CreateFacultiesPage />} />
       </Route>
-      <Route path={'/institution-onboarding/confirm/:institutionId'} element={<>hiii</>} />
+      <Route path={'/institution-onboarding/confirm/:institutionId'} element={<ConfirmationPage />} />
     </Routes>
   )
 }

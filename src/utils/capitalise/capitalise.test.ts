@@ -1,5 +1,5 @@
+import { capitalise } from '@/utils/capitalise/capitalise'
 import { describe, expect, it } from 'vitest'
-import { capitalise } from './capitalise'
 
 describe('capitalise', () => {
   it.each([

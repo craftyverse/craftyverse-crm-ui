@@ -1,12 +1,14 @@
 .container {
-  display: flex;
+  display: inline-flex;
+  flex-shrink: 0;
   justify-content: center;
   align-items: center;
-  padding: var(--spacing-8);
+  padding: var(--spacing-12);
   border-radius: var(--radius-12);
   position: relative;
   overflow: hidden;
-  width: 205px;
+  width: max-content;
+  white-space: nowrap;
   transition:
     background-color 160ms ease-in,
     border-color 160ms ease-in,

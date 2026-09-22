@@ -1,6 +1,6 @@
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import styles from '@/components/elements/CrmModal/CrmModalHeader/CrmModalHeader.module.scss'
 import type { ReactNode } from 'react'
-import { CrmIcon } from '../../CrmIcon'
 
 export interface CrmModalHeaderProps {
   headerIcon?: ReactNode

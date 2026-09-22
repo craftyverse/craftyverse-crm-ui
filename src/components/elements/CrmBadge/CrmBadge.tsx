@@ -1,6 +1,6 @@
 import styles from '@/components/elements/CrmBadge/CrmBadge.module.scss'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { IconName } from '@/IconName'
-import { CrmIcon } from '../CrmIcon'
 
 interface CrmBadgeProps {
   icon: IconName

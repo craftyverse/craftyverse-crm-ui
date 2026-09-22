@@ -1,9 +1,9 @@
 import type { IconName } from '@/IconName'
 import type { CrmIcon } from '@/components/elements'
+import { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow'
 import { fireEvent, render, screen } from '@/test'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { FacultyRow } from './FacultyRow'
 
 // Expose icon names and callbacks at the component boundary, independent of the SVG provider.
 vi.mock('@/components/elements', () => ({

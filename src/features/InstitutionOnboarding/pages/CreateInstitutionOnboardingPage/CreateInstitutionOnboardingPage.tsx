@@ -1,9 +1,9 @@
-import { useCreateInstitutionMutation } from '@/store/api/institution-onboarding.api'
-import { useNavigate } from 'react-router'
 import {
   CreateInstitutionOnboardingForm,
   type CreateInstitutionOnboardingFormValues,
-} from './CreateInstitutionOnboardingForm'
+} from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm'
+import { useCreateInstitutionMutation } from '@/store/api/institution-onboarding.api'
+import { useNavigate } from 'react-router'
 
 export const CreateInstitutionOnboardingPage: React.FC = () => {
   const navigate = useNavigate()

@@ -1,12 +1,12 @@
 import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
+import { CreateFacultySection } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultySection/CreateFacultySection'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/CreateFacultiesPage.module.scss'
 import type { RootState } from '@/store'
 import { useListFacultyQuery } from '@/store/api/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query/react'
 import { useSelector } from 'react-redux'
 import { Navigate, useNavigate, useParams } from 'react-router'
-import { CreateFacultySection } from './components/CreateFacultySection/CreateFacultySection'
 
 export const CreateFacultiesPage: React.FC = () => {
   const { institutionId } = useParams<{ institutionId: string }>()

@@ -7,6 +7,25 @@ export const institutionOnboardingApi = crmApi
   })
   .injectEndpoints({
     endpoints: (builder) => ({
+      listInstitution: builder.query<
+        CrmType.institutionOnboarding.ListInstitutionResponse,
+        CrmType.institutionOnboarding.ListInstitutionQueryString
+      >({
+        query: (params) => ({
+          url: '/institution',
+          params,
+        }),
+      }),
+
+      retrieveInstitution: builder.query<
+        CrmType.institutionOnboarding.RetrieveInstitutionReply,
+        CrmType.institutionOnboarding.RetrieveInstitutionRequest
+      >({
+        query: (param) => ({
+          url: `/institution/${encodeURIComponent(param.institutionId)}`,
+        }),
+      }),
+
       createInstitution: builder.mutation<
         CrmType.institutionOnboarding.CreateInstitutionResponse,
         CrmType.institutionOnboarding.CreateInstitutionRequest
@@ -43,4 +62,10 @@ export const institutionOnboardingApi = crmApi
     }),
   })
 
-export const { useCreateInstitutionMutation, useCreateFacultyMutation, useListFacultyQuery } = institutionOnboardingApi
+export const {
+  useListInstitutionQuery,
+  useRetrieveInstitutionQuery,
+  useCreateInstitutionMutation,
+  useCreateFacultyMutation,
+  useListFacultyQuery,
+} = institutionOnboardingApi
