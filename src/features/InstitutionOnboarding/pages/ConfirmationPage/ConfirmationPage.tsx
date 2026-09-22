@@ -1,7 +1,7 @@
 import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/pages/ConfirmationPage/ConfirmationPage.module.scss'
-import { useRetrieveInstitutionQuery } from '@/store/api/institution.api'
+import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { skipToken } from '@reduxjs/toolkit/query/react'
 import { useNavigate, useParams } from 'react-router'

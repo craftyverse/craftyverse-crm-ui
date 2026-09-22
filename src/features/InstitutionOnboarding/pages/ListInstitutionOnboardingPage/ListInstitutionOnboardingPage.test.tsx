@@ -1,4 +1,4 @@
-import { ListInstitutionPage } from '@/features/Institutions/pages/ListInstitutionsPage'
+import { ListInstitutionOnboardingPage } from '@/features/InstitutionOnboarding/pages/ListInstitutionOnboardingPage'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { Route, Routes, useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -7,8 +7,8 @@ const { useListInstitutionQuery } = vi.hoisted(() => ({
   useListInstitutionQuery: vi.fn(),
 }))
 
-vi.mock('@/store/api/institution.api', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/store/api/institution.api')>()
+vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()
 
   return { ...original, useListInstitutionQuery }
 })
@@ -40,14 +40,14 @@ const InstitutionDestination = () => {
 const renderPage = () =>
   renderWithProviders(
     <Routes>
-      <Route element={<ListInstitutionPage />} path='/' />
+      <Route element={<ListInstitutionOnboardingPage />} path='/' />
       <Route element={<div>Onboarding details</div>} path='/institution-onboarding/details' />
       <Route element={<InstitutionDestination />} path='/institution/:institutionId' />
       <Route element={<InstitutionDestination />} path='/institution-onboarding/faculties/:institutionId' />
     </Routes>,
   )
 
-describe('ListInstitutionPage', () => {
+describe('ListInstitutionOnboardingPage', () => {
   beforeEach(() => {
     useListInstitutionQuery.mockReset().mockReturnValue({
       data: { data: institutions },

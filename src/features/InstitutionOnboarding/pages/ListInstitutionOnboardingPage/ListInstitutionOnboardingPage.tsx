@@ -1,8 +1,8 @@
 import { CrmButton } from '@/components/controls'
 import { CrmCircularProgress, CrmIcon } from '@/components/elements'
 import { CrmCard } from '@/components/elements/CrmCard/CrmCard'
-import styles from '@/features/Institutions/pages/ListInstitutionsPage/ListInstitutionsPage.module.scss'
-import { useListInstitutionQuery } from '@/store/api/institution.api'
+import styles from '@/features/InstitutionOnboarding/pages/ListInstitutionOnboardingPage/ListInstitutionOnboardingPage.module.scss'
+import { useListInstitutionQuery } from '@/store/api/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { useNavigate } from 'react-router'
 
@@ -31,7 +31,7 @@ const AddInstitutionCard: React.FC<{ onClick: () => void }> = ({ onClick }) => {
   )
 }
 
-export const ListInstitutionPage = () => {
+export const ListInstitutionOnboardingPage = () => {
   const navigate = useNavigate()
   const { data: response, isLoading, isError } = useListInstitutionQuery({})
 
