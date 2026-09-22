@@ -1,4 +1,4 @@
-import { useCreateInstitutionMutation } from '@/store/api/institution.api'
+import { useCreateInstitutionMutation } from '@/store/api/institution-onboarding.api'
 import { useNavigate } from 'react-router'
 import {
   CreateInstitutionOnboardingForm,

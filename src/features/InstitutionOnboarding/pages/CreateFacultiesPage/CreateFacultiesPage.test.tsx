@@ -15,7 +15,7 @@ describe('CreateFacultiesPage', () => {
     expect(screen.queryByRole('button', { name: 'Add Faculty' })).not.toBeInTheDocument()
   })
 
-  it('renders the faculty section and the continue action', () => {
+  it('renders the faculty section and the create institution action', () => {
     renderWithProviders(
       <MemoryRouter initialEntries={['/institution-onboarding/faculties/institution-1']}>
         <Routes>
@@ -28,7 +28,7 @@ describe('CreateFacultiesPage', () => {
     expect(screen.getByText('Faculties')).toBeInTheDocument()
     expect(screen.getByText('No Faculties yet')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Faculty' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Continue' })).toHaveAttribute('type', 'button')
+    expect(screen.getByRole('button', { name: 'Create Institution' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Create Institution' })).toHaveAttribute('type', 'button')
   })
 })

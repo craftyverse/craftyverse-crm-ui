@@ -8,8 +8,8 @@ const { createInstitutionOnboarding, unwrap } = vi.hoisted(() => {
   return { createInstitutionOnboarding: vi.fn(() => ({ unwrap })), unwrap }
 })
 
-vi.mock('@/store/api/institution.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/institution.api')>()),
+vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
   useCreateInstitutionMutation: () => [createInstitutionOnboarding],
 }))
 

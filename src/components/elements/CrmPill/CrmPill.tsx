@@ -3,12 +3,12 @@ import clsx from 'clsx'
 
 interface CrmPillProps {
   title: string
-  type: 'neutral'
+  type: 'neutral' | 'alert'
 }
 
 export const CrmPill: React.FC<CrmPillProps> = ({ title, type }) => {
   return (
-    <div className={clsx(styles.container, { [styles.neutral]: type === 'neutral' })}>
+    <div className={clsx(styles.container, { [styles.neutral]: type === 'neutral', [styles.alert]: type === 'alert' })}>
       <span>{title}</span>
     </div>
   )

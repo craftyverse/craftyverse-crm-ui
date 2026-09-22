@@ -2,6 +2,7 @@ import { CrmButton, CrmFormField, CrmSmartForm } from '@/components/controls'
 import { CrmModal } from '@/components/elements/CrmModal/CrmModal'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal/CreateFacultyModal.module.scss'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
+import type { CrmType } from '@craftyverse/types'
 import { useForm } from 'react-hook-form'
 
 export type CreateFacultyFormValues = {
@@ -19,14 +20,15 @@ const CreateFacultyRules = {
 interface CreateFacultyModalProps {
   onSubmit: (values: CreateFacultyFormValues) => Promise<void>
   errorMsg?: string
+  faculty?: CrmType.institutionOnboarding.ListFacultyItem
 }
 
-export const CreateFacultyModal: React.FC<CreateFacultyModalProps> = ({ onSubmit }) => {
+export const CreateFacultyModal: React.FC<CreateFacultyModalProps> = ({ onSubmit, faculty }) => {
   const methods = useForm<CreateFacultyFormValues>({
     defaultValues: {
-      name: '',
-      code: '',
-      description: '',
+      name: faculty?.name ?? '',
+      code: faculty?.code ?? '',
+      description: faculty?.description ?? '',
     },
   })
   const { closeModal } = useCrmModalManager()

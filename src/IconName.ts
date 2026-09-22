@@ -40,6 +40,7 @@ export type IconName =
   | 'settings'
   | 'shield'
   | 'square-rounded-check'
+  | 'trash'
   | 'user-primary'
   | 'x'
 
@@ -79,6 +80,7 @@ export const IconNames: readonly IconName[] = [
   'settings',
   'shield',
   'square-rounded-check',
+  'trash',
   'user-primary',
   'x',
 ]
