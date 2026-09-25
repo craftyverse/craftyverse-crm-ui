@@ -7,6 +7,7 @@ import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvid
 import { useCurrentActiveUserQuery } from '@/store/api/auth.api'
 import type { PropsWithChildren } from 'react'
 import { BrowserRouter } from 'react-router'
+import { InstitutionDashboardRoutes } from './features/InstitutionDashboard/InstitutionDashboardRoutes'
 
 const AuthBootstrap = ({ children }: PropsWithChildren) => {
   const { isLoading, error } = useCurrentActiveUserQuery()
@@ -30,6 +31,7 @@ function App() {
             <AuthRoutes />
             <AdminDashboardRoutes />
             <InstitutionOnboardingRoutes />
+            <InstitutionDashboardRoutes />
           </AuthBootstrap>
         </CrmModalManagerProvider>
       </BrowserRouter>

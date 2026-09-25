@@ -34,7 +34,7 @@ describe('institution list request', () => {
       const sentRequest = vi.mocked(fetch).mock.calls[0]![0] as Request
       const url = new URL(sentRequest.url)
       expect(url.origin).toBe('https://crm.test')
-      expect(url.pathname).toBe('/institution')
+      expect(url.pathname).toBe('/institution-onboarding')
       expect(Object.fromEntries(url.searchParams)).toEqual(
         Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(value)])),
       )

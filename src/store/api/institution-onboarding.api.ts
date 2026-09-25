@@ -3,7 +3,7 @@ import type { CrmType } from '@craftyverse/types'
 
 export const institutionOnboardingApi = crmApi
   .enhanceEndpoints({
-    addTagTypes: ['FacultyList'],
+    addTagTypes: ['FacultyList', 'InstitutionList'],
   })
   .injectEndpoints({
     endpoints: (builder) => ({
@@ -11,8 +11,9 @@ export const institutionOnboardingApi = crmApi
         CrmType.institutionOnboarding.ListInstitutionResponse,
         CrmType.institutionOnboarding.ListInstitutionQueryString
       >({
+        providesTags: [{ type: 'InstitutionList', id: 'LIST' }],
         query: (params) => ({
-          url: '/institution',
+          url: '/institution-onboarding',
           params,
         }),
       }),
@@ -21,8 +22,9 @@ export const institutionOnboardingApi = crmApi
         CrmType.institutionOnboarding.RetrieveInstitutionReply,
         CrmType.institutionOnboarding.RetrieveInstitutionRequest
       >({
+        providesTags: [{ type: 'FacultyList', id: 'LIST' }],
         query: (param) => ({
-          url: `/institution/${encodeURIComponent(param.institutionId)}`,
+          url: `/institution-onboarding/${encodeURIComponent(param.institutionId)}`,
         }),
       }),
 
@@ -54,9 +56,36 @@ export const institutionOnboardingApi = crmApi
         CrmType.institutionOnboarding.ListFacultyReply,
         CrmType.institutionOnboarding.ListFacultyParam
       >({
-        providesTags: (_result, _error, { institutionId }) => [{ type: 'FacultyList', id: institutionId }],
+        providesTags: (_result, error, { institutionId }) =>
+          error
+            ? []
+            : [
+                { type: 'FacultyList', id: institutionId },
+                { type: 'FacultyList', id: 'LIST' },
+              ],
         query: (param) => ({
           url: `/institution-onboarding/faculty/${param.institutionId}`,
+        }),
+      }),
+
+      updateInstitution: builder.mutation<
+        CrmType.institutionOnboarding.RetrieveInstitutionReply,
+        {
+          body: CrmType.institutionOnboarding.UpdateInstitutionRequest
+          params: CrmType.institutionOnboarding.UpdateInstitutionParam
+        }
+      >({
+        invalidatesTags: (_result, error, { params }) =>
+          error
+            ? []
+            : [
+                { type: 'InstitutionList', id: params.institutionId },
+                { type: 'InstitutionList', id: 'LIST' },
+              ],
+        query: ({ body, params }) => ({
+          url: `/institution-onboarding/institution/${encodeURIComponent(params.institutionId)}`,
+          method: 'PATCH',
+          body,
         }),
       }),
     }),
@@ -68,4 +97,5 @@ export const {
   useCreateInstitutionMutation,
   useCreateFacultyMutation,
   useListFacultyQuery,
+  useUpdateInstitutionMutation,
 } = institutionOnboardingApi

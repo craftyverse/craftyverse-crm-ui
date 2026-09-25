@@ -41,6 +41,13 @@
       padding: var(--spacing-16);
       border-radius: var(--radius-16);
       background-color: var(--color-greyscale-0);
+
+      .logo {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        border-radius: var(--radius-8);
+      }
     }
   }
 

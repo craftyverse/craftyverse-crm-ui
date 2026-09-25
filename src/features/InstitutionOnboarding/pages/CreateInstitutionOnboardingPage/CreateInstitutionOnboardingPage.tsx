@@ -1,7 +1,7 @@
 import {
   CreateInstitutionOnboardingForm,
   type CreateInstitutionOnboardingFormValues,
-} from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm'
+} from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
 import { useCreateInstitutionMutation } from '@/store/api/institution-onboarding.api'
 import { useNavigate } from 'react-router'
 

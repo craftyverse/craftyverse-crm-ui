@@ -1,4 +1,8 @@
 export { CrmCircularProgress } from '@/components/elements/CrmCircularProgress'
 export type { CrmCircularProgressProps, CrmCircularProgressVariant } from '@/components/elements/CrmCircularProgress'
+export { CrmDocumentUploader } from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader'
+export type { CrmDocumentUploaderProps } from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader'
+export { CrmDottedBorder } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
+export type { CrmDottedBorderProps } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
 export { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
 export { CrmIcon, type IconSize } from '@/components/elements/CrmIcon'

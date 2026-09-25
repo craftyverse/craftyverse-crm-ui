@@ -19,12 +19,13 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@craftyverse/types": "^0.2.10",
+    "@craftyverse/types": "^0.2.20",
     "@reduxjs/toolkit": "^2.12.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-dropzone": "^20.1.2",
     "react-hook-form": "^7.79.0",
     "react-redux": "^9.3.0",
     "react-router": "^7.17.0"

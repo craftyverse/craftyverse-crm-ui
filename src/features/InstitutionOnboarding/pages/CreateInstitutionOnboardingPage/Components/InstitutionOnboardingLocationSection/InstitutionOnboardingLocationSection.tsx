@@ -1,8 +1,8 @@
 import { CrmFormField } from '@/components/controls'
 import { CrmFormDropdownInput } from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput/CrmFormDropdownInput'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
+import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingLocationSection/InstitutionOnboardingLocationSection.module.scss'
-import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm'
 import type { Control } from 'react-hook-form'
 
 interface InstitutionOnboardingLocationSectionProps {

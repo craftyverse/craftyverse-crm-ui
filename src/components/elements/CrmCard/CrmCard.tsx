@@ -19,6 +19,7 @@ interface CrmCardProps {
   onCardClick?: () => void
   status: string
   ctaLabel?: string
+  logo?: string
 }
 export const CrmCard: React.FC<CrmCardProps> = ({
   cardCoverImage,
@@ -31,6 +32,7 @@ export const CrmCard: React.FC<CrmCardProps> = ({
   onCardClick,
   status,
   ctaLabel,
+  logo,
 }) => {
   return (
     <div className={styles.container} style={{ width: `${defaultWidth}` }}>
@@ -44,7 +46,11 @@ export const CrmCard: React.FC<CrmCardProps> = ({
                 <CrmBadge icon={'landmark'} label={type} />
               </div>
               <div className={styles.coverIconContainer}>
-                <CrmIcon name='graduation-cap' size={'xxlarge'} color='var(--color-primary-400)' />
+                {logo ? (
+                  <img className={styles.logo} src={logo} alt={`${name} logo`} />
+                ) : (
+                  <CrmIcon name='graduation-cap' size={'xxlarge'} color='var(--color-primary-400)' />
+                )}
               </div>
             </div>
           )}

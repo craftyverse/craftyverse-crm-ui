@@ -33,6 +33,14 @@ describe('CrmCard', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
+  it('renders a supplied logo inside the cover placeholder', () => {
+    const logo = 'https://cdn.example/logos/academy.png'
+    renderWithProviders(<CrmCard {...defaultProps} logo={logo} />)
+
+    expect(screen.getByRole('img', { name: 'Craftyverse Academy logo' })).toHaveAttribute('src', logo)
+    expect(screen.getByText(defaultProps.type)).toBeInTheDocument()
+  })
+
   it('renders a supplied cover image instead of the fallback badge', () => {
     const cardCoverImage = '/images/campus.jpg'
     renderWithProviders(<CrmCard {...defaultProps} cardCoverImage={cardCoverImage} />)

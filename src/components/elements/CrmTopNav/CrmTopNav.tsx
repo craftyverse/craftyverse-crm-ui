@@ -1,6 +1,7 @@
 import { CrmProfile } from '@/components/elements/CrmProfile/CrmProfile'
 import styles from '@/components/elements/CrmTopNav/CrmTopNav.module.scss'
 import type { CrmType } from '@craftyverse/types'
+import type { ReactNode } from 'react'
 
 interface CrmTopBarProps {
   title: string
@@ -8,16 +9,21 @@ interface CrmTopBarProps {
   messageCount?: number
   notificationCount?: number
   user: CrmType.common.CurrentUser
+  trailingContent?: ReactNode
 }
 
-export const CrmTopNav: React.FC<CrmTopBarProps> = ({ title, subtitle, user }) => {
+export const CrmTopNav: React.FC<CrmTopBarProps> = ({ title, subtitle, user, trailingContent }) => {
   return (
     <div className={styles.container}>
       <div className={styles.titleContainer}>
         <h5>{title}</h5>
         <span className={styles.subtitle}>{subtitle}</span>
       </div>
-      <CrmProfile firstName={user.firstName} lastName={user.lastName} role={user.role} />
+      <div className={styles.userContainer}>
+        {trailingContent}
+        <div className={styles.divider} aria-hidden='true' />
+        <CrmProfile firstName={user.firstName} lastName={user.lastName} role={user.role} />
+      </div>
     </div>
   )
 }

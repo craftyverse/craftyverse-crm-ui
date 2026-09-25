@@ -1,7 +1,7 @@
 import { CrmButton } from '@/components/controls'
 import { CrmCircularProgress, CrmIcon } from '@/components/elements'
 import { CrmCard } from '@/components/elements/CrmCard/CrmCard'
-import styles from '@/features/InstitutionOnboarding/pages/ListInstitutionOnboardingPage/ListInstitutionOnboardingPage.module.scss'
+import styles from '@/features/InstitutionOnboarding/pages/ListInstitutionPage/ListInstitutionPage.module.scss'
 import { useListInstitutionQuery } from '@/store/api/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { useNavigate } from 'react-router'
@@ -31,12 +31,12 @@ const AddInstitutionCard: React.FC<{ onClick: () => void }> = ({ onClick }) => {
   )
 }
 
-export const ListInstitutionOnboardingPage = () => {
+export const ListInstitutionPage = () => {
   const navigate = useNavigate()
   const { data: response, isLoading, isError } = useListInstitutionQuery({})
 
   const handleCreateInstitution = () => {
-    navigate('/institution-onboarding/details')
+    navigate('/institution/details')
   }
 
   const handleCardClick = (institutionId: string) => {
@@ -78,6 +78,7 @@ export const ListInstitutionOnboardingPage = () => {
         {response?.data.map((institution) => {
           return (
             <CrmCard
+              logo={institution.logoAssetId}
               key={institution.id}
               location={{ city: institution.location.city, state: institution.location.state }}
               facultyCount={institution.facultyCount}
@@ -85,7 +86,7 @@ export const ListInstitutionOnboardingPage = () => {
               type={institution.type}
               onCardClick={() => {
                 if (institution.status === 'faculty_setup_required') {
-                  navigate(`/institution-onboarding/faculties/${encodeURIComponent(institution.id)}`)
+                  navigate(`/institution/faculties/${encodeURIComponent(institution.id)}`)
                 } else {
                   handleCardClick(institution.id)
                 }
