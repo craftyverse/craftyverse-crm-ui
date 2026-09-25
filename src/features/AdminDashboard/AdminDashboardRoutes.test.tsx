@@ -6,8 +6,8 @@ vi.mock('@/features/AdminDashboard/pages', () => ({
   AdminDashboardPage: () => <div>Dashboard page</div>,
 }))
 
-vi.mock('@/features/InstitutionOnboarding/pages/ListInstitutionOnboardingPage', () => ({
-  ListInstitutionOnboardingPage: () => <div>Institutions page</div>,
+vi.mock('@/features/InstitutionOnboarding/pages/ListInstitutionPage', () => ({
+  ListInstitutionPage: () => <div>Institutions page</div>,
 }))
 
 describe('AdminDashboardRoutes', () => {

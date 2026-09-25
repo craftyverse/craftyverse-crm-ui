@@ -1,7 +1,17 @@
 import { CreateFacultiesPage } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage'
-import { fireEvent, mockCurrentUser, renderWithProviders, screen } from '@/test'
+import { act, fireEvent, mockCurrentUser, renderWithProviders, screen } from '@/test'
 import { MemoryRouter, Route, Routes, useLocation, useParams } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.hoisted(() => vi.stubEnv('VITE_CRM_API_URL', 'https://crm.test'))
+beforeEach(() => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(JSON.stringify({ id: 'institution-1', status: 'active' }))),
+  )
+})
+afterEach(() => vi.unstubAllGlobals())
+afterAll(() => vi.unstubAllEnvs())
 
 vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
@@ -50,24 +60,68 @@ describe('CreateFacultiesPage', () => {
     expect(screen.getByRole('button', { name: 'Create Institution' })).toHaveAttribute('type', 'button')
   })
 
-  it.each(['institution-1', 'institution /?#'])('continues to confirmation for %s', (institutionId) => {
-    const encodedId = encodeURIComponent(institutionId)
+  it.each(['institution-1', 'institution /?#'])(
+    'activates before continuing to confirmation for %s',
+    async (institutionId) => {
+      const encodedId = encodeURIComponent(institutionId)
+      renderWithProviders(
+        <Routes>
+          <Route path='/institution-onboarding/faculties/:institutionId' element={<CreateFacultiesPage />} />
+          <Route path='/institution-onboarding/confirm/:institutionId' element={<ConfirmationPage />} />
+        </Routes>,
+        {
+          initialEntries: [`/institution-onboarding/faculties/${encodedId}`],
+          preloadedState: { user: { currentUser: mockCurrentUser } },
+        },
+      )
+
+      fireEvent.click(screen.getByRole('button', { name: 'Create Institution' }))
+
+      expect(await screen.findByRole('heading', { name: 'Confirm institution' })).toBeInTheDocument()
+      const request = vi.mocked(fetch).mock.calls[0]![0] as Request
+      expect(request.url).toBe(`https://crm.test/institution-onboarding/institution/${encodedId}`)
+      expect(request.method).toBe('PATCH')
+      expect(await request.json()).toEqual({ status: 'active' })
+      expect(screen.getByText(institutionId)).toBeInTheDocument()
+      expect(screen.getByLabelText('Current path')).toHaveTextContent(`/institution-onboarding/confirm/${encodedId}`)
+      expect(screen.queryByRole('button', { name: 'Create Institution' })).not.toBeInTheDocument()
+    },
+  )
+
+  it('disables submission while saving and allows retry after failure', async () => {
+    let resolveRequest!: (response: Response) => void
+    vi.mocked(fetch).mockImplementationOnce(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveRequest = resolve
+        }),
+    )
     renderWithProviders(
       <Routes>
         <Route path='/institution-onboarding/faculties/:institutionId' element={<CreateFacultiesPage />} />
         <Route path='/institution-onboarding/confirm/:institutionId' element={<ConfirmationPage />} />
       </Routes>,
       {
-        initialEntries: [`/institution-onboarding/faculties/${encodedId}`],
+        initialEntries: ['/institution-onboarding/faculties/institution-1'],
         preloadedState: { user: { currentUser: mockCurrentUser } },
       },
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Create Institution' }))
+    const button = screen.getByRole('button', { name: 'Create Institution' })
+    await act(async () => {
+      fireEvent.click(button)
+    })
+    expect(button).toBeDisabled()
+    expect(screen.queryByRole('heading', { name: 'Confirm institution' })).not.toBeInTheDocument()
 
-    expect(screen.getByRole('heading', { name: 'Confirm institution' })).toBeInTheDocument()
-    expect(screen.getByText(institutionId)).toBeInTheDocument()
-    expect(screen.getByLabelText('Current path')).toHaveTextContent(`/institution-onboarding/confirm/${encodedId}`)
-    expect(screen.queryByRole('button', { name: 'Create Institution' })).not.toBeInTheDocument()
+    await act(async () => {
+      resolveRequest(new Response(JSON.stringify({ message: 'Failed' }), { status: 500 }))
+    })
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to activate the institution')
+    expect(button).toBeEnabled()
+    expect(screen.queryByRole('heading', { name: 'Confirm institution' })).not.toBeInTheDocument()
+
+    fireEvent.click(button)
+    expect(await screen.findByRole('heading', { name: 'Confirm institution' })).toBeInTheDocument()
   })
 })

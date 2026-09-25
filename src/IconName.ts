@@ -31,6 +31,7 @@ export type IconName =
   | 'network'
   | 'pencil-filled'
   | 'pencil'
+  | 'photo'
   | 'plug-connected'
   | 'plus'
   | 'presentation'
@@ -72,6 +73,7 @@ export const IconNames: readonly IconName[] = [
   'network',
   'pencil-filled',
   'pencil',
+  'photo',
   'plug-connected',
   'plus',
   'presentation',

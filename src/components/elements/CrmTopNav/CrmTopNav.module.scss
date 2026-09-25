@@ -12,4 +12,17 @@
     line-height: var(--font-body-small-bold-line-height);
     color: var(--color-greyscale-600);
   }
+
+  .userContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+
+    .divider {
+      width: 1px;
+      height: var(--spacing-48);
+      flex-shrink: 0;
+      background-color: var(--color-greyscale-400);
+    }
+  }
 }

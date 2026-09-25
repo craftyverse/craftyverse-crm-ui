@@ -1,4 +1,4 @@
-import { ListInstitutionOnboardingPage } from '@/features/InstitutionOnboarding/pages/ListInstitutionOnboardingPage'
+import { ListInstitutionPage } from '@/features/InstitutionOnboarding/pages/ListInstitutionPage'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { Route, Routes, useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -40,14 +40,14 @@ const InstitutionDestination = () => {
 const renderPage = () =>
   renderWithProviders(
     <Routes>
-      <Route element={<ListInstitutionOnboardingPage />} path='/' />
-      <Route element={<div>Onboarding details</div>} path='/institution-onboarding/details' />
+      <Route element={<ListInstitutionPage />} path='/' />
+      <Route element={<div>details</div>} path='/institution/details' />
       <Route element={<InstitutionDestination />} path='/institution/:institutionId' />
-      <Route element={<InstitutionDestination />} path='/institution-onboarding/faculties/:institutionId' />
+      <Route element={<InstitutionDestination />} path='/institution/faculties/:institutionId' />
     </Routes>,
   )
 
-describe('ListInstitutionOnboardingPage', () => {
+describe('ListInstitutionPage', () => {
   beforeEach(() => {
     useListInstitutionQuery.mockReset().mockReturnValue({
       data: { data: institutions },
@@ -133,7 +133,7 @@ describe('ListInstitutionOnboardingPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continue setup' }))
 
     expect(
-      screen.getByText(`Institution details: /institution-onboarding/faculties/${encodeURIComponent(id)}`),
+      screen.getByText(`Institution details: /institution/faculties/${encodeURIComponent(id)}`),
     ).toBeInTheDocument()
   })
 
@@ -147,20 +147,20 @@ describe('ListInstitutionOnboardingPage', () => {
     expect(screen.queryByText('No data returned')).not.toBeInTheDocument()
   })
 
-  it('navigates to institution onboarding from the header button', () => {
+  it('navigates to institution from the header button', () => {
     renderPage()
 
     fireEvent.click(screen.getByRole('button', { name: 'Add Institution' }))
 
-    expect(screen.getByText('Onboarding details')).toBeInTheDocument()
+    expect(screen.getByText('details')).toBeInTheDocument()
   })
 
-  it('navigates to institution onboarding from the add institution card', () => {
+  it('navigates to institution from the add institution card', () => {
     renderPage()
 
     fireEvent.click(screen.getByText('Connect a new educational partner to your network.'))
 
-    expect(screen.getByText('Onboarding details')).toBeInTheDocument()
+    expect(screen.getByText('details')).toBeInTheDocument()
   })
 
   it('navigates to the selected institution', () => {

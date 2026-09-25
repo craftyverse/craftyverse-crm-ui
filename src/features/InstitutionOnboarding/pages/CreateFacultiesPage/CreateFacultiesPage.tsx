@@ -3,7 +3,7 @@ import { CrmIcon } from '@/components/elements'
 import { CreateFacultySection } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultySection/CreateFacultySection'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/CreateFacultiesPage.module.scss'
 import type { RootState } from '@/store'
-import { useListFacultyQuery } from '@/store/api/institution-onboarding.api'
+import { useListFacultyQuery, useUpdateInstitutionMutation } from '@/store/api/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query/react'
 import { useSelector } from 'react-redux'
 import { Navigate, useNavigate, useParams } from 'react-router'
@@ -13,6 +13,7 @@ export const CreateFacultiesPage: React.FC = () => {
   const navigate = useNavigate()
   const currentUserId = useSelector((state: RootState) => state.user.currentUser?.id)
   const { data: response } = useListFacultyQuery(institutionId ? { institutionId } : skipToken)
+  const [updateInstitution, { isLoading, error }] = useUpdateInstitutionMutation()
 
   if (typeof institutionId !== 'string' || !institutionId.trim()) {
     return <Navigate to='/institution-onboarding/details' replace />
@@ -22,8 +23,19 @@ export const CreateFacultiesPage: React.FC = () => {
     return <p role='status'>Loading user…</p>
   }
 
-  const handleClick = () => {
-    navigate(`/institution-onboarding/confirm/${encodeURIComponent(institutionId)}`)
+  const handleClick = async () => {
+    if (isLoading) return
+
+    try {
+      await updateInstitution({
+        params: { institutionId },
+        body: { status: 'active' },
+      }).unwrap()
+
+      navigate(`/institution-onboarding/confirm/${encodeURIComponent(institutionId)}`)
+    } catch {
+      // The mutation error is displayed below so the user can retry.
+    }
   }
 
   return (
@@ -33,6 +45,7 @@ export const CreateFacultiesPage: React.FC = () => {
         institutionId={institutionId}
         createdByUserId={currentUserId}
       />
+      {error && <p role='alert'>Unable to activate the institution. Please try again.</p>}
       <CrmButton
         type='button'
         buttonColor='primary'
@@ -40,6 +53,7 @@ export const CreateFacultiesPage: React.FC = () => {
         variant='filled'
         className={styles.continueBtn}
         onClick={handleClick}
+        isLoading={isLoading}
       >
         Create Institution <CrmIcon name='arrow-right' color='var(--color-greyscale-0)' />
       </CrmButton>

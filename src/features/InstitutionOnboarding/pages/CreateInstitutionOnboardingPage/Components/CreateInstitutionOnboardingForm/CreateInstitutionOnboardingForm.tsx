@@ -5,9 +5,10 @@ import {
   DigitalIdentitySection,
   InstitutionOnboardingLocationSection,
 } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components'
-import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm.module.scss'
+import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm.module.scss'
 import type { CommonTypes } from '@craftyverse/types'
 import { useForm } from 'react-hook-form'
+import { UploadLogoSection } from '../UploadLogoSection/UploadLogoSection'
 
 export type CreateInstitutionOnboardingFormValues = {
   name: string
@@ -64,6 +65,7 @@ export const CreateInstitutionOnboardingForm: React.FC<CreateInstitutionOnboardi
       <BasicInformationSection control={methods.control} />
       <InstitutionOnboardingLocationSection control={methods.control} />
       <DigitalIdentitySection control={methods.control} />
+      <UploadLogoSection onUploaded={(url) => methods.setValue('logoAssetId', url, { shouldDirty: true })} />
       {/* TODO: Branding section: to  */}
       <div className={styles.submitActions}>
         <CrmButton
