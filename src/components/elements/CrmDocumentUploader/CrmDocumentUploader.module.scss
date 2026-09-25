@@ -50,9 +50,8 @@
     margin: var(--spacing-16) 0;
     height: 2px;
     width: 100%;
-    background-color: var(--color-greyscale-200)
+    background-color: var(--color-greyscale-200);
   }
-
 }
 
 .disabled {
@@ -63,7 +62,6 @@
   color: var(--color-danger-700);
   text-align: center;
 }
-
 
 .documentRowContianer {
   display: flex;

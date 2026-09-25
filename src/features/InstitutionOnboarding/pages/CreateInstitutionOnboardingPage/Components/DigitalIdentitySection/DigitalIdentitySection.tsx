@@ -1,8 +1,8 @@
 import { CrmFormField } from '@/components/controls'
 import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
-import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/DigitalIdentitySection/DigitalIdentitySection.module.scss'
 import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm'
+import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/DigitalIdentitySection/DigitalIdentitySection.module.scss'
 import type { Control } from 'react-hook-form'
 
 interface DigitalIdentitySectionProps {
