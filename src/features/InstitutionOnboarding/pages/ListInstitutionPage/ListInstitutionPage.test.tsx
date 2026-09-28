@@ -41,7 +41,7 @@ const renderPage = () =>
   renderWithProviders(
     <Routes>
       <Route element={<ListInstitutionPage />} path='/' />
-      <Route element={<div>details</div>} path='/institution/details' />
+      <Route element={<div>details</div>} path='/institution-onboarding/details' />
       <Route element={<InstitutionDestination />} path='/institution/:institutionId' />
       <Route element={<InstitutionDestination />} path='/institution/faculties/:institutionId' />
     </Routes>,

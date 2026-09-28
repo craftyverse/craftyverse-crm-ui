@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  border-radius: var(--spacing-16);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+
+  &:hover {
+    background-color: var(--color-greyscale-100);
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--spacing-8);
+  }
+
+  .headingIcon {
+    background-color: var(--color-greyscale-0);
+    padding: var(--spacing-8);
+    border: 1px solid var(--color-greyscale-200);
+    border-radius: var(--radius-16);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    margin-inline-end: auto;
+
+    .institutionName {
+      font-size: var(--font-body-default-bold-size);
+      line-height: var(--font-body-default-bold-line-height);
+      letter-spacing: var(--font-body-default-bold-letter-spacing);
+      font-weight: var(--font-body-default-bold-weight);
+    }
+
+    .institutionInfo {
+      display: flex;
+      gap: var(--spacing-4);
+
+      span {
+        font-size: var(--font-body-small-size);
+        line-height: var(--font-body-small-line-height);
+        letter-spacing: var(--font-body-small-letter-spacing);
+        font-weight: var(--font-body-small-weight);
+        color: var(--color-greyscale-500)
+      }
+    }
+  }
+
+}

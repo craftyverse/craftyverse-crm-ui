@@ -1,0 +1,162 @@
+.heading {
+  color: var(--color-greyscale-600);
+  font-size: var(--font-body-small-bold-size);
+  line-height: var(--font-body-small-bold-line-height);
+  letter-spacing: var(--font-body-small-bold-letter-spacing);
+  font-weight: var(--font-body-small-bold-weight);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + var(--spacing-8));
+  right: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 390px;
+  padding: 0;
+  border: 1px solid var(--color-greyscale-400);
+  border-radius: var(--radius-16);
+  background-color: var(--color-greyscale-0);
+  box-shadow: 5px 5px 50px 0 rgba(26, 32, 44, 0.06);
+
+  > :not(hr) {
+    padding: var(--spacing-16);
+  }
+
+  > hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--color-greyscale-300);
+  }
+
+  .activeInstitutionSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16);
+
+    .activeInstitution {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--spacing-12);
+      padding: var(--spacing-16);
+      border: 1px solid var(--color-greyscale-300);
+      border-radius: var(--spacing-16);
+
+      .logo {
+        height: 38px;
+        width: 38px;
+        border-radius: var(--radius-8);
+      }
+
+      .activeInstitutionContent {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+
+        & > span {
+          font-size: var(--font-body-default-bold-size);
+          line-height: var(--font-body-default-bold-line-height);
+          letter-spacing: var(--font-body-default-bold-letter-spacing);
+          font-weight: var(--font-body-default-bold-weight);
+        }
+
+        .activeInstitutionLocation {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: var(--spacing-4);
+
+          & > span {
+            font-size: var(--font-body-small-size);
+            line-height: var(--font-body-small-line-height);
+            letter-spacing: var(--font-body-small-letter-spacing);
+            font-weight: var(--font-body-small-weight);
+            color: var(--color-greyscale-600);
+          }
+        }
+      }
+    }
+  }
+
+  .institutionListSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+  }
+
+  .ctaSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    .createInstitutionCta,
+    .manageInstitutionsCta {
+      display: flex;
+      flex-direction: row;
+      background-color: var(--color-primary-400);
+      padding: var(--spacing-16);
+      border-radius: var(--radius-16);
+      gap: var(--spacing-16);
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+
+      .iconWrapper {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-self: center;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-8);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.20);
+      }
+
+      .createInstitutionCtaInfo,
+      .manageInstitutionsCtaInfo {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+
+        & > span {
+          font-size: var(--font-body-default-bold-size);
+          line-height: var(--font-body-default-bold-line-height);
+          letter-spacing: var(--font-body-default-bold-letter-spacing);
+          font-weight: var(--font-body-default-bold-weight);
+          color: var(--color-greyscale-0);
+        }
+
+        .createInstitutionCtaDescription,
+        .manageInstitutionsCtaDescription {
+          font-size: var(--font-body-small-size);
+          line-height: var(--font-body-small-line-height);
+          letter-spacing: var(--font-body-small-letter-spacing);
+          font-weight: var(--font-body-small-weight);
+        }
+      }
+    }
+
+    .manageInstitutionsCta {
+      background-color: var(--color-greyscale-100);
+      border: 1px solid var(--color-greyscale-300);
+
+      .iconWrapper {
+        background-color: var(--color-greyscale-200);
+      }
+
+      .manageInstitutionsCtaInfo {
+        flex: 1;
+        min-width: 0;
+
+        & > span {
+          color: var(--color-greyscale-900);
+        }
+
+        .manageInstitutionsCtaDescription {
+          color: var(--color-greyscale-500);
+        }
+      }
+    }
+  }
+}

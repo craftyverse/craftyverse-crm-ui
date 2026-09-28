@@ -1,8 +1,66 @@
-.container {
+.wrapper {
+  position: relative;
   display: flex;
-  flex-direction: row;
-  padding: var(--spacing-8);
-  border: 1px solid var(--color-greyscale-400);
-  border-radius: var(--radius-16);
-  height: 58px;
+  flex-direction: column;
+  background-color: var(--color-greyscale-0);
+
+  .chevron {
+    transition: transform 160ms ease-out;
+
+    &[data-open='true'] {
+      transform: rotate(180deg);
+    }
+  }
+
+  .container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-12);
+    padding: var(--spacing-8);
+    border: 1px solid var(--color-greyscale-400);
+    border-radius: var(--radius-16);
+    height: 58px;
+    cursor: pointer;
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--spacing-8);
+    }
+
+    .institutionSwitcherInfo {
+      display: flex;
+      flex-direction: column;
+
+      .institutionName {
+        font-size: var(--font-body-default-bold-size);
+        line-height: var(--font-body-default-bold-line-height);
+        letter-spacing: var(--font-body-default-bold-letter-spacing);
+        font-weight: var(--font-body-default-bold-weight);
+      }
+
+      .institutionSwitcherLocation {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-4);
+        font-size: var(--font-body-XtraSmall-size);
+        line-height: var(--font-body-XtraSmall-line-height);
+        letter-spacing: var(--font-body-XtraSmall-letter-spacing);
+        font-weight: var(--font-body-XtraSmall-weight);
+        span {
+          color: var(--color-greyscale-600);
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    .chevron {
+      transition: none;
+    }
+  }
 }
