@@ -43,11 +43,9 @@ const renderDropdown = (fields = current) =>
 describe('InstitutionSwitcherDropdown', () => {
   beforeEach(() => {
     reducedMotion.mockReset().mockReturnValue(false)
-    listQuery
-      .mockReset()
-      .mockReturnValue({
-        data: { data: [{ ...current, location: { city: current.city, state: current.state } }, other] },
-      })
+    listQuery.mockReset().mockReturnValue({
+      data: { data: [{ ...current, location: { city: current.city, state: current.state } }, other] },
+    })
   })
 
   it('shows the current institution once, requests four institutions and excludes it from switch options', () => {
