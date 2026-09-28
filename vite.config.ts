@@ -25,6 +25,7 @@ export default defineConfig({
         'src/App.tsx',
         'src/components/**/*.tsx',
         'src/features/**/*.tsx',
+        'src/hooks/**/*.{ts,tsx}',
         'src/providers/**/*.{ts,tsx}',
         'src/utils/**/*.ts',
       ],

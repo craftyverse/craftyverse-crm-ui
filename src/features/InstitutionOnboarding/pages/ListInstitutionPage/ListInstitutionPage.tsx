@@ -36,7 +36,7 @@ export const ListInstitutionPage = () => {
   const { data: response, isLoading, isError } = useListInstitutionQuery({})
 
   const handleCreateInstitution = () => {
-    navigate('/institution/details')
+    navigate('/institution-onboarding/details')
   }
 
   const handleCardClick = (institutionId: string) => {
@@ -91,7 +91,7 @@ export const ListInstitutionPage = () => {
                   handleCardClick(institution.id)
                 }
               }}
-              status={capitalise(institutionStatusMapper(institution.status) ?? '')}
+              status={capitalise(institutionStatusMapper(institution.status))}
               ctaLabel={institution.status === 'faculty_setup_required' ? 'Continue setup' : undefined}
             />
           )

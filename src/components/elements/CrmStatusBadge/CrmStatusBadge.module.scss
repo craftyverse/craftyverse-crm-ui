@@ -1,0 +1,37 @@
+.container {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: center;
+  width: max-content;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-4) var(--spacing-12);
+
+  border-radius: 90px;
+  text-align: center;
+  white-space: nowrap;
+
+  .activeDot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}
+
+.success {
+  color: var(--color-success-700);
+  background-color: var(--color-success-200);
+}
+
+.draft {
+  color: var(--color-warning-700);
+  background-color: var(--color-warning-200);
+}
+
+.cancelled {
+  color: var(--color-danger-700);
+  background-color: var(--color-danger-200);
+}
