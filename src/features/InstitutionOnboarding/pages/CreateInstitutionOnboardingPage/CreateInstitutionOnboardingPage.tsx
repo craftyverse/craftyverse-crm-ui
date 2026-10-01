@@ -2,7 +2,7 @@ import {
   CreateInstitutionOnboardingForm,
   type CreateInstitutionOnboardingFormValues,
 } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
-import { useCreateInstitutionMutation } from '@/store/api/institution-onboarding.api'
+import { useCreateInstitutionMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { useNavigate } from 'react-router'
 
 export const CreateInstitutionOnboardingPage: React.FC = () => {

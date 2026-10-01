@@ -5,8 +5,8 @@ import { InstitutionSwitcher } from './InstitutionSwitcher'
 import styles from './InstitutionSwitcher.module.scss'
 
 const { retrieveQuery, listQuery } = vi.hoisted(() => ({ retrieveQuery: vi.fn(), listQuery: vi.fn() }))
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()),
   useRetrieveInstitutionQuery: retrieveQuery,
   useListInstitutionQuery: listQuery,
 }))

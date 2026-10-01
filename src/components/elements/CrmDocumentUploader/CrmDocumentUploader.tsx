@@ -1,6 +1,6 @@
 import { CrmButton } from '@/components/controls'
 import styles from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader.module.scss'
-import { useUploadDocumentMutation } from '@/store/api/document-uploader.api'
+import { useUploadDocumentMutation } from '@/store/api/document-uploader/document-uploader.api'
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 import clsx from 'clsx'
 import { useCallback, useState } from 'react'

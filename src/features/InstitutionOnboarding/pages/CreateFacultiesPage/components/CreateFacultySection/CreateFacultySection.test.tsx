@@ -9,8 +9,8 @@ const { createFaculty, unwrap } = vi.hoisted(() => {
   return { createFaculty: vi.fn(() => ({ unwrap })), unwrap }
 })
 
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()),
   useCreateFacultyMutation: () => [createFaculty],
 }))
 

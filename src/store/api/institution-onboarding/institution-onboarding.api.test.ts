@@ -1,4 +1,4 @@
-import { institutionOnboardingApi } from '@/store/api/institution-onboarding.api'
+import { institutionOnboardingApi } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { configureStore } from '@reduxjs/toolkit'
 import { waitFor } from '@testing-library/react'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
@@ -79,10 +79,10 @@ describe('faculty list cache invalidation', () => {
         middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(institutionOnboardingApi.middleware),
       })
       const first = store.dispatch(
-        institutionOnboardingApi.endpoints.listFaculty.initiate({ institutionId: 'institution-1' }),
+        institutionOnboardingApi.endpoints.listOnboardingFaculty.initiate({ institutionId: 'institution-1' }),
       )
       const second = store.dispatch(
-        institutionOnboardingApi.endpoints.listFaculty.initiate({ institutionId: 'institution-2' }),
+        institutionOnboardingApi.endpoints.listOnboardingFaculty.initiate({ institutionId: 'institution-2' }),
       )
       try {
         await Promise.all([first.unwrap(), second.unwrap()])
@@ -92,7 +92,7 @@ describe('faculty list cache invalidation', () => {
           expect(result).toHaveProperty('data')
           await waitFor(() =>
             expect(
-              institutionOnboardingApi.endpoints.listFaculty.select({ institutionId: 'institution-1' })(
+              institutionOnboardingApi.endpoints.listOnboardingFaculty.select({ institutionId: 'institution-1' })(
                 store.getState(),
               ).data?.data,
             ).toEqual([faculty]),
@@ -104,8 +104,9 @@ describe('faculty list cache invalidation', () => {
         expect(getRequests.filter((id) => id === 'institution-1')).toHaveLength(success ? 2 : 1)
         expect(getRequests.filter((id) => id === 'institution-2')).toHaveLength(1)
         expect(
-          institutionOnboardingApi.endpoints.listFaculty.select({ institutionId: 'institution-2' })(store.getState())
-            .data?.data,
+          institutionOnboardingApi.endpoints.listOnboardingFaculty.select({ institutionId: 'institution-2' })(
+            store.getState(),
+          ).data?.data,
         ).toEqual([])
       } finally {
         first.unsubscribe()

@@ -1,4 +1,4 @@
-import { authApi } from '@/store/api/auth.api'
+import { authApi } from '@/store/api/auth/auth.api'
 import { createSlice } from '@reduxjs/toolkit'
 
 type AuthState = {

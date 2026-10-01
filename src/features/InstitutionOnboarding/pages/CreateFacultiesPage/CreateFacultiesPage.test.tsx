@@ -13,9 +13,9 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 afterAll(() => vi.unstubAllEnvs())
 
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
-  useListFacultyQuery: () => ({ data: undefined }),
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()),
+  useListOnboardingFacultyQuery: () => ({ data: undefined }),
 }))
 
 const ConfirmationPage = () => {

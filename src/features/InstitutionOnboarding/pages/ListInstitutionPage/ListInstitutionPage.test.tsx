@@ -7,8 +7,9 @@ const { useListInstitutionQuery } = vi.hoisted(() => ({
   useListInstitutionQuery: vi.fn(),
 }))
 
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()
 
   return { ...original, useListInstitutionQuery }
 })

@@ -10,8 +10,8 @@ const { login, unwrap } = vi.hoisted(() => {
   return { login, unwrap }
 })
 
-vi.mock('@/store/api/auth.api', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/store/api/auth.api')>()
+vi.mock('@/store/api/auth/auth.api', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/store/api/auth/auth.api')>()
 
   return {
     ...original,

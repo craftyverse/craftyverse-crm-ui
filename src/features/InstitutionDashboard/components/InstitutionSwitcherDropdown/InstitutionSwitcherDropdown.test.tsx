@@ -5,8 +5,8 @@ import { InstitutionSwitcherDropdown } from './InstitutionSwitcherDropdown'
 import styles from './InstitutionSwitcherDropdown.module.scss'
 
 const { listQuery, reducedMotion } = vi.hoisted(() => ({ listQuery: vi.fn(), reducedMotion: vi.fn() }))
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()),
   useListInstitutionQuery: listQuery,
 }))
 vi.mock('framer-motion', async (importOriginal) => ({

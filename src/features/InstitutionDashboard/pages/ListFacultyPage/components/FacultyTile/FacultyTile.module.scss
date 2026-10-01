@@ -1,0 +1,19 @@
+// ======================================
+// FacultyTileHeading styles
+// ======================================
+
+.headingContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.headingIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-48);
+  height: var(--spacing-48);
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--icon-color, var(--color-primary-400)) 10%, transparent);
+}

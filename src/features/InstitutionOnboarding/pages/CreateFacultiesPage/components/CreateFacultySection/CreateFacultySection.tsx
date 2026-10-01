@@ -8,7 +8,7 @@ import {
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultySection/CreateFacultySection.module.scss'
 import { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
-import { useCreateFacultyMutation } from '@/store/api/institution-onboarding.api'
+import { useCreateFacultyMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import type { CrmType } from '@craftyverse/types'
 
 interface CreateFacultySectionProps {

@@ -3,7 +3,10 @@ import { CrmIcon } from '@/components/elements'
 import { CreateFacultySection } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultySection/CreateFacultySection'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/CreateFacultiesPage.module.scss'
 import type { RootState } from '@/store'
-import { useListFacultyQuery, useUpdateInstitutionMutation } from '@/store/api/institution-onboarding.api'
+import {
+  useListOnboardingFacultyQuery,
+  useUpdateInstitutionMutation,
+} from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query/react'
 import { useSelector } from 'react-redux'
 import { Navigate, useNavigate, useParams } from 'react-router'
@@ -12,7 +15,7 @@ export const CreateFacultiesPage: React.FC = () => {
   const { institutionId } = useParams<{ institutionId: string }>()
   const navigate = useNavigate()
   const currentUserId = useSelector((state: RootState) => state.user.currentUser?.id)
-  const { data: response } = useListFacultyQuery(institutionId ? { institutionId } : skipToken)
+  const { data: response } = useListOnboardingFacultyQuery(institutionId ? { institutionId } : skipToken)
   const [updateInstitution, { isLoading, error }] = useUpdateInstitutionMutation()
 
   if (typeof institutionId !== 'string' || !institutionId.trim()) {

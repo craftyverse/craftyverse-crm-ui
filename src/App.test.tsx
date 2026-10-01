@@ -7,8 +7,8 @@ const { useCurrentActiveUserQuery } = vi.hoisted(() => ({
   useCurrentActiveUserQuery: vi.fn(),
 }))
 
-vi.mock('@/store/api/auth.api', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/store/api/auth.api')>()
+vi.mock('@/store/api/auth/auth.api', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/store/api/auth/auth.api')>()
 
   return {
     ...original,
