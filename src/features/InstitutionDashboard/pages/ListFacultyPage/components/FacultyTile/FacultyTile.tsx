@@ -8,7 +8,7 @@ import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 
 type FacultyTileHeaderProps = {
-  icon: IconName
+  icon?: IconName
   iconColor?: string
   status: string
 }
@@ -34,7 +34,7 @@ const FacultyTileHeading: React.FC<FacultyTileHeaderProps> = ({ icon, iconColor,
   return (
     <div className={styles.headingContainer}>
       <div className={styles.headingIconWrapper} style={iconWrapperStyle}>
-        {icon || iconColor ? (
+        {icon ? (
           <CrmIcon name={icon} color={iconColor} />
         ) : (
           <CrmIcon name={'layers'} color='var(--color-primary-400)' />
@@ -112,7 +112,7 @@ export const FacultyTile: React.FC<FacultyTileProps> = ({ header, contents }) =>
           </div>
           <div className={styles.facultyStat}>
             <span>RESOURCES</span>
-            <span className={styles.stat}>{contents.unitCount}</span>
+            <span className={styles.stat}>{contents.resourceCount}</span>
           </div>
         </div>
       </div>
