@@ -17,15 +17,18 @@ export type IconName =
   | 'chevron-right'
   | 'chevron-up'
   | 'clock'
+  | 'dots-vertical'
   | 'element-plus'
   | 'email-open'
   | 'email-primary'
   | 'eye-off'
   | 'eye'
+  | 'flask'
   | 'folder-open'
   | 'global'
   | 'graduation-cap'
   | 'landmark'
+  | 'layers'
   | 'layout-grid'
   | 'map-pin'
   | 'network'
@@ -59,15 +62,18 @@ export const IconNames: readonly IconName[] = [
   'chevron-right',
   'chevron-up',
   'clock',
+  'dots-vertical',
   'element-plus',
   'email-open',
   'email-primary',
   'eye-off',
   'eye',
+  'flask',
   'folder-open',
   'global',
   'graduation-cap',
   'landmark',
+  'layers',
   'layout-grid',
   'map-pin',
   'network',

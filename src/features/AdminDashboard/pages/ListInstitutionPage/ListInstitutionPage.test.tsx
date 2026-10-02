@@ -1,4 +1,4 @@
-import { ListInstitutionPage } from '@/features/InstitutionOnboarding/pages/ListInstitutionPage'
+import { ListInstitutionPage } from '@/features/AdminDashboard/pages/ListInstitutionPage'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { Route, Routes, useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -7,8 +7,9 @@ const { useListInstitutionQuery } = vi.hoisted(() => ({
   useListInstitutionQuery: vi.fn(),
 }))
 
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()
 
   return { ...original, useListInstitutionQuery }
 })

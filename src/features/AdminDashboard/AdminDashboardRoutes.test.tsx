@@ -6,7 +6,7 @@ vi.mock('@/features/AdminDashboard/pages', () => ({
   AdminDashboardPage: () => <div>Dashboard page</div>,
 }))
 
-vi.mock('@/features/InstitutionOnboarding/pages/ListInstitutionPage', () => ({
+vi.mock('@/features/AdminDashboard/pages/ListInstitutionPage', () => ({
   ListInstitutionPage: () => <div>Institutions page</div>,
 }))
 

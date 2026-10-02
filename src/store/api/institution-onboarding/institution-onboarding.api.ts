@@ -52,7 +52,7 @@ export const institutionOnboardingApi = crmApi
         }),
       }),
 
-      listFaculty: builder.query<
+      listOnboardingFaculty: builder.query<
         CrmType.institutionOnboarding.ListFacultyReply,
         CrmType.institutionOnboarding.ListFacultyParam
       >({
@@ -96,6 +96,6 @@ export const {
   useRetrieveInstitutionQuery,
   useCreateInstitutionMutation,
   useCreateFacultyMutation,
-  useListFacultyQuery,
+  useListOnboardingFacultyQuery,
   useUpdateInstitutionMutation,
 } = institutionOnboardingApi

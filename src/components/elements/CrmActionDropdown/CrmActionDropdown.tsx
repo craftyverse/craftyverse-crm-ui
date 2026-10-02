@@ -1,0 +1,67 @@
+import type { IconName } from '@/IconName'
+import { useClickOutside } from '@/hooks/useClickOutside/useClickOutside'
+import clsx from 'clsx'
+import { useRef, useState } from 'react'
+import { CrmIcon } from '../CrmIcon'
+import styles from './CrmActionDropdown.module.scss'
+
+type CrmActionItem = {
+  id: string
+  label: string
+  icon?: IconName
+  variant: 'default' | 'danger'
+  disabled?: boolean
+  onSelect: () => void
+}
+
+interface CrmActionDropdownProps {
+  items: CrmActionItem[]
+  disabled?: boolean
+  align?: 'start' | 'end'
+}
+
+const CrmActionDropdownItem: React.FC<CrmActionItem> = (props) => {
+  return (
+    <div
+      className={clsx(styles.itemWrapper, { [styles.danger]: props.variant === 'danger' })}
+      key={props.id}
+      onClick={props.onSelect}
+    >
+      <span>{props.label}</span>
+      {props.icon && (
+        <CrmIcon
+          name={props.icon}
+          color={props.variant === 'default' ? 'var(--color-greyscale-900)' : 'var(--color-danger-600)'}
+        />
+      )}
+    </div>
+  )
+}
+
+export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({ disabled, align = 'end', items }) => {
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false)
+  const wrapperRef = useRef<HTMLDivElement>(null)
+
+  useClickOutside(wrapperRef, () => setIsDropdownOpen(false), isDropdownOpen)
+
+  const handleOpenActionDropdown = () => {
+    if (disabled) return
+
+    setIsDropdownOpen((isOpen) => !isOpen)
+  }
+
+  return (
+    <div className={styles.componentWrapper} data-align={align} ref={wrapperRef}>
+      <div className={styles.iconWrapper} data-open={isDropdownOpen}>
+        <CrmIcon name='dots-vertical' color='var(--color-greyscale-600)' onClick={handleOpenActionDropdown} />
+      </div>
+      {isDropdownOpen && (
+        <div className={styles.dropdownWrapper}>
+          {items.map((item) => (
+            <CrmActionDropdownItem key={item.id} {...item} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

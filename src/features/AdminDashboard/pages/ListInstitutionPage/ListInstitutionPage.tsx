@@ -1,8 +1,8 @@
 import { CrmButton } from '@/components/controls'
 import { CrmCircularProgress, CrmIcon } from '@/components/elements'
 import { CrmCard } from '@/components/elements/CrmCard/CrmCard'
-import styles from '@/features/InstitutionOnboarding/pages/ListInstitutionPage/ListInstitutionPage.module.scss'
-import { useListInstitutionQuery } from '@/store/api/institution-onboarding.api'
+import styles from '@/features/AdminDashboard/pages/ListInstitutionPage/ListInstitutionPage.module.scss'
+import { useListInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { useNavigate } from 'react-router'
 

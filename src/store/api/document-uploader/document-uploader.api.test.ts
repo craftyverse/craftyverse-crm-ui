@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { documentUploaderApi } from '@/store/api/document-uploader.api'
+import { documentUploaderApi } from '@/store/api/document-uploader/document-uploader.api'
 import { configureStore } from '@reduxjs/toolkit'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 

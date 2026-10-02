@@ -13,13 +13,13 @@ const { uploadDocument, unwrapUpload } = vi.hoisted(() => {
   return { uploadDocument: vi.fn(() => ({ unwrap: unwrapUpload })), unwrapUpload }
 })
 
-vi.mock('@/store/api/document-uploader.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/document-uploader.api')>()),
+vi.mock('@/store/api/document-uploader/document-uploader.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/document-uploader/document-uploader.api')>()),
   useUploadDocumentMutation: () => [uploadDocument, { isLoading: false }],
 }))
 
-vi.mock('@/store/api/institution-onboarding.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/institution-onboarding.api')>()),
+vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()),
   useCreateInstitutionMutation: () => [createInstitutionOnboarding],
 }))
 

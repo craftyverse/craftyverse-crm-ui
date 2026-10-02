@@ -1,6 +1,6 @@
 import { LoginPaper } from '@/features/Auth/pages/LoginPage/components/LoginPaper'
 import type { LoginFormValues } from '@/features/Auth/pages/LoginPage/components/LoginPaper/LoginPaper'
-import { useLoginMutation } from '@/store/api/auth.api'
+import { useLoginMutation } from '@/store/api/auth/auth.api'
 import { useNavigate } from 'react-router'
 
 export const LoginPage: React.FC = () => {

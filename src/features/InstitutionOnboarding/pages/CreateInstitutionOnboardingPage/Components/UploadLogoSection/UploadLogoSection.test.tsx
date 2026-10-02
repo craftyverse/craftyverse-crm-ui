@@ -6,8 +6,8 @@ const { uploadDocument, unwrap } = vi.hoisted(() => {
   const unwrap = vi.fn()
   return { uploadDocument: vi.fn(() => ({ unwrap })), unwrap }
 })
-vi.mock('@/store/api/document-uploader.api', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/store/api/document-uploader.api')>()),
+vi.mock('@/store/api/document-uploader/document-uploader.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/store/api/document-uploader/document-uploader.api')>()),
   useUploadDocumentMutation: () => [uploadDocument, { isLoading: false }],
 }))
 

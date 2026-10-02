@@ -1,4 +1,4 @@
-import { authApi } from '@/store/api/auth.api'
+import { authApi } from '@/store/api/auth/auth.api'
 import type { CrmType } from '@craftyverse/types'
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 

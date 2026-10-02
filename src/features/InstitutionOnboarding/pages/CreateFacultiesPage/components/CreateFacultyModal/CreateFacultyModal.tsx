@@ -79,7 +79,14 @@ export const CreateFacultyModal: React.FC<CreateFacultyModalProps> = ({ onSubmit
           >
             Save Faculty
           </CrmButton>
-          <CrmButton type='button' buttonColor={'secondary'} variant='filled' buttonSize={'small'} width={'124px'}>
+          <CrmButton
+            type='button'
+            buttonColor={'secondary'}
+            variant='filled'
+            buttonSize={'small'}
+            width={'124px'}
+            onClick={closeModal}
+          >
             Cancel
           </CrmButton>
         </div>

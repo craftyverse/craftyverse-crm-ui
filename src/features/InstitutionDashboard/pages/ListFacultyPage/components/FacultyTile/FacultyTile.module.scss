@@ -1,0 +1,86 @@
+// ======================================
+// FacultyTileHeading styles
+// ======================================
+
+.headingContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  .headingIconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-48);
+    height: var(--spacing-48);
+    border-radius: 0.5rem;
+    background-color: color-mix(in srgb, var(--icon-color, var(--color-primary-400)) 10%, transparent);
+  }
+
+  .actionsContainer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+  }
+}
+
+// ======================================
+// FacultyTileContents styles
+// ======================================
+
+.contents {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--spacing-8);
+  & > p {
+    font-size: var(--font-h6-size);
+    line-height: var(--font-h6-line-height);
+    letter-spacing: var(--font-h6-letter-spacing);
+    font-weight: var(--font-h6-weight);
+  }
+
+  & > span {
+    color: var(--color-greyscale-500);
+  }
+
+  & > hr {
+    margin-top: auto;
+  }
+
+  .facultyStats {
+    display: flex;
+    gap: var(--spacing-24);
+    padding-top: var(--spacing-16);
+
+    .facultyStat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+      width: 100%;
+      & > span {
+        color: var(--color-greyscale-500);
+      }
+
+      .stat {
+        color: var(--color-greyscale-900);
+        font-size: var(--font-body-default-bold-size);
+        line-height: var(--font-body-default-bold-line-height);
+        letter-spacing: var(--font-body-default-bold-letter-spacing);
+        font-weight: var(--font-body-default-bold-weight);
+      }
+    }
+  }
+}
+
+// ======================================
+// FacultyTileFooter styles
+// ======================================
+
+.footerContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-primary-400);
+  cursor: pointer;
+}
