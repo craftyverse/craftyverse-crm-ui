@@ -11,7 +11,7 @@ export const CrmTile: React.FC<CrmTileProps> = ({ header, children, footer }) =>
   return (
     <div className={styles.container}>
       <section>{header}</section>
-      <section>{children}</section>
+      <section className={styles.body}>{children}</section>
       <section>{footer}</section>
     </div>
   )

@@ -28,6 +28,7 @@ export type IconName =
   | 'global'
   | 'graduation-cap'
   | 'landmark'
+  | 'layers'
   | 'layout-grid'
   | 'map-pin'
   | 'network'
@@ -72,6 +73,7 @@ export const IconNames: readonly IconName[] = [
   'global',
   'graduation-cap',
   'landmark',
+  'layers',
   'layout-grid',
   'map-pin',
   'network',
