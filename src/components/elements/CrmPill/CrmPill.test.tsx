@@ -1,4 +1,4 @@
-import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
+import { CrmPill } from '@/components/elements/CrmPill'
 import styles from '@/components/elements/CrmPill/CrmPill.module.scss'
 import { render, screen } from '@/test'
 import { describe, expect, it } from 'vitest'

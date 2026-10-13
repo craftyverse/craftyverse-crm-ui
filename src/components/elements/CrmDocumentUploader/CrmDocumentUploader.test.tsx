@@ -1,4 +1,4 @@
-import { CrmDocumentUploader } from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader'
+import { CrmDocumentUploader } from '@/components/elements/CrmDocumentUploader'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 

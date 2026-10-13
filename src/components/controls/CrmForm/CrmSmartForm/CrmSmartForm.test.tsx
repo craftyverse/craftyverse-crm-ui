@@ -1,4 +1,4 @@
-import { CrmSmartForm } from '@/components/controls/CrmForm/CrmSmartForm/CrmSmartForm'
+import { CrmSmartForm } from '@/components/controls/CrmForm/CrmSmartForm'
 import { renderWithProviders } from '@/test'
 import type { ReactNode } from 'react'
 import type { FieldValues, SubmitHandler, UseFormReturn } from 'react-hook-form'

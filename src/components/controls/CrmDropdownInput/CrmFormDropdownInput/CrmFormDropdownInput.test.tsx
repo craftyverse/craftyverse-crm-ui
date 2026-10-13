@@ -1,4 +1,4 @@
-import { CrmFormDropdownInput } from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput/CrmFormDropdownInput'
+import { CrmFormDropdownInput } from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { useForm, useWatch } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'

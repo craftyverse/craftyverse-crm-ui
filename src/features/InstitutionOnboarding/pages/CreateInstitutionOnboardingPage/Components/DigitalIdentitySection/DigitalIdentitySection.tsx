@@ -1,5 +1,5 @@
 import { CrmFormField } from '@/components/controls'
-import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
+import { CrmPill } from '@/components/elements'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
 import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm'
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/DigitalIdentitySection/DigitalIdentitySection.module.scss'

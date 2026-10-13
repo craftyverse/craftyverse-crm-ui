@@ -1,4 +1,4 @@
-import { CrmSidebarGroup } from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup'
+import { CrmSidebarGroup } from '@/components/elements/CrmSidebar/CrmSidebarGroup'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { createSidebarGroup, createSidebarItem } from '@/test/fixtures'
 import { describe, expect, it } from 'vitest'

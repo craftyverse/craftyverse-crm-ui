@@ -1,5 +1,5 @@
-import { CrmIcon } from '@/components/elements'
 import styles from '@/components/elements/CrmErrorMessage/CrmErrorMessage.module.scss'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import { motion, useReducedMotion, type MotionProps } from 'framer-motion'
 import { type ReactNode } from 'react'
 

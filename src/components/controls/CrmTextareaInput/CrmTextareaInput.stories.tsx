@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField/CrmFormField'
+import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput/CrmTextareaInput'
+import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput'
 
 const meta = {
   title: 'Components/Controls/CrmTextareaInput',

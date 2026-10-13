@@ -1,8 +1,8 @@
+import type { CrmSidebarSectionConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebar.module.scss'
-import type { CrmSidebarSectionConfig } from '@/components/elements/CrmSidebar/CrmSidebar.type'
-import { CrmSidebarGroup } from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup'
-import { CrmSidebarHeader } from '@/components/elements/CrmSidebar/CrmSidebarHeader/CrmSidebarHeader'
-import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem'
+import { CrmSidebarGroup } from '@/components/elements/CrmSidebar/CrmSidebarGroup'
+import { CrmSidebarHeader } from '@/components/elements/CrmSidebar/CrmSidebarHeader'
+import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem'
 
 interface CrmSidebarProps {
   sections: CrmSidebarSectionConfig[]

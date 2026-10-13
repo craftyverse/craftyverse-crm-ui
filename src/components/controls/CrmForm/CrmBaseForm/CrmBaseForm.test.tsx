@@ -1,4 +1,4 @@
-import { CrmBaseForm } from '@/components/controls/CrmForm/CrmBaseForm/CrmBaseForm'
+import { CrmBaseForm } from '@/components/controls/CrmForm/CrmBaseForm'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { KeyboardEvent } from 'react'
 import { useForm, type UseFormReturn } from 'react-hook-form'

@@ -1,1 +1,1 @@
-export { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput/CrmBaseInput'
+export { CrmBaseInput } from './CrmBaseInput'

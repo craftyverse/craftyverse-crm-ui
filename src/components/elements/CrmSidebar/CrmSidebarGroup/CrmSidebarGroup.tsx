@@ -1,7 +1,7 @@
 import { CrmIcon } from '@/components/elements/CrmIcon'
-import type { CrmSidebarGroupConfig } from '@/components/elements/CrmSidebar/CrmSidebar.type'
+import type { CrmSidebarGroupConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup.module.scss'
-import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem'
+import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem'
 import { AnimatePresence, motion, type Transition, type Variants } from 'framer-motion'
 import { useState } from 'react'
 

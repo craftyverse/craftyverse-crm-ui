@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 
-import { CrmActionDropdown } from '@/components/elements/CrmActionDropdown/CrmActionDropdown'
+import { CrmActionDropdown } from '@/components/elements/CrmActionDropdown'
 
 const meta = {
   title: 'Components/Elements/CrmActionDropdown',

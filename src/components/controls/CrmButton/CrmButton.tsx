@@ -1,5 +1,5 @@
 import styles from '@/components/controls/CrmButton/CrmButton.module.scss'
-import { CrmCircularProgress } from '@/components/elements'
+import { CrmCircularProgress } from '@/components/elements/CrmCircularProgress'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
 import {

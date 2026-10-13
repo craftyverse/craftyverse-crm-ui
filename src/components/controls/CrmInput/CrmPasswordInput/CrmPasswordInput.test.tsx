@@ -1,4 +1,4 @@
-import { CrmPasswordInput } from '@/components/controls/CrmInput/CrmPasswordInput/CrmPasswordInput'
+import { CrmPasswordInput } from '@/components/controls/CrmInput/CrmPasswordInput'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 

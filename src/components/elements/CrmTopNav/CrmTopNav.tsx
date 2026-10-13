@@ -1,4 +1,4 @@
-import { CrmProfile } from '@/components/elements/CrmProfile/CrmProfile'
+import { CrmProfile } from '@/components/elements/CrmProfile'
 import styles from '@/components/elements/CrmTopNav/CrmTopNav.module.scss'
 import type { CrmType } from '@craftyverse/types'
 import type { ReactNode } from 'react'

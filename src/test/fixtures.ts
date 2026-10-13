@@ -1,8 +1,4 @@
-import type {
-  CrmSidebarGroupConfig,
-  CrmSidebarInternalItem,
-  CrmSidebarSectionConfig,
-} from '@/components/elements/CrmSidebar/CrmSidebar.type'
+import type { CrmSidebarGroupConfig, CrmSidebarInternalItem, CrmSidebarSectionConfig } from '@/components/elements'
 import type { CrmType } from '@craftyverse/types'
 
 export const mockCurrentUser: CrmType.common.CurrentUser = {

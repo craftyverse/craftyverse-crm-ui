@@ -1,1 +1,2 @@
-export { CrmButton } from '@/components/controls/CrmButton/CrmButton'
+export { CrmButton } from './CrmButton'
+export type { ButtonColour } from './CrmButton'

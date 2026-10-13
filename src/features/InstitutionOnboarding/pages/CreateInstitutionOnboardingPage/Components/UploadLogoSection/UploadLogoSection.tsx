@@ -1,5 +1,4 @@
-import { CrmDocumentUploader } from '@/components/elements'
-import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
+import { CrmDocumentUploader, CrmPill } from '@/components/elements'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/UploadLogoSection/UploadLogoSection.module.scss'
 import type { RootState } from '@/store'

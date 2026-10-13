@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Provider } from 'react-redux'
 import { fn } from 'storybook/test'
 
-import { CrmDocumentUploader } from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader'
+import { CrmDocumentUploader } from '@/components/elements/CrmDocumentUploader'
 import { createAppStore } from '@/store'
 
 const meta = {

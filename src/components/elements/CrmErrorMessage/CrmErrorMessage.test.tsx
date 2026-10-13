@@ -1,4 +1,4 @@
-import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage/CrmErrorMessage'
+import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 

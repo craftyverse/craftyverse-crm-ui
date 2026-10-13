@@ -1,5 +1,4 @@
-import { CrmIcon } from '@/components/elements'
-import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
+import { CrmIcon, CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow/InstitutionSwitcherRow.module.scss'
 import { capitalise } from '@/utils/capitalise/capitalise'
 

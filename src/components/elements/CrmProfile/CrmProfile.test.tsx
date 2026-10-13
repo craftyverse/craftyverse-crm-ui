@@ -1,4 +1,4 @@
-import { CrmProfile } from '@/components/elements/CrmProfile/CrmProfile'
+import { CrmProfile } from '@/components/elements/CrmProfile'
 import { mockCurrentUser, renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
 

@@ -1,4 +1,4 @@
-import { CrmTopNav } from '@/components/elements/CrmTopNav/CrmTopNav'
+import { CrmTopNav } from '@/components/elements'
 import { InstitutionSwitcher } from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher'
 import type { RootState } from '@/store'
 import type { CrmType } from '@craftyverse/types'

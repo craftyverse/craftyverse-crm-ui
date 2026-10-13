@@ -1,4 +1,4 @@
-import { CrmTopNav } from '@/components/elements/CrmTopNav/CrmTopNav'
+import { CrmTopNav } from '@/components/elements'
 import type { RootState } from '@/store'
 import type { CrmType } from '@craftyverse/types'
 import { useSelector } from 'react-redux'

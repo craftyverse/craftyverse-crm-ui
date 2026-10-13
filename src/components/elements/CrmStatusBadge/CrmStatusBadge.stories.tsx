@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CrmStatusBadge } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
+import { CrmStatusBadge } from '@/components/elements/CrmStatusBadge'
 
 const meta = {
   title: 'Components/Elements/CrmStatusBadge',

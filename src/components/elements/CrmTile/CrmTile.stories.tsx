@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CrmTile } from '@/components/elements/CrmTile/CrmTile'
+import { CrmTile } from '@/components/elements/CrmTile'
 
 const meta = {
   title: 'Components/Elements/CrmTile',

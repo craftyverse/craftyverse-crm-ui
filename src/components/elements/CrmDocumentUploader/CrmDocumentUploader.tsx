@@ -1,6 +1,6 @@
-import { CrmButton } from '@/components/controls'
+import { CrmButton } from '@/components/controls/CrmButton'
 import styles from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader.module.scss'
-import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
+import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder'
 import { CrmIcon } from '@/components/elements/CrmIcon'
 import { useUploadDocumentMutation } from '@/store/api/document-uploader/document-uploader.api'
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'

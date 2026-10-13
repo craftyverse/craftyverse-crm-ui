@@ -1,5 +1,5 @@
 import { CrmIcon } from '@/components/elements/CrmIcon'
-import type { CrmSidebarInternalItem, CrmSidebarItemConfig } from '@/components/elements/CrmSidebar/CrmSidebar.type'
+import type { CrmSidebarInternalItem, CrmSidebarItemConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem.module.scss'
 import { motion, type Transition, type Variants } from 'framer-motion'
 import { Link, matchPath, useLocation } from 'react-router'

@@ -1,5 +1,6 @@
 import styles from '@/components/controls/CrmDropdownInput/CrmDropdownInput.module.scss'
-import { CrmErrorMessage, CrmIcon } from '@/components/elements'
+import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { IconName } from '@/IconName'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'

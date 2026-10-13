@@ -1,5 +1,5 @@
 import styles from '@/components/controls/CrmTextareaInput/CrmTextareaInput.module.scss'
-import { CrmErrorMessage } from '@/components/elements'
+import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
 import { useId, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react'
 
 type CrmTextareaInputProps = ComponentPropsWithRef<'textarea'> & {

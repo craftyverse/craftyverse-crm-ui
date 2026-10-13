@@ -1,5 +1,5 @@
 import { CrmButton, CrmFormField, CrmSmartForm } from '@/components/controls'
-import { CrmModal } from '@/components/elements/CrmModal/CrmModal'
+import { CrmModal } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal/CreateFacultyModal.module.scss'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import type { CrmType } from '@craftyverse/types'

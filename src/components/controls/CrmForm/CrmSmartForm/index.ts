@@ -1,1 +1,1 @@
-export { CrmSmartForm } from '@/components/controls/CrmForm/CrmSmartForm/CrmSmartForm'
+export { CrmSmartForm } from './CrmSmartForm'

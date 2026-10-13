@@ -1,0 +1,1 @@
+export { CrmBadge } from './CrmBadge'

@@ -1,4 +1,4 @@
-import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput/CrmBaseInput'
+import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput'
 import styles from '@/components/controls/CrmInput/CrmBaseInput/CrmBaseInput.module.scss'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'

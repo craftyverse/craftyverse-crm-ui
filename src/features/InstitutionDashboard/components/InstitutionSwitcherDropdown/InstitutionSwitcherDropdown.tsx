@@ -1,6 +1,4 @@
-import { CrmIcon } from '@/components/elements'
-import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
-import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
+import { CrmIcon, CrmPill, CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown/InstitutionSwitcherDropdown.module.scss'
 import { InstitutionSwitcherRow } from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow/InstitutionSwitcherRow'
 import { useListInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
