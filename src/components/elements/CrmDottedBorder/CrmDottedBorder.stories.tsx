@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
-import styles from './CrmDottedBorder.module.scss'
+import styles from '@/components/elements/CrmDottedBorder/CrmDottedBorder.module.scss'
 
 const meta = {
   title: 'Components/Elements/CrmDottedBorder',

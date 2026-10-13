@@ -1,7 +1,7 @@
+import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
+import styles from '@/components/elements/CrmPill/CrmPill.module.scss'
 import { render, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
-import { CrmPill } from './CrmPill'
-import styles from './CrmPill.module.scss'
 
 describe('CrmPill', () => {
   it.each(['neutral', 'alert'] as const)('renders a %s pill', (type) => {

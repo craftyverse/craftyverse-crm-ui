@@ -1,6 +1,6 @@
+import { UploadLogoSection } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/UploadLogoSection/UploadLogoSection'
 import { fireEvent, mockCurrentUser, renderWithProviders, screen, waitFor } from '@/test'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { UploadLogoSection } from './UploadLogoSection'
 
 const { uploadDocument, unwrap } = vi.hoisted(() => {
   const unwrap = vi.fn()
@@ -14,7 +14,7 @@ vi.mock('@/store/api/document-uploader/document-uploader.api', async (importOrig
 const renderSection = (onUploaded = vi.fn(), signedIn = true) =>
   renderWithProviders(
     <UploadLogoSection onUploaded={onUploaded} />,
-    signedIn ? { preloadedState: { user: { currentUser: mockCurrentUser } } } : {},
+    signedIn ? { preloadedState: { user: mockCurrentUser } } : {},
   )
 
 describe('UploadLogoSection', () => {

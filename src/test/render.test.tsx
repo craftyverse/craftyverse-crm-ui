@@ -22,6 +22,6 @@ describe('renderWithProviders', () => {
 
     expect(screen.getByText('authenticated:/institutions')).toBeInTheDocument()
     expect(store.getState().auth.status).toBe('authenticated')
-    expect(store.getState().user.currentUser).toBeNull()
+    expect(store.getState().user).toBeNull()
   })
 })

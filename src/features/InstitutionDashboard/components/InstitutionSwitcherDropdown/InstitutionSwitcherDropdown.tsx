@@ -2,11 +2,11 @@ import { CrmIcon } from '@/components/elements'
 import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
 import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown/InstitutionSwitcherDropdown.module.scss'
+import { InstitutionSwitcherRow } from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow/InstitutionSwitcherRow'
 import { useListInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { useNavigate } from 'react-router'
-import { InstitutionSwitcherRow } from '../InstitutionSwitcherRow/InstitutionSwitcherRow'
 
 interface InstitutionSwitcherDropdownProps {
   fields: {
@@ -41,7 +41,7 @@ export const InstitutionSwitcherDropdown: React.FC<InstitutionSwitcherDropdownPr
   const navigate = useNavigate()
 
   const handleInstitutionSwitch = (institutionId: string) => {
-    navigate(`/institution/${encodeURIComponent(institutionId)}`)
+    navigate(`/${encodeURIComponent(institutionId)}`)
   }
 
   const handleCreateInstitution = () => {

@@ -14,7 +14,7 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 export const CreateFacultiesPage: React.FC = () => {
   const { institutionId } = useParams<{ institutionId: string }>()
   const navigate = useNavigate()
-  const currentUserId = useSelector((state: RootState) => state.user.currentUser?.id)
+  const currentUserId = useSelector((state: RootState) => state.user?.id)
   const { data: response } = useListOnboardingFacultyQuery(institutionId ? { institutionId } : skipToken)
   const [updateInstitution, { isLoading, error }] = useUpdateInstitutionMutation()
 

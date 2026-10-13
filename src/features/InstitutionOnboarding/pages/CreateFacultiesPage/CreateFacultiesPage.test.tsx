@@ -50,7 +50,7 @@ describe('CreateFacultiesPage', () => {
           <Route path='/institution-onboarding/faculties/:institutionId' element={<CreateFacultiesPage />} />
         </Routes>
       </MemoryRouter>,
-      { withRouter: false, preloadedState: { user: { currentUser: mockCurrentUser } } },
+      { withRouter: false, preloadedState: { user: mockCurrentUser } },
     )
 
     expect(screen.getByText('Faculties')).toBeInTheDocument()
@@ -71,7 +71,7 @@ describe('CreateFacultiesPage', () => {
         </Routes>,
         {
           initialEntries: [`/institution-onboarding/faculties/${encodedId}`],
-          preloadedState: { user: { currentUser: mockCurrentUser } },
+          preloadedState: { user: mockCurrentUser },
         },
       )
 
@@ -103,7 +103,7 @@ describe('CreateFacultiesPage', () => {
       </Routes>,
       {
         initialEntries: ['/institution-onboarding/faculties/institution-1'],
-        preloadedState: { user: { currentUser: mockCurrentUser } },
+        preloadedState: { user: mockCurrentUser },
       },
     )
 

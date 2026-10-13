@@ -1,8 +1,8 @@
 import badgeStyles from '@/components/elements/CrmStatusBadge/CrmStatusBadge.module.scss'
+import { InstitutionSwitcherRow } from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow/InstitutionSwitcherRow'
+import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow/InstitutionSwitcherRow.module.scss'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
-import { InstitutionSwitcherRow } from './InstitutionSwitcherRow'
-import styles from './InstitutionSwitcherRow.module.scss'
 
 describe('InstitutionSwitcherRow', () => {
   it('renders institution details and invokes selection when its contents are clicked', () => {

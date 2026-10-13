@@ -1,6 +1,6 @@
+import { CreateInstitutionOnboardingForm } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
 import { act, fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CreateInstitutionOnboardingForm } from './CreateInstitutionOnboardingForm'
 
 const fillRequiredFields = () => {
   fireEvent.change(screen.getByRole('textbox', { name: 'Institution Name' }), { target: { value: 'Learning Centre' } })

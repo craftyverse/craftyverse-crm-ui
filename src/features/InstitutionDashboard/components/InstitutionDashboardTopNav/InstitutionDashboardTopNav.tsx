@@ -1,9 +1,9 @@
 import { CrmTopNav } from '@/components/elements/CrmTopNav/CrmTopNav'
+import { InstitutionSwitcher } from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher'
 import type { RootState } from '@/store'
 import type { CrmType } from '@craftyverse/types'
 import { useSelector } from 'react-redux'
 import { matchPath, useLocation, useParams } from 'react-router'
-import { InstitutionSwitcher } from '../InstitutionSwitcher/InstitutionSwitcher'
 
 interface PageHeading {
   title: string
@@ -17,7 +17,7 @@ const pageHeadings: Record<string, PageHeading> = {
   faculty: {
     title: 'Faculty',
   },
-  unit: {
+  units: {
     title: 'Units',
   },
 }
@@ -25,9 +25,9 @@ const pageHeadings: Record<string, PageHeading> = {
 export const InstitutionDashboardTopNav = () => {
   const { pathname } = useLocation()
   const { institutionId } = useParams<{ institutionId: string }>()
-  const currentUser = useSelector((state: RootState) => state.user.currentUser)
-  const currentUserFirstName = useSelector((state: RootState) => state.user.currentUser?.firstName)
-  const tab = matchPath('/institution/:institutionId/:tab', pathname)?.params.tab ?? 'dashboard'
+  const currentUser = useSelector((state: RootState) => state.user)
+  const currentUserFirstName = useSelector((state: RootState) => state.user?.firstName)
+  const tab = matchPath({ path: '/:institutionId/:facultyId', end: false }, pathname)?.params.facultyId ?? 'dashboard'
   const pageHeading = pageHeadings[tab] ?? {
     title: `Hi, ${currentUserFirstName}`,
   }

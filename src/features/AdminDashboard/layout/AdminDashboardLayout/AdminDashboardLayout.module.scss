@@ -1,16 +1,24 @@
 .layout {
   display: flex;
-  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 
   .page {
     display: flex;
     flex: 1;
     flex-direction: column;
     min-width: 0;
+    min-height: 0;
+
+    > :first-child {
+      flex-shrink: 0;
+    }
   }
 
   .content {
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     padding: var(--spacing-32);
     border-top: 1px solid var(--color-greyscale-300);
   }

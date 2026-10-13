@@ -1,7 +1,7 @@
+import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
+import styles from '@/components/elements/CrmStatusBadge/CrmStatusBadge.module.scss'
 import { render, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
-import { CrmStatusBadge, type CrmStatusBadgeType } from './CrmStatusBadge'
-import styles from './CrmStatusBadge.module.scss'
 
 describe('CrmStatusBadge', () => {
   it.each<[CrmStatusBadgeType, string]>([

@@ -10,10 +10,16 @@ export const facultyApi = crmApi
       listFaculty: builder.query<CrmType.faculty.ListFacultyReply, CrmType.faculty.ListFacultyParam>({
         providesTags: [{ type: 'FacultyList', id: 'LIST' }],
         query: (params) => ({
-          url: `/faculty/${encodeURIComponent(params.institutionId)}`,
+          url: `/faculty/institution/${encodeURIComponent(params.institutionId)}`,
+        }),
+      }),
+
+      retrieveFaculty: builder.query<CrmType.faculty.RetrieveFacultyReply, CrmType.faculty.RetrieveFacultyParam>({
+        query: (params) => ({
+          url: `faculty/${encodeURIComponent(params.facultyId)}`,
         }),
       }),
     }),
   })
 
-export const { useListFacultyQuery } = facultyApi
+export const { useListFacultyQuery, useRetrieveFacultyQuery, useLazyRetrieveFacultyQuery } = facultyApi

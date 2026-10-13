@@ -11,7 +11,7 @@ vi.mock('@/features/AdminDashboard/pages/ListInstitutionPage', () => ({
 }))
 
 describe('AdminDashboardRoutes', () => {
-  const preloadedState = { user: { currentUser: mockCurrentUser } }
+  const preloadedState = { user: mockCurrentUser }
 
   it('renders the dashboard page at /overview', () => {
     renderWithProviders(<AdminDashboardRoutes />, {

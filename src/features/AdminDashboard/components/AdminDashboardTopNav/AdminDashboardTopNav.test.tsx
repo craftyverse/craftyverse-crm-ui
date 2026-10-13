@@ -3,7 +3,7 @@ import { mockCurrentUser, renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
 
 const preloadedState = {
-  user: { currentUser: mockCurrentUser },
+  user: mockCurrentUser,
 }
 
 describe('AdminDashboardTopNav', () => {

@@ -1,8 +1,8 @@
+import { InstitutionSwitcherDropdown } from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown/InstitutionSwitcherDropdown'
+import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown/InstitutionSwitcherDropdown.module.scss'
 import { fireEvent, renderWithProviders, screen, waitFor, within } from '@/test'
 import { useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { InstitutionSwitcherDropdown } from './InstitutionSwitcherDropdown'
-import styles from './InstitutionSwitcherDropdown.module.scss'
 
 const { listQuery, reducedMotion } = vi.hoisted(() => ({ listQuery: vi.fn(), reducedMotion: vi.fn() }))
 vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
@@ -67,7 +67,7 @@ describe('InstitutionSwitcherDropdown', () => {
   it('switches to the clicked institution with its ID safely encoded', () => {
     renderDropdown()
     fireEvent.click(screen.getByText(other.name))
-    expect(screen.getByLabelText('Current path')).toHaveTextContent(`/institution/${encodeURIComponent(other.id)}`)
+    expect(screen.getByLabelText('Current path').textContent).toBe(`/${encodeURIComponent(other.id)}`)
   })
 
   it.each([

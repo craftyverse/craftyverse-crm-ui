@@ -1,8 +1,8 @@
+import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
+import { InstitutionOnboardingLocationSection } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingLocationSection/InstitutionOnboardingLocationSection'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { useForm } from 'react-hook-form'
 import { describe, expect, it, vi } from 'vitest'
-import type { CreateInstitutionOnboardingFormValues } from '../CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
-import { InstitutionOnboardingLocationSection } from './InstitutionOnboardingLocationSection'
 
 const Harness = ({ onSubmit }: { onSubmit: (values: CreateInstitutionOnboardingFormValues) => void }) => {
   const { control, handleSubmit } = useForm<CreateInstitutionOnboardingFormValues>({
