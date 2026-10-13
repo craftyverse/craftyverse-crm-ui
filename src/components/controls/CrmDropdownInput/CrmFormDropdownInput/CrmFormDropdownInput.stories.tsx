@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CrmFormDropdownInput,
   type CrmFormDropdownInputProps,
-} from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput/CrmFormDropdownInput'
+} from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput'
 import { useForm, useWatch } from 'react-hook-form'
 
 const institutionOptions = [

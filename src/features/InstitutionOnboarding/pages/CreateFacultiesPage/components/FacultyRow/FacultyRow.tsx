@@ -1,6 +1,5 @@
 import type { IconName } from '@/IconName'
-import { CrmIcon } from '@/components/elements'
-import { CrmPill } from '@/components/elements/CrmPill/CrmPill'
+import { CrmIcon, CrmPill } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow.module.scss'
 
 interface FacultyRowProps {

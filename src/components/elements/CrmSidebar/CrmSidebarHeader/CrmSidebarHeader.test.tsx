@@ -1,4 +1,4 @@
-import { CrmSidebarHeader } from '@/components/elements/CrmSidebar/CrmSidebarHeader/CrmSidebarHeader'
+import { CrmSidebarHeader } from '@/components/elements/CrmSidebar/CrmSidebarHeader'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
 

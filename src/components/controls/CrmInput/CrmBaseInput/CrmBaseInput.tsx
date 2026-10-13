@@ -1,5 +1,5 @@
 import styles from '@/components/controls/CrmInput/CrmBaseInput/CrmBaseInput.module.scss'
-import { CrmErrorMessage } from '@/components/elements'
+import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
 import clsx from 'clsx'
 import { AnimatePresence } from 'framer-motion'
 import { useId, type CSSProperties, type ReactNode } from 'react'

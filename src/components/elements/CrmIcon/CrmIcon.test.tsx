@@ -1,4 +1,4 @@
-import { CrmIcon } from '@/components/elements/CrmIcon/CrmIcon'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import { IconContext, type IconMap } from '@/providers/Icon/IconContext'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { testIcons } from '@/test/icons'

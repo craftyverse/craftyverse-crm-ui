@@ -1,0 +1,1 @@
+export { CrmCard } from './CrmCard'

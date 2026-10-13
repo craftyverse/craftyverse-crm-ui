@@ -1,5 +1,5 @@
 import { CrmNumberInput, CrmPasswordInput, CrmTextInput } from '@/components/controls/CrmInput'
-import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput/CrmTextareaInput'
+import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput'
 import { type FieldPath, type FieldValues, type UseControllerProps, useController } from 'react-hook-form'
 
 type FormManagedInputProps = 'name' | 'value' | 'defaultValue' | 'onChange' | 'onBlur' | 'ref' | 'errorMsg' | 'required'

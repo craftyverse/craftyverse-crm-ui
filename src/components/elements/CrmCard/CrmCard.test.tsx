@@ -1,4 +1,4 @@
-import { CrmCard } from '@/components/elements/CrmCard/CrmCard'
+import { CrmCard } from '@/components/elements/CrmCard'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'

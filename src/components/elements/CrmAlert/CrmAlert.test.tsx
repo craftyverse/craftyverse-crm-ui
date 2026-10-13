@@ -1,4 +1,4 @@
-import { CrmAlert } from '@/components/elements/CrmAlert/CrmAlert'
+import { CrmAlert } from '@/components/elements/CrmAlert'
 import styles from '@/components/elements/CrmAlert/CrmAlert.module.scss'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'

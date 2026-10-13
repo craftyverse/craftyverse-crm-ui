@@ -1,4 +1,4 @@
-import { CrmNumberInput } from '@/components/controls/CrmInput/CrmNumberInput/CrmNumberInput'
+import { CrmNumberInput } from '@/components/controls/CrmInput/CrmNumberInput'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 

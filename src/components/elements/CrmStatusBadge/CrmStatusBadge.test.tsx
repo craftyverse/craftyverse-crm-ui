@@ -1,4 +1,4 @@
-import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
+import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge'
 import styles from '@/components/elements/CrmStatusBadge/CrmStatusBadge.module.scss'
 import { render, screen } from '@/test'
 import { describe, expect, it } from 'vitest'

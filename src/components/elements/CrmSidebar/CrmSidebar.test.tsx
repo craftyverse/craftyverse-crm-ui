@@ -1,4 +1,4 @@
-import { CrmSidebar } from '@/components/elements/CrmSidebar/CrmSidebar'
+import { CrmSidebar } from '@/components/elements/CrmSidebar'
 import { renderWithProviders, screen } from '@/test'
 import { createSidebarGroup, createSidebarItem, createSidebarSection } from '@/test/fixtures'
 import { describe, expect, it } from 'vitest'

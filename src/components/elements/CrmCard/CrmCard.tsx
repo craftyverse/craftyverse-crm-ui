@@ -1,5 +1,5 @@
-import { CrmButton } from '@/components/controls'
-import { CrmBadge } from '@/components/elements/CrmBadge/CrmBadge'
+import { CrmButton } from '@/components/controls/CrmButton'
+import { CrmBadge } from '@/components/elements/CrmBadge'
 import styles from '@/components/elements/CrmCard/CrmCard.module.scss'
 import { CrmIcon } from '@/components/elements/CrmIcon'
 

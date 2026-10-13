@@ -1,4 +1,4 @@
-import { CrmCircularProgress } from '@/components/elements/CrmCircularProgress/CrmCircularProgress'
+import { CrmCircularProgress } from '@/components/elements/CrmCircularProgress'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
 

@@ -1,7 +1,4 @@
-import { CrmIcon } from '@/components/elements'
-import { CrmActionDropdown } from '@/components/elements/CrmActionDropdown/CrmActionDropdown'
-import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/CrmStatusBadge/CrmStatusBadge'
-import { CrmTile } from '@/components/elements/CrmTile/CrmTile'
+import { CrmActionDropdown, CrmIcon, CrmStatusBadge, CrmTile, type CrmStatusBadgeType } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile.module.scss'
 import type { IconName } from '@/IconName'
 import { useLazyRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'

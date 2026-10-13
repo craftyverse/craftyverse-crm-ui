@@ -1,5 +1,4 @@
-import { CrmFormField } from '@/components/controls'
-import { CrmFormDropdownInput } from '@/components/controls/CrmDropdownInput/CrmFormDropdownInput/CrmFormDropdownInput'
+import { CrmFormDropdownInput, CrmFormField } from '@/components/controls'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
 import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingLocationSection/InstitutionOnboardingLocationSection.module.scss'

@@ -1,4 +1,4 @@
-import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField/CrmFormField'
+import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { useForm, useWatch } from 'react-hook-form'
 import { describe, expect, it, vi } from 'vitest'

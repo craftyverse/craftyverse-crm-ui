@@ -1,4 +1,4 @@
-import { CrmActionDropdown } from '@/components/elements/CrmActionDropdown/CrmActionDropdown'
+import { CrmActionDropdown } from '@/components/elements/CrmActionDropdown'
 import styles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { ComponentProps } from 'react'

@@ -1,4 +1,4 @@
-import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput/CrmTextareaInput'
+import { CrmTextareaInput } from '@/components/controls/CrmTextareaInput'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'

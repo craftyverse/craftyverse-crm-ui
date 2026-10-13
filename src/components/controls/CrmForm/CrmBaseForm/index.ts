@@ -1,1 +1,2 @@
-export { CrmBaseForm, type CrmBaseFormProps } from '@/components/controls/CrmForm/CrmBaseForm/CrmBaseForm'
+export { CrmBaseForm } from './CrmBaseForm'
+export type { CrmBaseFormProps } from './CrmBaseForm'

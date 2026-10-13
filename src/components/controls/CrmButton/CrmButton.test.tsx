@@ -1,4 +1,4 @@
-import { CrmButton } from '@/components/controls/CrmButton/CrmButton'
+import { CrmButton } from '@/components/controls/CrmButton'
 import styles from '@/components/controls/CrmButton/CrmButton.module.scss'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { ComponentProps } from 'react'

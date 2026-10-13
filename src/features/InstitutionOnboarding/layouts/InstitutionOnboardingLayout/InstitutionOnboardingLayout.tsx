@@ -1,6 +1,5 @@
 import { CrmButton } from '@/components/controls'
-import { CrmIcon } from '@/components/elements'
-import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'
+import { CrmBreadcrumb, CrmIcon } from '@/components/elements'
 import {
   InstitutionOnboardingProgress,
   type InstitutionOnboardingStep,

@@ -1,5 +1,5 @@
 import styles from '@/components/elements/CrmModal/CrmModal.module.scss'
-import { CrmModalHeader, type CrmModalHeaderProps } from '@/components/elements/CrmModal/CrmModalHeader/CrmModalHeader'
+import { CrmModalHeader, type CrmModalHeaderProps } from '@/components/elements/CrmModal/CrmModalHeader'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useId, type ReactNode } from 'react'
 

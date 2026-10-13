@@ -1,4 +1,4 @@
-import { CraftyverseLogoCompact } from '@/components/brand/CraftyverseLogoCompact/CraftyverseLogoCompact'
+import { CraftyverseLogoCompact } from '@/components/brand/CraftyverseLogoCompact'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 

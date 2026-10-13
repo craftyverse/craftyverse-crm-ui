@@ -1,4 +1,4 @@
-import { CraftyverseLogoCompact } from '@/components/brand'
+import { CraftyverseLogoCompact } from '@/components/brand/CraftyverseLogoCompact'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarHeader/CrmSidebarHeader.module.scss'
 
 export const CrmSidebarHeader: React.FC = () => {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { IconNames } from '@/IconName'
-import { CrmDropdownInput } from '@/components/controls/CrmDropdownInput/CrmDropdownInput'
+import { CrmDropdownInput } from '@/components/controls/CrmDropdownInput'
 
 const institutionOptions = [
   { label: 'University', value: 'university' },

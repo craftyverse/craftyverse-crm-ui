@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useForm } from 'react-hook-form'
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField/CrmFormField'
-import { CrmModal } from '@/components/elements/CrmModal/CrmModal'
+import { CrmFormField } from '@/components/controls/CrmForm/CrmFormField'
+import { CrmModal } from '@/components/elements/CrmModal'
 
 const InstitutionNameField = () => {
   const { control } = useForm({

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { CrmTopNav } from '@/components/elements/CrmTopNav/CrmTopNav'
+import { CrmTopNav } from '@/components/elements/CrmTopNav'
 
 const meta = {
   title: 'Components/Elements/CrmTopNav',

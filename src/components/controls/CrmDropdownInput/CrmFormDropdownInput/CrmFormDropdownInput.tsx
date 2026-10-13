@@ -1,4 +1,4 @@
-import { CrmDropdownInput } from '@/components/controls/CrmDropdownInput/CrmDropdownInput'
+import { CrmDropdownInput } from '@/components/controls/CrmDropdownInput'
 import type { ComponentProps } from 'react'
 import { type FieldPath, type FieldValues, type UseControllerProps, useController } from 'react-hook-form'
 

@@ -1,4 +1,4 @@
-import { CrmCountdownTimer } from '@/components/elements/CrmCountdownTimer/CrmCountdownTimer'
+import { CrmCountdownTimer } from '@/components/elements/CrmCountdownTimer'
 import { act, renderWithProviders, screen } from '@/test'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

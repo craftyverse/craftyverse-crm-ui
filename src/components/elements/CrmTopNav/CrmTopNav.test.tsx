@@ -1,4 +1,4 @@
-import { CrmTopNav } from '@/components/elements/CrmTopNav/CrmTopNav'
+import { CrmTopNav } from '@/components/elements/CrmTopNav'
 import { mockCurrentUser, renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
 

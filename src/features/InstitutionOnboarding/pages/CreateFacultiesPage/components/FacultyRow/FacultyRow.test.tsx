@@ -6,7 +6,8 @@ import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 // Expose icon names and callbacks at the component boundary, independent of the SVG provider.
-vi.mock('@/components/elements', () => ({
+vi.mock('@/components/elements', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/components/elements')>()),
   CrmIcon: ({ name, onClick }: ComponentProps<typeof CrmIcon>) => (
     <div data-testid={`icon-${name}`} onClick={onClick} />
   ),

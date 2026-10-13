@@ -1,4 +1,4 @@
-import type { CrmDeepKey } from '@/components/utils/CrmDeepKey/CrmDeepKey'
+import type { CrmDeepKey } from '@/components/utils/CrmDeepKey'
 import type { IconName } from '@/IconName'
 import { CommonTypes } from '@craftyverse/types'
 

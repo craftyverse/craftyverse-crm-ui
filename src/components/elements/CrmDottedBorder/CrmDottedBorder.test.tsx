@@ -1,4 +1,4 @@
-import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
+import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'

@@ -1,4 +1,4 @@
-import { CrmSidebar } from '@/components/elements/CrmSidebar/CrmSidebar'
+import { CrmSidebar } from '@/components/elements'
 import { useParams } from 'react-router'
 
 export const InstitutionDashboardNav: React.FC = () => {

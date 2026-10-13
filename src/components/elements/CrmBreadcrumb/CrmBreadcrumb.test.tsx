@@ -1,4 +1,4 @@
-import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'
+import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb'
 import styles from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb.module.scss'
 import { TestIconProvider } from '@/test/icons'
 import { render, screen, within } from '@testing-library/react'
