@@ -1,9 +1,9 @@
 import type { IconName } from '@/IconName'
+import styles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import { useClickOutside } from '@/hooks/useClickOutside/useClickOutside'
 import clsx from 'clsx'
 import { useRef, useState } from 'react'
-import { CrmIcon } from '../CrmIcon'
-import styles from './CrmActionDropdown.module.scss'
 
 type CrmActionItem = {
   id: string

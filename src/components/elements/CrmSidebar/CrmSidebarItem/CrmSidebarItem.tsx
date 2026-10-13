@@ -2,7 +2,7 @@ import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { CrmSidebarInternalItem, CrmSidebarItemConfig } from '@/components/elements/CrmSidebar/CrmSidebar.type'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem.module.scss'
 import { motion, type Transition, type Variants } from 'framer-motion'
-import { matchPath, NavLink, useLocation } from 'react-router'
+import { Link, matchPath, useLocation } from 'react-router'
 
 export interface CrmSidebarItemProps {
   item: CrmSidebarItemConfig
@@ -54,7 +54,7 @@ export const CrmSidebarItem: React.FC<CrmSidebarItemProps> = ({ item }) => {
   }
 
   return (
-    <NavLink to={item.to} className={styles.link}>
+    <Link to={item.to} className={styles.link} aria-current={isActive ? 'page' : undefined}>
       <motion.div
         animate={isActive ? 'active' : 'rest'}
         className={styles.container}
@@ -66,6 +66,6 @@ export const CrmSidebarItem: React.FC<CrmSidebarItemProps> = ({ item }) => {
         <CrmIcon color='currentColor' name={item.icon} />
         <span>{item.label}</span>
       </motion.div>
-    </NavLink>
+    </Link>
   )
 }

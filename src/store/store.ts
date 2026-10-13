@@ -3,10 +3,12 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { crmApi } from '@/store/api'
 import { authReducer } from '@/store/slices/authSlice'
 import { userReducer } from '@/store/slices/userSlice'
+import { facultyReducer } from './slices/facultySlice'
 
 const rootReducer = combineReducers({
   auth: authReducer,
   user: userReducer,
+  faculty: facultyReducer,
   [crmApi.reducerPath]: crmApi.reducer,
 })
 
@@ -35,8 +37,8 @@ export type AppDispatch = AppStore['dispatch']
 
 if (import.meta.env.DEV && import.meta.hot) {
   import.meta.hot.dispose((data) => {
-    const { auth, user } = store.getState()
+    const { auth, user, faculty } = store.getState()
 
-    data.reduxState = { auth, user }
+    data.reduxState = { auth, user, faculty }
   })
 }

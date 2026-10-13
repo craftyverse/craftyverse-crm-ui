@@ -1,7 +1,7 @@
+import { InstitutionOnboardingTypeSelector } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingTypeSelector/InstitutionOnboardingTypeSelector'
+import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingTypeSelector/InstitutionOnboardingTypeSelector.module.scss'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
-import { InstitutionOnboardingTypeSelector } from './InstitutionOnboardingTypeSelector'
-import styles from './InstitutionOnboardingTypeSelector.module.scss'
 
 describe('InstitutionOnboardingTypeSelector', () => {
   it('shows the option and calls onSelect when clicked', () => {

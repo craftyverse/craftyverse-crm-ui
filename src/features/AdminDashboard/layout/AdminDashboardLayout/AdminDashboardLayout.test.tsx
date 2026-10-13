@@ -13,7 +13,7 @@ describe('AdminDashboardLayout', () => {
       </Routes>,
       {
         initialEntries: ['/overview'],
-        preloadedState: { user: { currentUser: mockCurrentUser } },
+        preloadedState: { user: mockCurrentUser },
       },
     )
 

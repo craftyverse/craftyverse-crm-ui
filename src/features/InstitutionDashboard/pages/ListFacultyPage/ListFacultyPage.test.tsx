@@ -1,7 +1,8 @@
+import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
+import { ListFacultyPage } from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacultyPage'
 import { act, fireEvent, mockCurrentUser, renderWithProviders, screen, waitFor, within } from '@/test'
 import { Route, Routes } from 'react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ListFacultyPage } from './ListFacultyPage'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { useListFacultyQuery, createFaculty, unwrap, refetch } = vi.hoisted(() => {
   const unwrap = vi.fn()
@@ -22,6 +23,11 @@ vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (
   ...(await importOriginal<typeof import('@/store/api/institution-onboarding/institution-onboarding.api')>()),
   useCreateFacultyMutation: () => [createFaculty],
 }))
+
+vi.mock('@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout', async () => {
+  const { Outlet } = await import('react-router')
+  return { InstitutionDashboardLayout: () => <Outlet /> }
+})
 
 const faculties = [
   {
@@ -52,7 +58,7 @@ const renderPage = ({ institutionId = 'institution-1', signedIn = true } = {}) =
     </Routes>,
     {
       initialEntries: [institutionId ? `/faculties/${encodeURIComponent(institutionId)}` : '/faculties'],
-      preloadedState: { user: { currentUser: signedIn ? mockCurrentUser : null } },
+      preloadedState: { user: signedIn ? mockCurrentUser : null },
     },
   )
 
@@ -73,6 +79,45 @@ describe('ListFacultyPage', () => {
     createFaculty.mockClear()
     unwrap.mockReset().mockResolvedValue({})
     refetch.mockReset().mockResolvedValue({})
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('retrieves the full clicked faculty and populates the slice on the units page', async () => {
+    const fullFaculty = {
+      id: 'faculty-2',
+      institutionId: 'institution-1',
+      createdById: mockCurrentUser.id,
+      name: 'Arts',
+      type: 'faculty',
+      status: 'draft',
+      createdAt: '2026-10-12T00:00:00Z',
+      updatedAt: '2026-10-12T00:00:00Z',
+    }
+    const fetchFaculty = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(
+        async () => new Response(JSON.stringify(fullFaculty), { headers: { 'Content-Type': 'application/json' } }),
+      )
+    const { store } = renderWithProviders(
+      <>
+        <InstitutionDashboardRoutes />
+      </>,
+      {
+        initialEntries: ['/institution-1/faculty'],
+        preloadedState: { user: mockCurrentUser },
+      },
+    )
+
+    const tile = screen.getByText('Arts').closest('section')!.parentElement!
+    fireEvent.click(within(tile).getByText('View Units'))
+
+    expect(await screen.findByText('faculty unit page')).toBeInTheDocument()
+    expect(fetchFaculty).toHaveBeenCalledOnce()
+    expect((fetchFaculty.mock.calls[0][0] as Request).url).toContain('/faculty/faculty-2')
+    expect(store.getState().faculty).toEqual(fullFaculty)
   })
 
   it('renders all returned faculties and maps their counts to the tiles', () => {

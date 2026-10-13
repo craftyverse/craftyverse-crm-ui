@@ -1,8 +1,8 @@
+import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
+import { DigitalIdentitySection } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/DigitalIdentitySection/DigitalIdentitySection'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { useForm } from 'react-hook-form'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { CreateInstitutionOnboardingFormValues } from '../CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm'
-import { DigitalIdentitySection } from './DigitalIdentitySection'
 
 const Harness = ({ onSubmit }: { onSubmit: (values: CreateInstitutionOnboardingFormValues) => void }) => {
   const { control, handleSubmit } = useForm<CreateInstitutionOnboardingFormValues>({

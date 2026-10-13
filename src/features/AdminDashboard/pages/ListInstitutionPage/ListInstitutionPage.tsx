@@ -40,7 +40,7 @@ export const ListInstitutionPage = () => {
   }
 
   const handleCardClick = (institutionId: string) => {
-    navigate(`/institution/${encodeURIComponent(institutionId)}`)
+    navigate(`/${encodeURIComponent(institutionId)}`)
   }
 
   if (isLoading) return <CrmCircularProgress />

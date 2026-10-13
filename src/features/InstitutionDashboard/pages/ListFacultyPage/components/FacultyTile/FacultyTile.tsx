@@ -4,8 +4,9 @@ import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements/C
 import { CrmTile } from '@/components/elements/CrmTile/CrmTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile.module.scss'
 import type { IconName } from '@/IconName'
+import { useLazyRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'
 import type { CSSProperties } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 
 type FacultyTileHeaderProps = {
   icon?: IconName
@@ -84,10 +85,25 @@ const FacultyTileHeading: React.FC<FacultyTileHeaderProps> = ({ icon, iconColor,
 
 const FacultyTileFooter: React.FC<{ facultyId: string }> = ({ facultyId }) => {
   const navigate = useNavigate()
+  const { institutionId } = useParams<{ institutionId: string }>()
+  const [retrieveFaculty, { isFetching, isError }] = useLazyRetrieveFacultyQuery()
 
   return (
-    <div className={styles.footerContainer} onClick={() => navigate(`/units/${encodeURIComponent(facultyId)}`)}>
+    <div
+      className={styles.footerContainer}
+      onClick={async () => {
+        if (!institutionId || isFetching) return
+        try {
+          await retrieveFaculty({ facultyId }).unwrap()
+          const facultyIdQuery = new URLSearchParams({ facultyId })
+          navigate(`/${encodeURIComponent(institutionId)}/faculty/units?${facultyIdQuery}`)
+        } catch {
+          // The query error is displayed below so the user can retry.
+        }
+      }}
+    >
       <span>View Units</span>
+      {isError && <span role='alert'>Failed to load faculty. Please try again.</span>}
       <CrmIcon name='arrow-right' color='var(--color-primary-400)' />
     </div>
   )

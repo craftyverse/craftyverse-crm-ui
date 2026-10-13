@@ -43,7 +43,7 @@ const renderPage = () =>
     <Routes>
       <Route element={<ListInstitutionPage />} path='/' />
       <Route element={<div>details</div>} path='/institution-onboarding/details' />
-      <Route element={<InstitutionDestination />} path='/institution/:institutionId' />
+      <Route element={<InstitutionDestination />} path='/:institutionId' />
       <Route element={<InstitutionDestination />} path='/institution/faculties/:institutionId' />
     </Routes>,
   )
@@ -169,7 +169,7 @@ describe('ListInstitutionPage', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: 'View Institution' })[1]!)
 
-    expect(screen.getByText('Institution details: /institution/institution-2')).toBeInTheDocument()
+    expect(screen.getByText('Institution details: /institution-2')).toBeInTheDocument()
   })
 
   it('encodes special characters in the institution ID when navigating', () => {
@@ -182,6 +182,6 @@ describe('ListInstitutionPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'View Institution' }))
 
-    expect(screen.getByText('Institution details: /institution/campus%2Fnorth%20%3F%23')).toBeInTheDocument()
+    expect(screen.getByText('Institution details: /campus%2Fnorth%20%3F%23')).toBeInTheDocument()
   })
 })

@@ -1,12 +1,12 @@
 import { CrmButton } from '@/components/controls'
 import styles from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader.module.scss'
+import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
+import { CrmIcon } from '@/components/elements/CrmIcon'
 import { useUploadDocumentMutation } from '@/store/api/document-uploader/document-uploader.api'
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 import clsx from 'clsx'
 import { useCallback, useState } from 'react'
 import { useDropzone, type Accept, type FileRejection } from 'react-dropzone'
-import { CrmDottedBorder } from '../CrmDottedBorder/CrmDottedBorder'
-import { CrmIcon } from '../CrmIcon'
 
 export interface CrmDocumentUploaderProps {
   accept?: Accept

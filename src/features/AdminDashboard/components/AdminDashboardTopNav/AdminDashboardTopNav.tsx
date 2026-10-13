@@ -38,8 +38,8 @@ const pageHeadings: Record<string, PageHeading> = {
 
 export const AdminDashboardTopNav = () => {
   const { pathname } = useLocation()
-  const currentUser = useSelector((state: RootState) => state.user.currentUser)
-  const currentUserFirstName = useSelector((state: RootState) => state.user.currentUser?.firstName)
+  const currentUser = useSelector((state: RootState) => state.user)
+  const currentUserFirstName = useSelector((state: RootState) => state.user?.firstName)
   const pageHeading = pageHeadings[pathname] ?? {
     title: `Hi, ${currentUserFirstName}`,
     subtitle: 'Welcome back!',

@@ -51,7 +51,7 @@ const renderPage = () =>
       <Route path='/' element={<CreateInstitutionOnboardingPage />} />
       <Route path='/institution-onboarding/faculties/institution-1' element={<div>Faculty setup</div>} />
     </Routes>,
-    { preloadedState: { user: { currentUser: mockCurrentUser } } },
+    { preloadedState: { user: mockCurrentUser } },
   )
 
 const uploadLogo = (container: HTMLElement) => {

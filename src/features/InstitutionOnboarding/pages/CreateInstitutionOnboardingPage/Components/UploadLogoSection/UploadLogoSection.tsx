@@ -6,7 +6,7 @@ import type { RootState } from '@/store'
 import { useSelector } from 'react-redux'
 
 export const UploadLogoSection: React.FC<{ onUploaded: (url: string) => void }> = ({ onUploaded }) => {
-  const userEmail = useSelector((state: RootState) => state.user.currentUser?.email ?? '')
+  const userEmail = useSelector((state: RootState) => state.user?.email ?? '')
 
   return (
     <FormSection

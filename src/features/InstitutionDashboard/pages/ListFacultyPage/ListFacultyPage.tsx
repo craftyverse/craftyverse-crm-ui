@@ -1,5 +1,6 @@
 import { CrmButton } from '@/components/controls'
 import { CrmIcon } from '@/components/elements'
+import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacltyPage.module.scss'
 import {
   CreateFacultyModal,
@@ -12,11 +13,10 @@ import { useListFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useCreateFacultyMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { useSelector } from 'react-redux'
 import { useParams } from 'react-router'
-import { FacultyTile } from './components/FacultyTile/FacultyTile'
 
 export const ListFacultyPage = () => {
   const { institutionId } = useParams()
-  const currentUserId = useSelector((state: RootState) => state.user.currentUser?.id)
+  const currentUserId = useSelector((state: RootState) => state.user?.id)
   const { setActiveModal } = useCrmModalManager()
   const [createFaculty] = useCreateFacultyMutation()
 

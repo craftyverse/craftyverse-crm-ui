@@ -1,8 +1,8 @@
+import { CrmActionDropdown } from '@/components/elements/CrmActionDropdown/CrmActionDropdown'
+import styles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { CrmActionDropdown } from './CrmActionDropdown'
-import styles from './CrmActionDropdown.module.scss'
 
 type ActionItems = ComponentProps<typeof CrmActionDropdown>['items']
 

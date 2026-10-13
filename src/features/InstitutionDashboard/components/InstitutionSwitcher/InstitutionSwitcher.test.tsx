@@ -1,8 +1,8 @@
+import { InstitutionSwitcher } from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher'
+import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher.module.scss'
 import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { InstitutionSwitcher } from './InstitutionSwitcher'
-import styles from './InstitutionSwitcher.module.scss'
 
 const { retrieveQuery, listQuery } = vi.hoisted(() => ({ retrieveQuery: vi.fn(), listQuery: vi.fn() }))
 vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (importOriginal) => ({
