@@ -30,6 +30,7 @@ export type IconName =
   | 'landmark'
   | 'layers'
   | 'layout-grid'
+  | 'log-out'
   | 'map-pin'
   | 'network'
   | 'pencil-filled'
@@ -75,6 +76,7 @@ export const IconNames: readonly IconName[] = [
   'landmark',
   'layers',
   'layout-grid',
+  'log-out',
   'map-pin',
   'network',
   'pencil-filled',

@@ -1,5 +1,5 @@
 import { CrmButton } from '@/components/controls'
-import { CrmIcon } from '@/components/elements'
+import { CrmCircularProgress, CrmIcon } from '@/components/elements'
 import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacltyPage.module.scss'
 import {
@@ -11,6 +11,7 @@ import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import type { RootState } from '@/store'
 import { useListFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useCreateFacultyMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
+import { skipToken } from '@reduxjs/toolkit/query'
 import { useSelector } from 'react-redux'
 import { useParams } from 'react-router'
 
@@ -20,14 +21,18 @@ export const ListFacultyPage = () => {
   const { setActiveModal } = useCrmModalManager()
   const [createFaculty] = useCreateFacultyMutation()
 
-  const { data: facultyList, refetch } = useListFacultyQuery({ institutionId: institutionId || '' })
+  const {
+    currentData: facultyList,
+    isFetching,
+    isError,
+    refetch,
+  } = useListFacultyQuery(institutionId ? { institutionId } : skipToken)
 
   const handleCreateFaculty = () => {
     if (!institutionId || !currentUserId) return
 
     const handleSubmit = async (values: CreateFacultyFormValues) => {
       await createFaculty({ ...values, institutionId, createdById: currentUserId }).unwrap()
-      await refetch()
     }
 
     setActiveModal(<CreateFacultyModal onSubmit={handleSubmit} />)
@@ -57,6 +62,14 @@ export const ListFacultyPage = () => {
           Add Faculty
         </CrmButton>
       </div>
+      {!institutionId && <p>Select an institution to view its faculties.</p>}
+      {isFetching && !facultyList && <CrmCircularProgress />}
+      {isError && (
+        <div role='alert'>
+          Failed to load faculties. <button onClick={() => void refetch()}>Try again</button>
+        </div>
+      )}
+      {facultyList?.length === 0 && <p>No faculties yet.</p>}
       <div className={styles.container}>
         {facultyList?.map((faculty) => (
           <FacultyTile

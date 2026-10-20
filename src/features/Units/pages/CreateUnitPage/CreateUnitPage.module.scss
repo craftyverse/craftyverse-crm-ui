@@ -1,0 +1,46 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-48) 0;
+
+  .container{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-24);
+    width: 60vw;
+
+    .backCta {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--spacing-4);
+      cursor: pointer;
+  
+      & > span {
+        color: var(--color-greyscale-500);
+        font-size: var(--font-body-small-size);
+        line-height: var(--font-body-small-line-height);
+        letter-spacing: var(--font-body-small-letter-spacing);
+        font-weight: var(--font-body-small-weight);
+      }
+    }
+
+    .headingContent {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+
+      .headingTitle {
+        font-family: var(--font-secondary);
+        font-size: var(--font-h5-size);
+        color: var(--color-greyscale-900);
+        font-weight: var(--font-h5-weight);
+        line-height: var(--font-h5-line-height);
+        letter-spacing: var(--font-h5-letter-spacing);
+      }
+      .headingSubtitle {
+        color: var(--color-greyscale-500);
+      }
+    }
+  }
+}

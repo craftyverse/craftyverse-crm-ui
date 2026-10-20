@@ -107,6 +107,43 @@
   }
 }
 
+.outlinedDark {
+  background: transparent;
+  border: 1px solid var(--color-greyscale-300);
+  color: var(--color-greyscale-900);
+
+  &:hover {
+    border-color: var(--color-greyscale-500);
+  }
+}
+
+.alert {
+  background-color: var(--color-danger-600);
+  color: var(--color-greyscale-0);
+
+  &:hover {
+    background-color: var(--color-danger-700);
+  }
+}
+
+.warning {
+  background-color: var(--color-warning-600);
+  color: var(--color-greyscale-0);
+
+  &:hover {
+    background-color: var(--color-warning-700);
+  }
+}
+
+.success {
+  background-color: var(--color-success-600);
+  color: var(--color-greyscale-0);
+
+  &:hover {
+    background-color: var(--color-success-700);
+  }
+}
+
 .disabled {
   background-color: var(--color-primary-200);
   cursor: not-allowed;

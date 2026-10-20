@@ -10,7 +10,7 @@ interface SidebarAccess {
 interface SidebarBaseItem extends SidebarAccess {
   id: string
   label: string
-  icon: IconName
+  icon?: IconName
   secondaryIcon?: IconName
   // TODO: sidebar notification
   notificationKey?: CrmDeepKey<number>

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@craftyverse/types':
-        specifier: ^0.2.34
-        version: 0.2.34
+        specifier: ^0.2.47
+        version: 0.2.47
       '@reduxjs/toolkit':
         specifier: ^2.12.0
         version: 2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1))(react@19.3.0)
@@ -226,8 +226,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@craftyverse/types@0.2.34':
-    resolution: {integrity: sha512-RYAkbrM8y2wJ+BfFXBdnYDWqyq3PQTo5EQTSLh1k9gegEzl82h2mZn1nFLvHNjqStc37K+T9bcjPxRdJjXSkHg==}
+  '@craftyverse/types@0.2.47':
+    resolution: {integrity: sha512-X2oPeogWGxtx3M9KCOZoEc2yrcRmck0NBizy9y77jq2ga1Zx4vxhExG3t1BkN7L06tHtXvi6+TrPcWGfRsOAiA==}
 
   '@csstools/color-helpers@6.1.2':
     resolution: {integrity: sha512-grhRy3OKmniaAEKXMjua5z/EODX0MSqBGjunw8+j/3HQjOnahs2AGhvEOIYVUWcU6ScApbhLhVrQTX8XqrMrow==}
@@ -2593,7 +2593,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@craftyverse/types@0.2.34':
+  '@craftyverse/types@0.2.47':
     dependencies:
       '@sinclair/typebox': 0.34.52
 

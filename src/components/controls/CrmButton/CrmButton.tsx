@@ -19,7 +19,7 @@ interface CrmButtonProps {
   disabled?: boolean
   isLoading?: boolean
   children: ReactNode
-  variant?: 'filled' | 'outlined' | 'tertiary'
+  variant?: 'filled' | 'outlined' | 'outlinedDark' | 'tertiary'
   buttonSize: 'large' | 'medium' | 'small'
   onClick?: MouseEventHandler<HTMLButtonElement>
   onFocus?: FocusEventHandler
@@ -125,9 +125,13 @@ export const CrmButton: React.FC<CrmButtonProps> = ({
         [styles.filled]: variant === 'filled',
         [styles.outlined]: variant === 'outlined',
         [styles.tertiary]: variant === 'tertiary',
+        [styles.outlinedDark]: variant === 'outlinedDark',
         [styles.alignLeft]: alignment === 'left',
         [styles.alignRight]: alignment === 'right',
         [styles.secondary]: buttonColor === 'secondary',
+        [styles.alert]: buttonColor === 'alert',
+        [styles.success]: buttonColor === 'success',
+        [styles.warning]: buttonColor === 'warning',
         [styles.disabled]: disabled,
         [styles.fullWidth]: fullWidth,
       })}
