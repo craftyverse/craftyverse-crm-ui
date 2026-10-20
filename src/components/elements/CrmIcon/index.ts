@@ -1,2 +1,2 @@
-export { CrmIcon } from './CrmIcon'
-export type { IconSize } from './CrmIcon'
+export { CrmIcon } from '@/components/elements/CrmIcon/CrmIcon'
+export type { IconSize } from '@/components/elements/CrmIcon/CrmIcon'

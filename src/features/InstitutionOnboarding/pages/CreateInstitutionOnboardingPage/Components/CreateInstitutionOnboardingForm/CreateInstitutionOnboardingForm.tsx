@@ -6,7 +6,7 @@ import {
   InstitutionOnboardingLocationSection,
 } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components'
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm/CreateInstitutionOnboardingForm.module.scss'
-import { UploadLogoSection } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/UploadLogoSection/UploadLogoSection'
+import { UploadLogoSection } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/UploadLogoSection'
 import type { CommonTypes } from '@craftyverse/types'
 import { useForm } from 'react-hook-form'
 

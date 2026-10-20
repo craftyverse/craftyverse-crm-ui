@@ -1,5 +1,5 @@
 import { CrmButton, CrmFormField, CrmSmartForm } from '@/components'
-import { CrmStatusModal } from '@/components/elements/CrmStatusModal/CrmStatusModal'
+import { CrmStatusModal } from '@/components/elements/CrmStatusModal'
 import styles from '@/features/Units/pages/CreateUnitPage/components/CreateUnitForm/CreateUnitForm.module.scss'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import type { CrmType } from '@craftyverse/types'

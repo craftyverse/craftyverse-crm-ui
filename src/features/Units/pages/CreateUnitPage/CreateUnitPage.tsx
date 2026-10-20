@@ -1,5 +1,10 @@
 import { CrmIcon } from '@/components'
-import { CrmStatusModal } from '@/components/elements/CrmStatusModal/CrmStatusModal'
+import { CrmStatusModal } from '@/components/elements/CrmStatusModal'
+import {
+  CreateUnitForm,
+  type CreateUnitFormValues,
+} from '@/features/Units/pages/CreateUnitPage/components/CreateUnitForm'
+import { FacultySwitcher } from '@/features/Units/pages/CreateUnitPage/components/FacultySwitcher'
 import styles from '@/features/Units/pages/CreateUnitPage/CreateUnitPage.module.scss'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import { useRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'
@@ -8,8 +13,6 @@ import { useCreateSubjectMutation } from '@/store/api/subject/subject.api'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useForm, useWatch } from 'react-hook-form'
 import { useNavigate, useParams } from 'react-router'
-import { CreateUnitForm, type CreateUnitFormValues } from './components/CreateUnitForm/CreateUnitForm'
-import { FacultySwitcher } from './components/FacultySwitcher/FacultySwitcher'
 
 export const CreateUnitPage = () => {
   const { setActiveModal, closeModal } = useCrmModalManager()

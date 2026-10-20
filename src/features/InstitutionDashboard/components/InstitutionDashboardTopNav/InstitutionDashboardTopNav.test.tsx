@@ -3,7 +3,7 @@ import { mockCurrentUser, renderWithProviders, screen } from '@/test'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher', () => ({
+vi.mock('@/features/InstitutionDashboard/components/InstitutionSwitcher', () => ({
   InstitutionSwitcher: ({ institutionId }: { institutionId: string }) => <span>Switcher: {institutionId}</span>,
 }))
 

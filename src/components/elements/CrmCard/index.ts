@@ -1,1 +1,1 @@
-export { CrmCard } from './CrmCard'
+export { CrmCard } from '@/components/elements/CrmCard/CrmCard'

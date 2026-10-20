@@ -1,11 +1,11 @@
 import { CrmButton } from '@/components/controls'
 import { CrmCircularProgress, CrmIcon } from '@/components/elements'
-import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile'
+import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacltyPage.module.scss'
 import {
   CreateFacultyModal,
   type CreateFacultyFormValues,
-} from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal/CreateFacultyModal'
+} from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal'
 import type { IconName } from '@/IconName'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import type { RootState } from '@/store'

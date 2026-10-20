@@ -3,12 +3,12 @@ import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRo
 import { AuthRoutes } from '@/features/Auth/AuthRoutes'
 import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
 import { InstitutionOnboardingRoutes } from '@/features/InstitutionOnboarding/InstitutionOnboardingRoutes'
+import { UnitRoutes } from '@/features/Units/UnitRoutes'
 import { IconProvider } from '@/providers'
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { useCurrentActiveUserQuery } from '@/store/api/auth/auth.api'
 import type { PropsWithChildren } from 'react'
 import { BrowserRouter } from 'react-router'
-import { UnitRoutes } from './features/Units/UnitRoutes'
 
 const AuthBootstrap = ({ children }: PropsWithChildren) => {
   const { isLoading, error } = useCurrentActiveUserQuery()

@@ -1,1 +1,1 @@
-export type { CrmDeepKey } from './CrmDeepKey'
+export type { CrmDeepKey } from '@/components/utils/CrmDeepKey'

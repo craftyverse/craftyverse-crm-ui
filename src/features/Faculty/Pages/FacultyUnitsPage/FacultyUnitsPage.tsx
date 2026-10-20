@@ -1,10 +1,10 @@
 import { CrmBreadcrumb, CrmCircularProgress } from '@/components'
+import { FacultyUnitsHeading } from '@/features/Faculty/Pages/FacultyUnitsPage/Components/FacultyUnitsHeading'
 import type { IconName } from '@/IconName'
 import { useRetrieveFacultyQuery, useRetrieveFacultySummaryQuery } from '@/store/api/faculty/faculty.api'
 import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useParams, useSearchParams } from 'react-router'
-import { FacultyUnitsHeading } from './Components/FacultyUnitsHeading/FacultyUnitsHeading'
 
 export const FacultyUnitsPage = () => {
   const [searchParams] = useSearchParams()

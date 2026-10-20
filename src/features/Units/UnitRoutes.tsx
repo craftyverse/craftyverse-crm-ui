@@ -1,5 +1,5 @@
+import { CreateUnitPage } from '@/features/Units/pages/CreateUnitPage'
 import { Route, Routes } from 'react-router'
-import { CreateUnitPage } from './pages/CreateUnitPage/CreateUnitPage'
 
 export const UnitRoutes = () => {
   return (

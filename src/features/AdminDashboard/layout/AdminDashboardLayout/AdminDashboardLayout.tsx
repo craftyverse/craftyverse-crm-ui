@@ -1,5 +1,5 @@
-import { AdminDashboardNav } from '@/features/AdminDashboard/components/AdminDashboardNav/AdminDashboardNav'
-import { AdminDashboardTopNav } from '@/features/AdminDashboard/components/AdminDashboardTopNav/AdminDashboardTopNav'
+import { AdminDashboardNav } from '@/features/AdminDashboard/components/AdminDashboardNav'
+import { AdminDashboardTopNav } from '@/features/AdminDashboard/components/AdminDashboardTopNav'
 import styles from '@/features/AdminDashboard/layout/AdminDashboardLayout/AdminDashboardLayout.module.scss'
 import { Outlet } from 'react-router'
 

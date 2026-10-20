@@ -1,5 +1,5 @@
+import type { CrmSidebarInternalItem } from '@/components/elements/CrmSidebar/CrmSidebar.type'
 import { matchPath } from 'react-router'
-import type { CrmSidebarInternalItem } from './CrmSidebar.type'
 
 export const matchSidebarItemPath = (item: CrmSidebarInternalItem, pathname: string) => {
   const matchesDestination = matchPath(

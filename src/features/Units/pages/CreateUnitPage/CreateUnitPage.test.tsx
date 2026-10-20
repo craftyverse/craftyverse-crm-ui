@@ -1,8 +1,8 @@
+import { CreateUnitPage } from '@/features/Units/pages/CreateUnitPage/CreateUnitPage'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { mockFaculty } from '@/test/faculty'
 import { Link, Route, Routes, useLocation } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { CreateUnitPage } from './CreateUnitPage'
 
 vi.hoisted(() => vi.stubEnv('VITE_CRM_API_URL', 'https://crm.test'))
 afterEach(() => vi.unstubAllGlobals())

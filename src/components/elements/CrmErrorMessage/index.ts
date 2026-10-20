@@ -1,1 +1,1 @@
-export { CrmErrorMessage } from './CrmErrorMessage'
+export { CrmErrorMessage } from '@/components/elements/CrmErrorMessage/CrmErrorMessage'

@@ -2,12 +2,12 @@ import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/Inst
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout', async () => {
+vi.mock('@/layout/InstitutionDashboardLayout', async () => {
   const { Outlet } = await import('react-router')
   return { InstitutionDashboardLayout: () => <Outlet /> }
 })
 
-vi.mock('@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacultyPage', () => ({
+vi.mock('@/features/InstitutionDashboard/pages/ListFacultyPage', () => ({
   ListFacultyPage: () => <h1>Faculty list</h1>,
 }))
 

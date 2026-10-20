@@ -1,6 +1,6 @@
-export { FormSection } from '@/features/InstitutionOnboarding/components/FormSection/FormSection'
+export { FormSection } from '@/features/InstitutionOnboarding/components/FormSection'
 export {
   InstitutionOnboardingBadge,
   InstitutionOnboardingProgress,
-} from '@/features/InstitutionOnboarding/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
-export type { InstitutionOnboardingStep } from '@/features/InstitutionOnboarding/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress'
+} from '@/features/InstitutionOnboarding/components/InstitutionOnboardingProgress'
+export type { InstitutionOnboardingStep } from '@/features/InstitutionOnboarding/components/InstitutionOnboardingProgress'

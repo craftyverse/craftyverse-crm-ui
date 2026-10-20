@@ -1,5 +1,5 @@
 import { CrmTopNav } from '@/components/elements'
-import { InstitutionSwitcher } from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher'
+import { InstitutionSwitcher } from '@/features/InstitutionDashboard/components/InstitutionSwitcher'
 import type { RootState } from '@/store'
 import type { CrmType } from '@craftyverse/types'
 import { useSelector } from 'react-redux'

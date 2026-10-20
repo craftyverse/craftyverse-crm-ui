@@ -1,6 +1,6 @@
 import { CrmIcon } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher.module.scss'
-import { InstitutionSwitcherDropdown } from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown/InstitutionSwitcherDropdown'
+import { InstitutionSwitcherDropdown } from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown'
 import { useClickOutside } from '@/hooks/useClickOutside/useClickOutside'
 import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'

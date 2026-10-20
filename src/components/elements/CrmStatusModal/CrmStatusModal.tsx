@@ -1,10 +1,10 @@
 import { CrmButton, CrmIcon } from '@/components'
+import { CrmModal } from '@/components/elements/CrmModal'
 import styles from '@/components/elements/CrmStatusModal/CrmStatusModal.module.scss'
 import type { IconName } from '@/IconName'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
-import { CrmModal } from '../CrmModal'
 
 type CrmStatusModalVariant = 'success' | 'warning' | 'alert'
 

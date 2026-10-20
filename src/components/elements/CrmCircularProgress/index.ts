@@ -1,2 +1,5 @@
-export { CrmCircularProgress } from './CrmCircularProgress'
-export type { CrmCircularProgressProps, CrmCircularProgressVariant } from './CrmCircularProgress'
+export { CrmCircularProgress } from '@/components/elements/CrmCircularProgress/CrmCircularProgress'
+export type {
+  CrmCircularProgressProps,
+  CrmCircularProgressVariant,
+} from '@/components/elements/CrmCircularProgress/CrmCircularProgress'

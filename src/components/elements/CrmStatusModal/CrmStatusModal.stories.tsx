@@ -3,10 +3,10 @@ import { useCallback, useEffect, type ComponentProps } from 'react'
 import { fn } from 'storybook/test'
 
 import { CrmButton } from '@/components/controls/CrmButton/CrmButton'
+import { CrmStatusModal } from '@/components/elements/CrmStatusModal/CrmStatusModal'
 import { IconNames } from '@/IconName'
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
-import { CrmStatusModal } from './CrmStatusModal'
 
 const StatusModalPreview = ({ args }: { args: ComponentProps<typeof CrmStatusModal> }) => {
   const { setActiveModal, closeModal } = useCrmModalManager()

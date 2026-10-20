@@ -1,6 +1,6 @@
+import { FacultySwitcher } from '@/features/Units/pages/CreateUnitPage/components/FacultySwitcher/FacultySwitcher'
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
-import { FacultySwitcher } from './FacultySwitcher'
 
 describe('FacultySwitcher', () => {
   it('uppercases the institution name and preserves the faculty name', () => {

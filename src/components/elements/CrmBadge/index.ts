@@ -1,1 +1,1 @@
-export { CrmBadge } from './CrmBadge'
+export { CrmBadge } from '@/components/elements/CrmBadge/CrmBadge'

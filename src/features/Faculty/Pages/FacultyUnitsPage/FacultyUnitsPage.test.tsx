@@ -1,8 +1,8 @@
+import { FacultyUnitsPage } from '@/features/Faculty/Pages/FacultyUnitsPage/FacultyUnitsPage'
 import { fireEvent, renderWithProviders, screen } from '@/test'
 import { mockFaculty } from '@/test/faculty'
 import { Link, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { FacultyUnitsPage } from './FacultyUnitsPage'
 
 afterEach(() => vi.unstubAllGlobals())
 

@@ -1,1 +1,1 @@
-export { CrmTextareaInput } from './CrmTextareaInput'
+export { CrmTextareaInput } from '@/components/controls/CrmTextareaInput/CrmTextareaInput'

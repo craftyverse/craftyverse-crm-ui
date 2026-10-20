@@ -1,4 +1,4 @@
-export { CrmBaseForm } from './CrmBaseForm'
-export type { CrmBaseFormProps } from './CrmBaseForm'
-export { CrmFormField } from './CrmFormField'
-export { CrmSmartForm } from './CrmSmartForm'
+export { CrmBaseForm } from '@/components/controls/CrmForm/CrmBaseForm'
+export type { CrmBaseFormProps } from '@/components/controls/CrmForm/CrmBaseForm'
+export { CrmFormField } from '@/components/controls/CrmForm/CrmFormField'
+export { CrmSmartForm } from '@/components/controls/CrmForm/CrmSmartForm'

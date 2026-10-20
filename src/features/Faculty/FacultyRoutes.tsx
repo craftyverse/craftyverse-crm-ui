@@ -1,6 +1,6 @@
-import { ListFacultyPage } from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacultyPage'
+import { FacultyUnitsPage } from '@/features/Faculty/Pages/FacultyUnitsPage'
+import { ListFacultyPage } from '@/features/InstitutionDashboard/pages/ListFacultyPage'
 import { Route, Routes } from 'react-router'
-import { FacultyUnitsPage } from './Pages/FacultyUnitsPage/FacultyUnitsPage'
 
 export const FacultyRoutes = () => {
   return (

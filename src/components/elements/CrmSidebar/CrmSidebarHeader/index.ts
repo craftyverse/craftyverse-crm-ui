@@ -1,1 +1,1 @@
-export { CrmSidebarHeader } from './CrmSidebarHeader'
+export { CrmSidebarHeader } from '@/components/elements/CrmSidebar/CrmSidebarHeader/CrmSidebarHeader'

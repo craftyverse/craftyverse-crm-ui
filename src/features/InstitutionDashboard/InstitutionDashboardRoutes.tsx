@@ -1,5 +1,5 @@
 import { FacultyRoutes } from '@/features/Faculty/FacultyRoutes'
-import { InstitutionDashboardLayout } from '@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout'
+import { InstitutionDashboardLayout } from '@/layout/InstitutionDashboardLayout'
 import { Route, Routes } from 'react-router'
 
 export const InstitutionDashboardRoutes = () => {

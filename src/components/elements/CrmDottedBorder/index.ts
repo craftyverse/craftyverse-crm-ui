@@ -1,2 +1,2 @@
-export { CrmDottedBorder } from './CrmDottedBorder'
-export type { CrmDottedBorderProps } from './CrmDottedBorder'
+export { CrmDottedBorder } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'
+export type { CrmDottedBorderProps } from '@/components/elements/CrmDottedBorder/CrmDottedBorder'

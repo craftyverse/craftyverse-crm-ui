@@ -1,9 +1,12 @@
+import {
+  CreateUnitForm,
+  type CreateUnitFormValues,
+} from '@/features/Units/pages/CreateUnitPage/components/CreateUnitForm/CreateUnitForm'
 import { act, fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { CrmType } from '@craftyverse/types'
 import { useForm } from 'react-hook-form'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
-import { CreateUnitForm, type CreateUnitFormValues } from './CreateUnitForm'
 
 type SubmitRequest = (values: CreateUnitFormValues) => Promise<CrmType.subject.CreateSubjectReply>
 

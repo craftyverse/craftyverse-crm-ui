@@ -23,7 +23,7 @@ vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (
   useCreateFacultyMutation: () => [createFaculty],
 }))
 
-vi.mock('@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout', async () => {
+vi.mock('@/layout/InstitutionDashboardLayout', async () => {
   const { Outlet } = await import('react-router')
   return { InstitutionDashboardLayout: () => <Outlet /> }
 })

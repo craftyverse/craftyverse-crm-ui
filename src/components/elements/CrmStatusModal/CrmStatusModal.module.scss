@@ -8,7 +8,6 @@
   .iconWrapper {
     padding: var(--spacing-24);
     border-radius: 99px;
-    
   }
   .alertWrapper {
     background-color: var(--color-danger-100);
@@ -39,14 +38,12 @@
       letter-spacing: var(--font-h6-letter-spacing);
       font-weight: var(--font-h6-weight);
     }
-  
+
     .description {
       text-align: center;
       color: var(--color-greyscale-600);
     }
   }
-
- 
 
   .ctaArray {
     display: grid;
@@ -58,7 +55,4 @@
       grid-column: 1 / -1;
     }
   }
-
 }
-
-

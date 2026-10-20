@@ -1,5 +1,5 @@
-export { CraftyverseLogo, CraftyverseLogoCompact } from './brand'
-export type { CraftyverseLogoCompactProps, CraftyverseLogoProps } from './brand'
+export { CraftyverseLogo, CraftyverseLogoCompact } from '@/components/brand'
+export type { CraftyverseLogoCompactProps, CraftyverseLogoProps } from '@/components/brand'
 export {
   CrmBaseForm,
   CrmBaseInput,
@@ -12,8 +12,13 @@ export {
   CrmSmartForm,
   CrmTextInput,
   CrmTextareaInput,
-} from './controls'
-export type { ButtonColour, CrmBaseFormProps, CrmFormDropdownInputProps, DropdownInputOption } from './controls'
+} from '@/components/controls'
+export type {
+  ButtonColour,
+  CrmBaseFormProps,
+  CrmFormDropdownInputProps,
+  DropdownInputOption,
+} from '@/components/controls'
 export {
   CrmActionDropdown,
   CrmAlert,
@@ -37,7 +42,7 @@ export {
   CrmStatusBadge,
   CrmTile,
   CrmTopNav,
-} from './elements'
+} from '@/components/elements'
 export type {
   CrmCircularProgressProps,
   CrmCircularProgressVariant,
@@ -53,5 +58,5 @@ export type {
   CrmSidebarSectionConfig,
   CrmStatusBadgeType,
   IconSize,
-} from './elements'
-export type { CrmDeepKey } from './utils'
+} from '@/components/elements'
+export type { CrmDeepKey } from '@/components/utils'

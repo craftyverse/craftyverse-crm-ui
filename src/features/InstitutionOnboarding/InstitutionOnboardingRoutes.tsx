@@ -1,5 +1,5 @@
 import { InstitutionOnboardingLayout } from '@/features/InstitutionOnboarding/layouts'
-import { ConfirmationPage } from '@/features/InstitutionOnboarding/pages/ConfirmationPage/ConfirmationPage'
+import { ConfirmationPage } from '@/features/InstitutionOnboarding/pages/ConfirmationPage'
 import { CreateFacultiesPage } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage'
 import { CreateInstitutionOnboardingPage } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage'
 import { Route, Routes } from 'react-router'

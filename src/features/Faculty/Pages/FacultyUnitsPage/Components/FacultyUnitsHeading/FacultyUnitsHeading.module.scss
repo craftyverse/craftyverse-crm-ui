@@ -5,7 +5,6 @@
   justify-content: space-between;
   align-items: center;
 
-   
   .infoContainer {
     display: flex;
     flex-direction: row;
@@ -38,7 +37,6 @@
       & > span {
         color: var(--color-greyscale-600);
       }
-      
     }
   }
 
@@ -51,4 +49,3 @@
     }
   }
 }
-
