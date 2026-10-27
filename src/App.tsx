@@ -1,4 +1,4 @@
-import { CrmCircularProgress } from '@/components/elements'
+import { CrmPageLoading } from '@/components/elements'
 import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRoutes'
 import { AuthRoutes } from '@/features/Auth/AuthRoutes'
 import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
@@ -13,7 +13,7 @@ import { BrowserRouter } from 'react-router'
 const AuthBootstrap = ({ children }: PropsWithChildren) => {
   const { isLoading, error } = useCurrentActiveUserQuery()
 
-  if (isLoading) return <CrmCircularProgress />
+  if (isLoading) return <CrmPageLoading />
   const isUnauthorized = error && 'status' in error && error.status === 401
 
   if (error && !isUnauthorized) {

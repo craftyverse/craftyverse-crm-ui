@@ -53,7 +53,7 @@ describe('InstitutionSwitcherDropdown', () => {
     expect(listQuery).toHaveBeenCalledWith({ pageSize: 4 })
     expect(screen.getAllByText(current.name)).toHaveLength(1)
     const activeSection = within(container.querySelector(`.${styles.activeInstitutionSection}`)! as HTMLElement)
-    expect(activeSection.getByRole('img')).toHaveAttribute('src', current.logo)
+    expect(activeSection.getByRole('img', { name: '' })).toHaveAttribute('src', current.logo)
     expect(activeSection.getByText('University')).toBeInTheDocument()
     expect(activeSection.getByText('Sydney, NSW')).toBeInTheDocument()
     expect(activeSection.getByLabelText('Active institution')).toBeInTheDocument()

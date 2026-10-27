@@ -1,5 +1,5 @@
 import { CrmButton } from '@/components/controls'
-import { CrmCircularProgress, CrmIcon } from '@/components/elements'
+import { CrmIcon, CrmPageLoading } from '@/components/elements'
 import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacltyPage.module.scss'
 import {
@@ -37,6 +37,8 @@ export const ListFacultyPage = () => {
 
     setActiveModal(<CreateFacultyModal onSubmit={handleSubmit} />)
   }
+  if (isFetching && !facultyList) return <CrmPageLoading />
+
   return (
     <>
       <div className={styles.headingContainer}>
@@ -63,7 +65,6 @@ export const ListFacultyPage = () => {
         </CrmButton>
       </div>
       {!institutionId && <p>Select an institution to view its faculties.</p>}
-      {isFetching && !facultyList && <CrmCircularProgress />}
       {isError && (
         <div role='alert'>
           Failed to load faculties. <button onClick={() => void refetch()}>Try again</button>

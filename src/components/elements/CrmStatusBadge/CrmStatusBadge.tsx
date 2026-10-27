@@ -1,4 +1,5 @@
 import styles from '@/components/elements/CrmStatusBadge/CrmStatusBadge.module.scss'
+import { CrmStatusDot } from '@/components/elements/CrmStatusDot'
 import type { CommonTypes } from '@craftyverse/types'
 import clsx from 'clsx'
 
@@ -19,7 +20,7 @@ export const CrmStatusBadge: React.FC<CrmStatusBadgeProps> = ({ status, type, is
         [styles.cancelled]: type === 'cancelled' || type === 'rejected',
       })}
     >
-      {isActive && <span className={styles.activeDot} aria-label='Active institution' />}
+      {isActive && <CrmStatusDot ariaLabel='Active institution' />}
       {status.split('_').join(' ').toLocaleUpperCase()}
     </div>
   )

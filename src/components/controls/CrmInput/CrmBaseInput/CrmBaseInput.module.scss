@@ -41,6 +41,11 @@
       font-size: 16px;
       background-color: transparent;
 
+      &[type='search']::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
       &:-webkit-autofill,
       &:-webkit-autofill:hover,
       &:-webkit-autofill:focus,

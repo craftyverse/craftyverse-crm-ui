@@ -1,6 +1,7 @@
 import { FacultyUnitsPage } from '@/features/Faculty/Pages/FacultyUnitsPage/FacultyUnitsPage'
-import { fireEvent, renderWithProviders, screen } from '@/test'
+import { act, fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { mockFaculty } from '@/test/faculty'
+import type { CrmType } from '@craftyverse/types'
 import { Link, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -17,7 +18,100 @@ const renderPage = (search = '?facultyId=faculty-1') =>
     { initialEntries: [`/institution-1/faculty/units${search}`] },
   )
 
+const subjectList: CrmType.subject.ListSubjectByFacultyReply = {
+  overallSummary: {
+    totalSubjectCount: 0,
+    totalResourcesCount: 0,
+    totalCollectionCount: 0,
+    totalPublishedCount: 0,
+    totalReviewNeededCount: 0,
+    totalProcessingCount: 0,
+  },
+  subjects: [],
+  pagination: { page: 1, pageSize: 20, total: 0, totalPages: 0 },
+}
+
+const searchResults: CrmType.subject.ListSubjectByFacultyReply = {
+  ...subjectList,
+  overallSummary: { ...subjectList.overallSummary, totalSubjectCount: 1 },
+  subjects: [
+    {
+      id: 'math-101',
+      code: 'MATH101',
+      name: 'Mathematics foundations',
+      description: 'An introduction to mathematics',
+      totalResourceCount: { label: 'Resources', count: 0 },
+      collectionCount: { label: 'Collections', count: 0 },
+      resourceSummary: { byProcessingStatus: {} },
+      updateStatus: 'draft',
+      timestamps: { createdAt: '2026-10-01T00:00:00Z', deletedAt: null },
+    },
+  ],
+  pagination: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+}
+
+const facultySummary: CrmType.faculty.RetrieveFacultySumaryReply = {
+  unitCount: 0,
+  resourceCount: 0,
+  publishedResourceCount: 0,
+  draftResourceCount: 0,
+  processingResourceCount: 0,
+  collectionCount: 0,
+}
+
 describe('FacultyUnitsPage', () => {
+  it.each([200, 500])('preserves the search input during a search returning %s', async (status) => {
+    let finishSearch!: (response: Response) => void
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: Request) => {
+        const url = new URL(input.url)
+        if (url.pathname === '/subject/faculty-1' && url.searchParams.get('q') === 'math') {
+          return new Promise<Response>((resolve) => {
+            finishSearch = resolve
+          })
+        }
+        const responses: Record<string, unknown> = {
+          '/faculty/faculty-1': mockFaculty,
+          '/institution-onboarding/institution-1': { name: 'Institution' },
+          '/faculty/summary/faculty-1': facultySummary,
+          '/subject/faculty-1': subjectList,
+        }
+        if (!(url.pathname in responses)) throw new Error(`Unexpected request: ${url.pathname}`)
+        return new Response(JSON.stringify(responses[url.pathname]), {
+          headers: { 'Content-Type': 'application/json' },
+        })
+      }),
+    )
+
+    renderPage()
+    const input = await screen.findByRole('searchbox', { name: 'Search units' })
+    fireEvent.change(input, { target: { value: 'math' } })
+    await waitFor(() => expect(finishSearch).toBeTypeOf('function'))
+    expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeInTheDocument()
+    expect(screen.getByRole('searchbox', { name: 'Search units' })).toBe(input)
+    expect(input).toHaveValue('math')
+
+    await act(async () => {
+      finishSearch(
+        new Response(JSON.stringify(searchResults), {
+          status,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      )
+    })
+    if (status === 500) {
+      expect(await screen.findByRole('alert')).toHaveTextContent('Failed to load units.')
+    } else {
+      expect(await screen.findByText('Mathematics foundations')).toBeInTheDocument()
+      expect(screen.getByText('MATH101')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'All units 1' })).toBeInTheDocument()
+    }
+    expect(screen.queryByRole('progressbar', { name: 'Loading' })).not.toBeInTheDocument()
+    expect(screen.getByRole('searchbox', { name: 'Search units' })).toBe(input)
+    expect(input).toHaveValue('math')
+  })
+
   it('uses URL IDs and never displays the previous faculty while switching', async () => {
     let finishFaculty!: (response: Response) => void
     vi.stubGlobal(
@@ -28,7 +122,16 @@ describe('FacultyUnitsPage', () => {
           return new Promise<Response>((resolve) => {
             finishFaculty = resolve
           })
-        const data = path === '/faculty/faculty-1' ? mockFaculty : { name: 'Institution' }
+        const responses: Record<string, unknown> = {
+          '/faculty/faculty-1': mockFaculty,
+          '/institution-onboarding/institution-1': { name: 'Institution' },
+          '/faculty/summary/faculty-1': facultySummary,
+          '/faculty/summary/faculty-2': facultySummary,
+          '/subject/faculty-1': subjectList,
+          '/subject/faculty-2': subjectList,
+        }
+        if (!(path in responses)) throw new Error(`Unexpected request: ${path}`)
+        const data = responses[path]
         return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })
       }),
     )

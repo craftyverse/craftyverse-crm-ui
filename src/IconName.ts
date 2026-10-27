@@ -43,6 +43,7 @@ export type IconName =
   | 'receipt'
   | 'repeat'
   | 'school'
+  | 'search'
   | 'settings'
   | 'shield'
   | 'square-rounded-check'
@@ -89,6 +90,7 @@ export const IconNames: readonly IconName[] = [
   'receipt',
   'repeat',
   'school',
+  'search',
   'settings',
   'shield',
   'square-rounded-check',

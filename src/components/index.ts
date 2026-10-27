@@ -33,6 +33,7 @@ export {
   CrmIcon,
   CrmModal,
   CrmModalHeader,
+  CrmPageLoading,
   CrmPill,
   CrmProfile,
   CrmSidebar,
@@ -40,6 +41,7 @@ export {
   CrmSidebarHeader,
   CrmSidebarItem,
   CrmStatusBadge,
+  CrmStatusDot,
   CrmTile,
   CrmTopNav,
 } from '@/components/elements'
@@ -57,6 +59,7 @@ export type {
   CrmSidebarItemProps,
   CrmSidebarSectionConfig,
   CrmStatusBadgeType,
+  CrmStatusDotProps,
   IconSize,
 } from '@/components/elements'
 export type { CrmDeepKey } from '@/components/utils'
