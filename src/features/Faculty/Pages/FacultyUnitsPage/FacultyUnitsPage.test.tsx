@@ -2,6 +2,7 @@ import { FacultyUnitsPage } from '@/features/Faculty/Pages/FacultyUnitsPage/Facu
 import { act, fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import { mockFaculty } from '@/test/faculty'
 import type { CrmType } from '@craftyverse/types'
+import { within } from '@testing-library/react'
 import { Link, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -20,12 +21,12 @@ const renderPage = (search = '?facultyId=faculty-1') =>
 
 const subjectList: CrmType.subject.ListSubjectByFacultyReply = {
   overallSummary: {
-    totalSubjectCount: 0,
-    totalResourcesCount: 0,
-    totalCollectionCount: 0,
-    totalPublishedCount: 0,
-    totalReviewNeededCount: 0,
-    totalProcessingCount: 0,
+    totalSubjectCount: 12,
+    totalResourcesCount: 45,
+    totalCollectionCount: 8,
+    totalPublishedCount: 30,
+    totalReviewNeededCount: 10,
+    totalProcessingCount: 5,
   },
   subjects: [],
   pagination: { page: 1, pageSize: 20, total: 0, totalPages: 0 },
@@ -33,7 +34,7 @@ const subjectList: CrmType.subject.ListSubjectByFacultyReply = {
 
 const searchResults: CrmType.subject.ListSubjectByFacultyReply = {
   ...subjectList,
-  overallSummary: { ...subjectList.overallSummary, totalSubjectCount: 1 },
+  overallSummary: subjectList.overallSummary,
   subjects: [
     {
       id: 'math-101',
@@ -50,13 +51,18 @@ const searchResults: CrmType.subject.ListSubjectByFacultyReply = {
   pagination: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
 }
 
-const facultySummary: CrmType.faculty.RetrieveFacultySumaryReply = {
-  unitCount: 0,
-  resourceCount: 0,
-  publishedResourceCount: 0,
-  draftResourceCount: 0,
-  processingResourceCount: 0,
-  collectionCount: 0,
+const expectFacultyTotals = () => {
+  for (const [description, count] of [
+    ['Total units', 12],
+    ['Total resources', 45],
+    ['Total collections', 8],
+    ['Published resources', 30],
+    ['Awaiting review', 10],
+    ['Currently processing', 5],
+  ] as const) {
+    const card = screen.getByText(description).parentElement!
+    expect(within(card).getByText(String(count))).toBeInTheDocument()
+  }
 }
 
 describe('FacultyUnitsPage', () => {
@@ -74,7 +80,6 @@ describe('FacultyUnitsPage', () => {
         const responses: Record<string, unknown> = {
           '/faculty/faculty-1': mockFaculty,
           '/institution-onboarding/institution-1': { name: 'Institution' },
-          '/faculty/summary/faculty-1': facultySummary,
           '/subject/faculty-1': subjectList,
         }
         if (!(url.pathname in responses)) throw new Error(`Unexpected request: ${url.pathname}`)
@@ -86,9 +91,11 @@ describe('FacultyUnitsPage', () => {
 
     renderPage()
     const input = await screen.findByRole('searchbox', { name: 'Search units' })
+    expectFacultyTotals()
     fireEvent.change(input, { target: { value: 'math' } })
     await waitFor(() => expect(finishSearch).toBeTypeOf('function'))
     expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeInTheDocument()
+    expectFacultyTotals()
     expect(screen.getByRole('searchbox', { name: 'Search units' })).toBe(input)
     expect(input).toHaveValue('math')
 
@@ -107,6 +114,7 @@ describe('FacultyUnitsPage', () => {
       expect(screen.getByText('MATH101')).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'All units 1' })).toBeInTheDocument()
     }
+    expectFacultyTotals()
     expect(screen.queryByRole('progressbar', { name: 'Loading' })).not.toBeInTheDocument()
     expect(screen.getByRole('searchbox', { name: 'Search units' })).toBe(input)
     expect(input).toHaveValue('math')
@@ -125,8 +133,6 @@ describe('FacultyUnitsPage', () => {
         const responses: Record<string, unknown> = {
           '/faculty/faculty-1': mockFaculty,
           '/institution-onboarding/institution-1': { name: 'Institution' },
-          '/faculty/summary/faculty-1': facultySummary,
-          '/faculty/summary/faculty-2': facultySummary,
           '/subject/faculty-1': subjectList,
           '/subject/faculty-2': subjectList,
         }

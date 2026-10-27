@@ -6,7 +6,7 @@ import { UnitSummaryCard } from '@/features/Units/components/UnitSummaryCard/Uni
 import { UnitTabs, type UnitTabId } from '@/features/Units/components/UnitTabs/UnitTabs'
 import { UnitToolbar } from '@/features/Units/components/UnitToolbar/UnitToolbar'
 import type { IconName } from '@/IconName'
-import { useRetrieveFacultyQuery, useRetrieveFacultySummaryQuery } from '@/store/api/faculty/faculty.api'
+import { useRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { useListSubjectsByFacultyQuery } from '@/store/api/subject/subject.api'
 import type { CrmType } from '@craftyverse/types'
@@ -64,13 +64,15 @@ export const FacultyUnitsPage = () => {
 
   const institutionQuery = useRetrieveInstitutionQuery(hasContext ? { institutionId: institutionId! } : skipToken)
   const facultyQuery = useRetrieveFacultyQuery(hasContext ? { facultyId: facultyId! } : skipToken)
-  const summaryQuery = useRetrieveFacultySummaryQuery(hasContext ? { facultyId: facultyId! } : skipToken)
+  const summaryQuery = useListSubjectsByFacultyQuery(
+    hasContext ? { facultyId: facultyId!, page: 1, pageSize: 20 } : skipToken,
+  )
   const listSubjectsQuery = useListSubjectsByFacultyQuery(
     hasContext ? { facultyId: facultyId!, page: 1, pageSize: 20, q: searchQuery.trim() || undefined } : skipToken,
   )
   const { currentData: institution } = institutionQuery
   const { currentData: faculty } = facultyQuery
-  const { currentData: facultySummary } = summaryQuery
+  const { currentData: subjectSummary } = summaryQuery
   const { currentData: listSubjects } = listSubjectsQuery
 
   if (!hasContext) return <p className={styles.message}>Select a faculty to view its units.</p>
@@ -83,7 +85,7 @@ export const FacultyUnitsPage = () => {
     )
   }
 
-  if (!institution || !faculty || !facultySummary) return <CrmPageLoading />
+  if (!institution || !faculty || !subjectSummary) return <CrmPageLoading />
 
   const institutionName = institution.name
   return (
@@ -112,13 +114,12 @@ export const FacultyUnitsPage = () => {
         iconColor={faculty?.colorKey}
         institutionName={institution?.name}
         description={faculty?.description}
-        summary={facultySummary}
         status={faculty.status}
       />
-      {listSubjects && <UnitsOverallSummary summary={listSubjects.overallSummary} />}
+      <UnitsOverallSummary summary={subjectSummary.overallSummary} />
       <UnitToolbar onSearch={setSearchQuery} />
       <UnitTabs
-        tabs={[{ id: 'all', label: 'All units', count: listSubjects?.overallSummary.totalSubjectCount || 0 }]}
+        tabs={[{ id: 'all', label: 'All units', count: listSubjects?.pagination.total || 0 }]}
         activeTab={activeTab}
         onChange={setActiveTab}
       />

@@ -1,7 +1,6 @@
 import { CrmButton, CrmIcon, CrmStatusBadge, type CrmStatusBadgeType } from '@/components'
 import styles from '@/features/Faculty/Pages/FacultyUnitsPage/Components/FacultyUnitsHeading/FacultyUnitsHeading.module.scss'
 import type { IconName } from '@/IconName'
-import type { CrmType } from '@craftyverse/types'
 import { useNavigate } from 'react-router'
 
 interface FacultyUnitsHeadingProps {
@@ -12,7 +11,6 @@ interface FacultyUnitsHeadingProps {
   institutionName?: string
   description?: string
   status?: string
-  summary?: CrmType.faculty.RetrieveFacultySumaryReply
 }
 
 export const FacultyUnitsHeading: React.FC<FacultyUnitsHeadingProps> = (props) => {
