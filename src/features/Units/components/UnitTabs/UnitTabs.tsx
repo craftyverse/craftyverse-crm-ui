@@ -28,7 +28,8 @@ export const UnitTabs: React.FC<UnitTabsProps> = ({ tabs, activeTab, onChange })
           })}
           onClick={() => onChange(tab.id)}
         >
-          <span className={styles.tabLabel}>{tab.label}</span> <CrmBadge variant='dark' label={String(tab.count)} compact />
+          <span className={styles.tabLabel}>{tab.label}</span>{' '}
+          <CrmBadge variant='dark' label={String(tab.count)} compact />
         </button>
       ))}
     </div>

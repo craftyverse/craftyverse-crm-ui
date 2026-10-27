@@ -1,10 +1,8 @@
-
 .wrapper {
   display: flex;
   flex-direction: column;
   width: 100%;
   gap: var(--spacing-8);
-
 
   .adornments {
     display: flex;
@@ -18,7 +16,7 @@
     --progress-fill: var(--color-success-600);
     --progress-track: var(--color-warning-600);
     --progress-neutral: var(--color-greyscale-300);
-  
+
     appearance: none;
     display: block;
     width: 100%;
@@ -27,23 +25,22 @@
     border-radius: 999px;
     overflow: hidden;
     background-color: var(--progress-track);
-  
+
     &[value='0'] {
       --progress-track: var(--progress-neutral);
     }
-  
+
     &::-webkit-progress-bar {
       background-color: var(--progress-track);
       border-radius: inherit;
     }
-  
+
     &::-webkit-progress-value {
       background-color: var(--progress-fill);
     }
-  
+
     &::-moz-progress-bar {
       background-color: var(--progress-fill);
     }
   }
 }
-

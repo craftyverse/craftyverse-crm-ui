@@ -11,12 +11,13 @@
     border: 0;
     border-bottom: 2px solid transparent;
     cursor: pointer;
-    transition: color 150ms ease, border-color 150ms ease;
-  
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+
     &.active {
       color: var(--color-primary-300);
       border-bottom-color: currentColor;
-
     }
   }
 
@@ -26,6 +27,6 @@
     line-height: var(--font-body-default-semi-bold-line-height);
     letter-spacing: var(--font-body-default-semi-bold-letter-spacing);
     font-weight: var(--font-body-default-semi-bold-weight);
-    padding-right: var(--spacing-4)
+    padding-right: var(--spacing-4);
   }
 }

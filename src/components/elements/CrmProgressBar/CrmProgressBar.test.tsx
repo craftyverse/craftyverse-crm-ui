@@ -61,9 +61,7 @@ describe('CrmProgressBar', () => {
   })
 
   it('accepts React elements as adornments', () => {
-    render(
-      <CrmProgressBar value={50} leftAdornment={<strong>Completed</strong>} rightAdornment={<span>50%</span>} />,
-    )
+    render(<CrmProgressBar value={50} leftAdornment={<strong>Completed</strong>} rightAdornment={<span>50%</span>} />)
 
     expect(screen.getByText('Completed').tagName).toBe('STRONG')
     expect(screen.getByText('50%')).toBeInTheDocument()
@@ -77,12 +75,7 @@ describe('CrmProgressBar', () => {
 
   it('applies a wrapper class around both the adornments and progress', () => {
     const { container } = render(
-      <CrmProgressBar
-        value={50}
-        leftAdornment='Completed'
-        rightAdornment='50%'
-        wrapperClassName='resource-progress'
-      />,
+      <CrmProgressBar value={50} leftAdornment='Completed' rightAdornment='50%' wrapperClassName='resource-progress' />,
     )
 
     expect(container.firstElementChild).toHaveClass('resource-progress')

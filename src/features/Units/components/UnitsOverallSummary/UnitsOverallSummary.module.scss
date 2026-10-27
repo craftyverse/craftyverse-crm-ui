@@ -18,7 +18,8 @@
     // font-weight: var(--font-body-large-bold-weight);
   }
 
-  .itemTitle, .itemDescription {
+  .itemTitle,
+  .itemDescription {
     font-size: var(--font-body-XtraSmall-size);
     line-height: var(--font-body-XtraSmall-line-height);
     letter-spacing: var(--font-body-XtraSmall-letter-spacing);
@@ -30,16 +31,13 @@
       flex-direction: row;
       justify-content: start;
       align-items: center;
-      gap: var(--spacing-4)
+      gap: var(--spacing-4);
     }
   }
-
 }
 
-
-
 .wrapper {
-  display: flex; 
+  display: flex;
   flex-direction: row;
   width: 100%;
   flex-grow: 1;
