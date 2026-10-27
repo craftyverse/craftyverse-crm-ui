@@ -58,14 +58,16 @@ describe('InstitutionDashboardRoutes', () => {
         },
       )
 
-      for (const [label, path] of [
-        ['Faculty', `${basePath}/faculty`],
-        ['Dashboard', basePath],
+      fireEvent.click(screen.getByText('Academic Management'))
+
+      for (const [label, path, heading] of [
+        ['Faculties', `${basePath}/faculty`, 'Faculty'],
+        ['Dashboard', basePath, 'Dashboard'],
       ]) {
         fireEvent.click(screen.getByRole('link', { name: label }))
 
         expect(screen.getByLabelText('Current path').textContent).toBe(path)
-        expect(screen.getByRole('heading', { name: label })).toBeInTheDocument()
+        expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
         expect(screen.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page')
       }
     },
@@ -86,17 +88,25 @@ describe('InstitutionDashboardRoutes', () => {
         },
       )
 
-      expect(screen.getByRole('link', { name: 'Faculty' })).toHaveAttribute('aria-current', 'page')
-      expect(screen.getByRole('link', { name: 'Faculty' })).toHaveAttribute('href', `${basePath}/faculty`)
+      fireEvent.click(screen.getByText('Academic Management'))
+
+      expect(screen.getByRole('link', { name: 'Faculties' })).toHaveAttribute('aria-current', 'page')
+      expect(screen.getByRole('link', { name: 'Faculties' })).toHaveAttribute('href', `${basePath}/faculty`)
       expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
       expect(screen.getByRole('link', { name: 'Units' })).not.toHaveAttribute('aria-current')
       expect(screen.getByRole('link', { name: 'Units' })).toHaveAttribute('href', `${basePath}/units`)
       expect(screen.getByRole('heading', { name: 'Faculty' })).toBeInTheDocument()
 
-      fireEvent.click(screen.getByRole('link', { name: 'Faculty' }))
+      fireEvent.click(screen.getByRole('link', { name: 'Faculties' }))
 
       expect(screen.getByLabelText('Current path').textContent).toBe(`${basePath}/faculty`)
-      expect(screen.getByRole('link', { name: 'Faculty' })).toHaveAttribute('aria-current', 'page')
+      expect(screen.getByRole('link', { name: 'Faculties' })).toHaveAttribute('aria-current', 'page')
+
+      fireEvent.click(screen.getByRole('link', { name: 'Units' }))
+
+      expect(screen.getByLabelText('Current path').textContent).toBe(`${basePath}/units`)
+      expect(screen.getByRole('link', { name: 'Units' })).toHaveAttribute('aria-current', 'page')
+      expect(screen.getByRole('link', { name: 'Faculties' })).not.toHaveAttribute('aria-current')
     },
   )
 })

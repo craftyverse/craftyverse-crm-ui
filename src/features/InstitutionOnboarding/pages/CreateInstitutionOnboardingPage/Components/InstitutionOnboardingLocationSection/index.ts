@@ -1,0 +1,1 @@
+export { InstitutionOnboardingLocationSection } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingLocationSection/InstitutionOnboardingLocationSection'

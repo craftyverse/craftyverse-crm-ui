@@ -3,10 +3,10 @@ import { renderWithProviders, screen, within } from '@/test'
 import { Route, Routes } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/features/InstitutionDashboard/components/InstitutionDashboardNav/InstitutionDashboardNav', () => ({
+vi.mock('@/features/InstitutionDashboard/components/InstitutionDashboardNav', () => ({
   InstitutionDashboardNav: () => <nav aria-label='Institution navigation' />,
 }))
-vi.mock('@/features/InstitutionDashboard/components/InstitutionDashboardTopNav/InstitutionDashboardTopNav', () => ({
+vi.mock('@/features/InstitutionDashboard/components/InstitutionDashboardTopNav', () => ({
   InstitutionDashboardTopNav: () => <header>Institution header</header>,
 }))
 

@@ -1,0 +1,58 @@
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  --crm-modal-gap: var(--spacing-24);
+
+  .iconWrapper {
+    padding: var(--spacing-24);
+    border-radius: 99px;
+  }
+  .alertWrapper {
+    background-color: var(--color-danger-100);
+  }
+
+  .warningWrapper {
+    background-color: var(--color-warning-100);
+  }
+
+  .successWrapper {
+    background-color: var(--color-success-100);
+  }
+
+  .statusIcon [stroke] {
+    stroke-width: 2.5;
+  }
+
+  .titleInfoContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-12);
+
+    .title {
+      font-size: var(--font-h6-size);
+      line-height: var(--font-h6-line-height);
+      letter-spacing: var(--font-h6-letter-spacing);
+      font-weight: var(--font-h6-weight);
+    }
+
+    .description {
+      text-align: center;
+      color: var(--color-greyscale-600);
+    }
+  }
+
+  .ctaArray {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-16);
+    width: 100%;
+
+    > :only-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

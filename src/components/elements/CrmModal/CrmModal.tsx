@@ -1,5 +1,6 @@
 import styles from '@/components/elements/CrmModal/CrmModal.module.scss'
 import { CrmModalHeader, type CrmModalHeaderProps } from '@/components/elements/CrmModal/CrmModalHeader'
+import clsx from 'clsx'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useId, type ReactNode } from 'react'
 
@@ -42,14 +43,14 @@ export const CrmModal: React.FC<CrmModalProps> = ({ defaultWidth, ...props }) =>
             visible: { scale: 1, y: 0 },
           }}
           transition={transition}
-          className={styles.container}
+          className={clsx(styles.container, props.className)}
           style={{ width: defaultWidth }}
           role='dialog'
           aria-modal='true'
           aria-labelledby={props.title ? titleId : undefined}
           onClick={(event) => event.stopPropagation()}
         >
-          <div id={titleId}>
+          <div id={titleId} className={styles.header}>
             <CrmModalHeader
               title={props.title}
               subtitle={props.subtitle}

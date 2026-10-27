@@ -1,5 +1,5 @@
 :root {
-  --font-primary: 'Inter', sans-serif;
+  --font-primary: 'Inter Variable', sans-serif;
   --font-heading: 'Plus Jakarta Sans', sans-serif;
 
   /* Spacings */
@@ -61,6 +61,11 @@
   --font-body-large-letter-spacing: 0.1px;
   --font-body-large-weight: 400;
 
+  --font-body-large-semi-bold-size: 20px;
+  --font-body-large-semi-bold-line-height: 24px;
+  --font-body-large-semi-bold-letter-spacing: 0.1px;
+  --font-body-large-semi-bold-weight: 560;
+
   --font-body-large-bold-size: 24px;
   --font-body-large-bold-line-height: 24px;
   --font-body-large-bold-letter-spacing: 0.1px;
@@ -70,6 +75,11 @@
   --font-body-default-line-height: 20px;
   --font-body-default-letter-spacing: 0.1px;
   --font-body-default-weight: 400;
+
+  --font-body-default-semi-bold-size: 16px;
+  --font-body-default-semi-bold-line-height: 20px;
+  --font-body-default-semi-bold-letter-spacing: 0.1px;
+  --font-body-default-semi-bold-weight: 560;
 
   --font-body-default-bold-size: 16px;
   --font-body-default-bold-line-height: 20px;

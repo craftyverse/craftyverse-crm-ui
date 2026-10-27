@@ -1,4 +1,4 @@
-import { AdminDashboardLayout } from '@/features/AdminDashboard/layout/AdminDashboardLayout/AdminDashboardLayout'
+import { AdminDashboardLayout } from '@/features/AdminDashboard/layout/AdminDashboardLayout'
 import { AdminDashboardPage } from '@/features/AdminDashboard/pages'
 import { ListInstitutionPage } from '@/features/AdminDashboard/pages/ListInstitutionPage'
 import { Route, Routes } from 'react-router'

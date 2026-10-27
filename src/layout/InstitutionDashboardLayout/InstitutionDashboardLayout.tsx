@@ -1,5 +1,5 @@
-import { InstitutionDashboardNav } from '@/features/InstitutionDashboard/components/InstitutionDashboardNav/InstitutionDashboardNav'
-import { InstitutionDashboardTopNav } from '@/features/InstitutionDashboard/components/InstitutionDashboardTopNav/InstitutionDashboardTopNav'
+import { InstitutionDashboardNav } from '@/features/InstitutionDashboard/components/InstitutionDashboardNav'
+import { InstitutionDashboardTopNav } from '@/features/InstitutionDashboard/components/InstitutionDashboardTopNav'
 import styles from '@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout.module.scss'
 import { Outlet } from 'react-router'
 

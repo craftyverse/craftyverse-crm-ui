@@ -1,2 +1,2 @@
-export { CrmSidebarItem } from './CrmSidebarItem'
-export type { CrmSidebarItemProps } from './CrmSidebarItem'
+export { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem'
+export type { CrmSidebarItemProps } from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem'

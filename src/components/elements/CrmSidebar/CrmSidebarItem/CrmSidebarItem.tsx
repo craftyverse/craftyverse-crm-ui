@@ -1,8 +1,9 @@
 import { CrmIcon } from '@/components/elements/CrmIcon'
-import type { CrmSidebarInternalItem, CrmSidebarItemConfig } from '@/components/elements/CrmSidebar'
+import type { CrmSidebarItemConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem.module.scss'
+import { matchSidebarItemPath } from '@/components/elements/CrmSidebar/matchSidebarItemPath'
 import { motion, type Transition, type Variants } from 'framer-motion'
-import { Link, matchPath, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 export interface CrmSidebarItemProps {
   item: CrmSidebarItemConfig
@@ -29,25 +30,9 @@ const hoverTransition: Transition = {
   ease: 'easeIn',
 }
 
-const matchItemPath = (item: CrmSidebarInternalItem, pathname: string) => {
-  const matchesDestination = matchPath(
-    {
-      path: item.to,
-      end: true,
-    },
-    pathname,
-  )
-
-  const matchesAdditionalPath = item.matchPaths?.some((path) =>
-    typeof path === 'string' ? Boolean(matchPath({ path, end: true }, pathname)) : path.test(pathname),
-  )
-
-  return Boolean(matchesDestination || matchesAdditionalPath)
-}
-
 export const CrmSidebarItem: React.FC<CrmSidebarItemProps> = ({ item }) => {
   const { pathname } = useLocation()
-  const isActive = item.type === 'internal' && matchItemPath(item, pathname)
+  const isActive = item.type === 'internal' && matchSidebarItemPath(item, pathname)
 
   if (item.type !== 'internal') {
     return null

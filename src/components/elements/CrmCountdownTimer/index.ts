@@ -1,1 +1,1 @@
-export { CrmCountdownTimer } from './CrmCountdownTimer'
+export { CrmCountdownTimer } from '@/components/elements/CrmCountdownTimer/CrmCountdownTimer'

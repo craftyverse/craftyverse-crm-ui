@@ -1,1 +1,1 @@
-export { CrmBreadcrumb } from './CrmBreadcrumb'
+export { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb'

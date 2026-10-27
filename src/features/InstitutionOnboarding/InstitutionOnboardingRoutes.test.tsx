@@ -3,7 +3,7 @@ import { renderWithProviders, screen } from '@/test'
 import { useParams } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/features/InstitutionOnboarding/pages/ConfirmationPage/ConfirmationPage', () => ({
+vi.mock('@/features/InstitutionOnboarding/pages/ConfirmationPage', () => ({
   ConfirmationPage: () => <div>Institution confirmation</div>,
 }))
 

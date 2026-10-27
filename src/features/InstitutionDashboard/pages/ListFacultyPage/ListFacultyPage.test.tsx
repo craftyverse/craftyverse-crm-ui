@@ -1,4 +1,3 @@
-import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
 import { ListFacultyPage } from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacultyPage'
 import { act, fireEvent, mockCurrentUser, renderWithProviders, screen, waitFor, within } from '@/test'
 import { Route, Routes } from 'react-router'
@@ -24,7 +23,7 @@ vi.mock('@/store/api/institution-onboarding/institution-onboarding.api', async (
   useCreateFacultyMutation: () => [createFaculty],
 }))
 
-vi.mock('@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout', async () => {
+vi.mock('@/layout/InstitutionDashboardLayout', async () => {
   const { Outlet } = await import('react-router')
   return { InstitutionDashboardLayout: () => <Outlet /> }
 })
@@ -75,7 +74,7 @@ const openAndFillForm = () => {
 
 describe('ListFacultyPage', () => {
   beforeEach(() => {
-    useListFacultyQuery.mockReset().mockReturnValue({ data: faculties, refetch })
+    useListFacultyQuery.mockReset().mockReturnValue({ currentData: faculties, refetch })
     createFaculty.mockClear()
     unwrap.mockReset().mockResolvedValue({})
     refetch.mockReset().mockResolvedValue({})
@@ -83,41 +82,6 @@ describe('ListFacultyPage', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
-  })
-
-  it('retrieves the full clicked faculty and populates the slice on the units page', async () => {
-    const fullFaculty = {
-      id: 'faculty-2',
-      institutionId: 'institution-1',
-      createdById: mockCurrentUser.id,
-      name: 'Arts',
-      type: 'faculty',
-      status: 'draft',
-      createdAt: '2026-10-12T00:00:00Z',
-      updatedAt: '2026-10-12T00:00:00Z',
-    }
-    const fetchFaculty = vi
-      .spyOn(globalThis, 'fetch')
-      .mockImplementation(
-        async () => new Response(JSON.stringify(fullFaculty), { headers: { 'Content-Type': 'application/json' } }),
-      )
-    const { store } = renderWithProviders(
-      <>
-        <InstitutionDashboardRoutes />
-      </>,
-      {
-        initialEntries: ['/institution-1/faculty'],
-        preloadedState: { user: mockCurrentUser },
-      },
-    )
-
-    const tile = screen.getByText('Arts').closest('section')!.parentElement!
-    fireEvent.click(within(tile).getByText('View Units'))
-
-    expect(await screen.findByText('faculty unit page')).toBeInTheDocument()
-    expect(fetchFaculty).toHaveBeenCalledOnce()
-    expect((fetchFaculty.mock.calls[0][0] as Request).url).toContain('/faculty/faculty-2')
-    expect(store.getState().faculty).toEqual(fullFaculty)
   })
 
   it('renders all returned faculties and maps their counts to the tiles', () => {
@@ -149,7 +113,7 @@ describe('ListFacultyPage', () => {
   it.each([{ data: undefined }, { data: [] }])(
     'keeps the add action available when there are no returned faculties: %j',
     ({ data }) => {
-      useListFacultyQuery.mockReturnValue({ data, refetch })
+      useListFacultyQuery.mockReturnValue({ currentData: data, refetch })
       renderPage()
 
       expect(screen.getByText('Our Faculties')).toBeInTheDocument()
@@ -184,17 +148,11 @@ describe('ListFacultyPage', () => {
     expect(refetch).not.toHaveBeenCalled()
   })
 
-  it('creates the faculty with route and user IDs, then refreshes before closing the modal', async () => {
+  it('creates the faculty with route and user IDs, then closes the modal', async () => {
     let finishCreation!: (value: object) => void
-    let finishRefetch!: (value: object) => void
     unwrap.mockReturnValueOnce(
       new Promise((resolve) => {
         finishCreation = resolve
-      }),
-    )
-    refetch.mockReturnValueOnce(
-      new Promise((resolve) => {
-        finishRefetch = resolve
       }),
     )
     renderPage()
@@ -217,16 +175,11 @@ describe('ListFacultyPage', () => {
     await act(async () => {
       finishCreation({})
     })
-    expect(refetch).toHaveBeenCalledOnce()
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
-
-    await act(async () => {
-      finishRefetch({})
-    })
+    expect(refetch).not.toHaveBeenCalled()
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
-  it('keeps the modal and entered values after creation fails and refreshes after a successful retry', async () => {
+  it('keeps the modal and entered values after creation fails and closes after a successful retry', async () => {
     unwrap.mockRejectedValueOnce(new Error('Network unavailable'))
     renderPage()
     openAndFillForm()
@@ -245,7 +198,7 @@ describe('ListFacultyPage', () => {
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(createFaculty).toHaveBeenCalledTimes(2)
-    expect(refetch).toHaveBeenCalledOnce()
+    expect(refetch).not.toHaveBeenCalled()
   })
 
   it('requires a faculty name before submitting the creation form', async () => {

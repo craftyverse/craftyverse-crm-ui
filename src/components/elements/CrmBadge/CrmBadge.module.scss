@@ -8,6 +8,16 @@
   padding: var(--spacing-8);
   border-radius: var(--radius-8);
 
+  &.compact {
+    gap: var(--spacing-4);
+    padding: var(--spacing-4);
+  }
+
+  &.dark {
+    background-color: var(--color-greyscale-200);
+    color: var(--color-greyscale-900);
+  }
+
   .badgeLabel {
     font-size: var(--font-body-small-size);
   }

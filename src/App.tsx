@@ -1,8 +1,9 @@
-import { CrmCircularProgress } from '@/components/elements'
+import { CrmPageLoading } from '@/components/elements'
 import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRoutes'
 import { AuthRoutes } from '@/features/Auth/AuthRoutes'
 import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
 import { InstitutionOnboardingRoutes } from '@/features/InstitutionOnboarding/InstitutionOnboardingRoutes'
+import { UnitRoutes } from '@/features/Units/UnitRoutes'
 import { IconProvider } from '@/providers'
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { useCurrentActiveUserQuery } from '@/store/api/auth/auth.api'
@@ -12,7 +13,7 @@ import { BrowserRouter } from 'react-router'
 const AuthBootstrap = ({ children }: PropsWithChildren) => {
   const { isLoading, error } = useCurrentActiveUserQuery()
 
-  if (isLoading) return <CrmCircularProgress />
+  if (isLoading) return <CrmPageLoading />
   const isUnauthorized = error && 'status' in error && error.status === 401
 
   if (error && !isUnauthorized) {
@@ -32,6 +33,7 @@ function App() {
             <AdminDashboardRoutes />
             <InstitutionOnboardingRoutes />
             <InstitutionDashboardRoutes />
+            <UnitRoutes />
           </AuthBootstrap>
         </CrmModalManagerProvider>
       </BrowserRouter>

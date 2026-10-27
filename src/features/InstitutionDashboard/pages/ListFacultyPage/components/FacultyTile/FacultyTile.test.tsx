@@ -2,11 +2,9 @@ import dropdownStyles from '@/components/elements/CrmActionDropdown/CrmActionDro
 import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile.module.scss'
 import { IconContext } from '@/providers/Icon/IconContext'
-import type { RootState } from '@/store'
 import { fireEvent, renderWithProviders, screen, within } from '@/test'
 import { testIcons } from '@/test/icons'
 import type { ComponentProps } from 'react'
-import { useSelector } from 'react-redux'
 import { Route, Routes, useLocation } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -37,7 +35,7 @@ const renderTile = (props: ComponentProps<typeof FacultyTile> = { header, conten
 
 const UnitsDestination = () => {
   const { pathname, search, state } = useLocation()
-  const facultyId = useSelector((state: RootState) => state.faculty?.id)
+  const facultyId = new URLSearchParams(search).get('facultyId')
   return (
     <div>
       Units: {pathname} Faculty: {facultyId}
@@ -96,12 +94,8 @@ describe('FacultyTile', () => {
     }
   })
 
-  it.each(['faculty-1', 'faculty/north ?#'])('navigates to units for faculty %s from Redux', async (id) => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify({ id, institutionId: 'institution-1', name: 'Engineering' }), {
-        headers: { 'Content-Type': 'application/json' },
-      }),
-    )
+  it.each(['faculty-1', 'faculty/north ?#'])('navigates immediately using the URL for faculty %s', async (id) => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
     renderWithProviders(
       <Routes>
         <Route path='/:institutionId'>
@@ -115,42 +109,9 @@ describe('FacultyTile', () => {
     fireEvent.click(screen.getByText('View Units'))
 
     expect(await screen.findByText(`Units: /institution-1/faculty/units Faculty: ${id}`)).toBeInTheDocument()
+    expect(fetchMock).not.toHaveBeenCalled()
     expect(screen.getByLabelText('Faculty query').textContent).toBe(id)
     expect(screen.getByLabelText('Navigation state')).toHaveTextContent('null')
-  })
-
-  it('keeps the faculty tile available for retry when retrieval fails', async () => {
-    const fetchMock = vi
-      .spyOn(globalThis, 'fetch')
-      .mockResolvedValueOnce(new Response('{}', { status: 500 }))
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            id: contents.id,
-            institutionId: 'institution-1',
-            name: contents.title,
-          }),
-          { headers: { 'Content-Type': 'application/json' } },
-        ),
-      )
-    renderWithProviders(
-      <Routes>
-        <Route path='/:institutionId/faculty' element={<FacultyTile header={header} contents={contents} />} />
-        <Route path='/:institutionId/faculty/units' element={<UnitsDestination />} />
-      </Routes>,
-      { initialEntries: ['/institution-1/faculty'] },
-    )
-
-    fireEvent.click(screen.getByText('View Units'))
-
-    expect(await screen.findByRole('alert')).toHaveTextContent('Failed to load faculty.')
-    expect(screen.getByText(contents.title)).toBeInTheDocument()
-
-    fireEvent.click(screen.getByText('View Units'))
-
-    expect(await screen.findByText(`Units: /institution-1/faculty/units Faculty: ${contents.id}`)).toBeInTheDocument()
-    expect(fetchMock).toHaveBeenCalledTimes(2)
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('does not fetch or navigate without institution context', () => {

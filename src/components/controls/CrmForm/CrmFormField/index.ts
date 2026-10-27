@@ -1,1 +1,1 @@
-export { CrmFormField } from './CrmFormField'
+export { CrmFormField } from '@/components/controls/CrmForm/CrmFormField/CrmFormField'

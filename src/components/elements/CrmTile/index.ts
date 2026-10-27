@@ -1,1 +1,1 @@
-export { CrmTile } from './CrmTile'
+export { CrmTile } from '@/components/elements/CrmTile/CrmTile'

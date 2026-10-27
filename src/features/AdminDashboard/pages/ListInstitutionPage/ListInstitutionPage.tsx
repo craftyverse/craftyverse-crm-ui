@@ -1,5 +1,5 @@
 import { CrmButton } from '@/components/controls'
-import { CrmCard, CrmCircularProgress, CrmIcon } from '@/components/elements'
+import { CrmCard, CrmIcon, CrmPageLoading } from '@/components/elements'
 import styles from '@/features/AdminDashboard/pages/ListInstitutionPage/ListInstitutionPage.module.scss'
 import { useListInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
@@ -42,7 +42,7 @@ export const ListInstitutionPage = () => {
     navigate(`/${encodeURIComponent(institutionId)}`)
   }
 
-  if (isLoading) return <CrmCircularProgress />
+  if (isLoading) return <CrmPageLoading />
 
   // TODO: If no data render empty page
   if (!response || isError) return <span>No data returned</span>

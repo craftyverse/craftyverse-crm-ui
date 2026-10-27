@@ -2,12 +2,12 @@ import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/Inst
 import { renderWithProviders, screen } from '@/test'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/layout/InstitutionDashboardLayout/InstitutionDashboardLayout', async () => {
+vi.mock('@/layout/InstitutionDashboardLayout', async () => {
   const { Outlet } = await import('react-router')
   return { InstitutionDashboardLayout: () => <Outlet /> }
 })
 
-vi.mock('@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacultyPage', () => ({
+vi.mock('@/features/InstitutionDashboard/pages/ListFacultyPage', () => ({
   ListFacultyPage: () => <h1>Faculty list</h1>,
 }))
 
@@ -18,7 +18,7 @@ describe('FacultyRoutes', () => {
     })
 
     expect(screen.getByRole('heading', { name: 'Faculty list' })).toBeInTheDocument()
-    expect(screen.queryByText('faculty unit page')).not.toBeInTheDocument()
+    expect(screen.queryByText('Select a faculty to view its units.')).not.toBeInTheDocument()
   })
 
   it('renders the units child without repeating the faculty prefix', () => {
@@ -26,7 +26,7 @@ describe('FacultyRoutes', () => {
       initialEntries: ['/institution-1/faculty/units'],
     })
 
-    expect(screen.getByText('faculty unit page')).toBeInTheDocument()
+    expect(screen.getByText('Select a faculty to view its units.')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Faculty list' })).not.toBeInTheDocument()
   })
 })

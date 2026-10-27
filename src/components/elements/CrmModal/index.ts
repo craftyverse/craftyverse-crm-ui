@@ -1,3 +1,3 @@
-export { CrmModal } from './CrmModal'
-export { CrmModalHeader } from './CrmModalHeader'
-export type { CrmModalHeaderProps } from './CrmModalHeader'
+export { CrmModal } from '@/components/elements/CrmModal/CrmModal'
+export { CrmModalHeader } from '@/components/elements/CrmModal/CrmModalHeader'
+export type { CrmModalHeaderProps } from '@/components/elements/CrmModal/CrmModalHeader'

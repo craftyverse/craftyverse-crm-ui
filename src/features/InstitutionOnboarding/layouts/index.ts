@@ -1,1 +1,1 @@
-export { InstitutionOnboardingLayout } from '@/features/InstitutionOnboarding/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout'
+export { InstitutionOnboardingLayout } from '@/features/InstitutionOnboarding/layouts/InstitutionOnboardingLayout'

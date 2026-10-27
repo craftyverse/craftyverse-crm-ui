@@ -4,17 +4,18 @@
   flex-wrap: wrap;
   gap: var(--spacing-8);
   list-style: none;
+  margin-block: 0;
   padding: 0;
 
   .item {
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: var(--spacing-8);
     font-size: 16px;
     cursor: pointer;
 
     .breadcrumbLink {
-      padding-right: var(--spacing-8);
       color: var(--color-greyscale-600);
       text-decoration: none;
     }

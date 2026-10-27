@@ -2,8 +2,10 @@ import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { CrmSidebarGroupConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup.module.scss'
 import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem'
+import { matchSidebarItemPath } from '@/components/elements/CrmSidebar/matchSidebarItemPath'
 import { AnimatePresence, motion, type Transition, type Variants } from 'framer-motion'
 import { useState } from 'react'
+import { useLocation } from 'react-router'
 
 export interface CrmSidebarGroupProps {
   group: CrmSidebarGroupConfig
@@ -17,6 +19,10 @@ const groupContentsVariants: Variants = {
   },
   hover: {
     backgroundColor: 'var(--color-primary-50)',
+    color: 'var(--color-primary-400)',
+  },
+  active: {
+    backgroundColor: 'rgba(254, 246, 245, 0)',
     color: 'var(--color-primary-400)',
   },
 }
@@ -41,6 +47,8 @@ const expansionTransition: Transition = {
 }
 
 export const CrmSidebarGroup: React.FC<CrmSidebarGroupProps> = ({ group }) => {
+  const { pathname } = useLocation()
+  const isActive = group.children.some((item) => item.type === 'internal' && matchSidebarItemPath(item, pathname))
   const [isExpanded, setIsExpanded] = useState<boolean>(group.defaultExpanded ?? false)
 
   const handleGroupExpand = () => {
@@ -49,6 +57,8 @@ export const CrmSidebarGroup: React.FC<CrmSidebarGroupProps> = ({ group }) => {
   return (
     <div className={styles.crmSidebarGroupContainer}>
       <motion.div
+        animate={isActive ? 'active' : 'rest'}
+        data-active={isActive}
         className={styles.groupContents}
         initial='rest'
         transition={hoverTransition}

@@ -1,1 +1,1 @@
-export { CrmTopNav } from './CrmTopNav'
+export { CrmTopNav } from '@/components/elements/CrmTopNav/CrmTopNav'

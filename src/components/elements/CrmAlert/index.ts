@@ -1,1 +1,1 @@
-export { CrmAlert } from './CrmAlert'
+export { CrmAlert } from '@/components/elements/CrmAlert/CrmAlert'
