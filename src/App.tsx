@@ -3,7 +3,7 @@ import { AdminDashboardRoutes } from '@/features/AdminDashboard/AdminDashboardRo
 import { AuthRoutes } from '@/features/Auth/AuthRoutes'
 import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
 import { InstitutionOnboardingRoutes } from '@/features/InstitutionOnboarding/InstitutionOnboardingRoutes'
-import { UnitRoutes } from '@/features/Units/UnitRoutes'
+import { SubjectRoutes } from '@/features/Subject/SubjectRoutes'
 import { IconProvider } from '@/providers'
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { useCurrentActiveUserQuery } from '@/store/api/auth/auth.api'
@@ -33,7 +33,7 @@ function App() {
             <AdminDashboardRoutes />
             <InstitutionOnboardingRoutes />
             <InstitutionDashboardRoutes />
-            <UnitRoutes />
+            <SubjectRoutes />
           </AuthBootstrap>
         </CrmModalManagerProvider>
       </BrowserRouter>

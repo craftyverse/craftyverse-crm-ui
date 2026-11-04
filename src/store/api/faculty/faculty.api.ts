@@ -31,21 +31,6 @@ export const facultyApi = crmApi.injectEndpoints({
         method: 'GET',
       }),
     }),
-
-    /**
-     * Retrieves the summary for the supplied `facultyId`.
-     *
-     * Sends a `GET` request to `/faculty/summary/{facultyId}` with a URL-encoded ID.
-     */
-    retrieveFacultySummary: builder.query<
-      CrmType.faculty.RetrieveFacultySumaryReply,
-      CrmType.faculty.RetrieveFacultySummaryParam
-    >({
-      query: (params) => ({
-        url: `faculty/summary/${encodeURIComponent(params.facultyId)}`,
-        method: 'GET',
-      }),
-    }),
   }),
 })
 
@@ -53,9 +38,4 @@ export const facultyApi = crmApi.injectEndpoints({
  * Generated React hooks for faculty queries, including a manually triggered
  * faculty retrieval hook (`useLazyRetrieveFacultyQuery`).
  */
-export const {
-  useListFacultyQuery,
-  useRetrieveFacultyQuery,
-  useLazyRetrieveFacultyQuery,
-  useRetrieveFacultySummaryQuery,
-} = facultyApi
+export const { useListFacultyQuery, useRetrieveFacultyQuery, useLazyRetrieveFacultyQuery } = facultyApi

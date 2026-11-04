@@ -25,6 +25,7 @@ const pageHeadings: Record<string, PageHeading> = {
 export const InstitutionDashboardTopNav = () => {
   const { pathname } = useLocation()
   const { institutionId } = useParams<{ institutionId: string }>()
+  const isUnitPage = Boolean(matchPath('/unit/*', pathname) || matchPath('/:institutionId/unit/*', pathname))
   const currentUser = useSelector((state: RootState) => state.user)
   const currentUserFirstName = useSelector((state: RootState) => state.user?.firstName)
   const tab = matchPath({ path: '/:institutionId/:facultyId', end: false }, pathname)?.params.facultyId ?? 'dashboard'
@@ -34,7 +35,7 @@ export const InstitutionDashboardTopNav = () => {
 
   return (
     <CrmTopNav
-      title={pageHeading.title}
+      title={isUnitPage ? undefined : pageHeading.title}
       trailingContent={<InstitutionSwitcher institutionId={institutionId || ''} />}
       user={currentUser as CrmType.common.CurrentUser}
     />

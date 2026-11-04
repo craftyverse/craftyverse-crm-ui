@@ -156,8 +156,8 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
       </div>
       <CrmButton
         type={'button'}
-        variant='outlined'
-        buttonColor={'alert'}
+        variant='filled'
+        buttonColor={'primary'}
         buttonSize={'small'}
         isLoading={isLoadingUpdateDocument}
         disabled={isDisabled}

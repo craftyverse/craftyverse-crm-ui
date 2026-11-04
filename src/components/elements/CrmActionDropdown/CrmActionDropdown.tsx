@@ -17,6 +17,7 @@ type CrmActionItem = {
 interface CrmActionDropdownProps {
   items: CrmActionItem[]
   disabled?: boolean
+  bordered?: boolean
   align?: 'start' | 'end'
 }
 
@@ -38,7 +39,7 @@ const CrmActionDropdownItem: React.FC<CrmActionItem> = (props) => {
   )
 }
 
-export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({ disabled, align = 'end', items }) => {
+export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({ disabled, bordered = false, align = 'end', items }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
 
@@ -52,7 +53,7 @@ export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({ disabled, 
 
   return (
     <div className={styles.componentWrapper} data-align={align} ref={wrapperRef}>
-      <div className={styles.iconWrapper} data-open={isDropdownOpen}>
+      <div className={clsx(styles.iconWrapper, { [styles.bordered]: bordered })} data-open={isDropdownOpen}>
         <CrmIcon name='dots-vertical' color='var(--color-greyscale-600)' onClick={handleOpenActionDropdown} />
       </div>
       {isDropdownOpen && (

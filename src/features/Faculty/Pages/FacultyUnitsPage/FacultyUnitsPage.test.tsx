@@ -50,16 +50,33 @@ const searchResults: CrmType.subject.ListSubjectByFacultyReply = {
   pagination: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
 }
 
-const facultySummary: CrmType.faculty.RetrieveFacultySumaryReply = {
-  unitCount: 0,
-  resourceCount: 0,
-  publishedResourceCount: 0,
-  draftResourceCount: 0,
-  processingResourceCount: 0,
-  collectionCount: 0,
-}
-
 describe('FacultyUnitsPage', () => {
+  it('loads details and totals without requesting a faculty summary endpoint', async () => {
+    const responses: Record<string, unknown> = {
+      '/faculty/faculty-1': mockFaculty,
+      '/institution-onboarding/institution-1': { name: 'Institution' },
+      '/subject/faculty-1': searchResults,
+    }
+    const fetchMock = vi.fn(async (input: Request) => {
+      const path = new URL(input.url).pathname
+      return new Response(JSON.stringify(responses[path] ?? {}), {
+        status: path in responses ? 200 : 404,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderPage()
+
+    expect(await screen.findByRole('button', { name: 'Create Unit' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'All units 1' })).toBeInTheDocument()
+    expect(screen.getByText('Total resources')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(fetchMock.mock.calls.map(([request]) => new URL(request.url).pathname).sort()).toEqual(
+      Object.keys(responses).sort(),
+    )
+  })
+
   it.each([200, 500])('preserves the search input during a search returning %s', async (status) => {
     let finishSearch!: (response: Response) => void
     vi.stubGlobal(
@@ -74,7 +91,6 @@ describe('FacultyUnitsPage', () => {
         const responses: Record<string, unknown> = {
           '/faculty/faculty-1': mockFaculty,
           '/institution-onboarding/institution-1': { name: 'Institution' },
-          '/faculty/summary/faculty-1': facultySummary,
           '/subject/faculty-1': subjectList,
         }
         if (!(url.pathname in responses)) throw new Error(`Unexpected request: ${url.pathname}`)
@@ -125,8 +141,6 @@ describe('FacultyUnitsPage', () => {
         const responses: Record<string, unknown> = {
           '/faculty/faculty-1': mockFaculty,
           '/institution-onboarding/institution-1': { name: 'Institution' },
-          '/faculty/summary/faculty-1': facultySummary,
-          '/faculty/summary/faculty-2': facultySummary,
           '/subject/faculty-1': subjectList,
           '/subject/faculty-2': subjectList,
         }

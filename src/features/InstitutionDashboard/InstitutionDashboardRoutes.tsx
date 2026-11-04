@@ -12,7 +12,7 @@ export const InstitutionDashboardRoutes = () => {
       <Route path='/:institutionId' element={<InstitutionDashboardLayout />}>
         <Route index element={<>hiiii</>} />
         <Route path='faculty/*' element={<FacultyRoutes />} />
-        <Route path='units' element={<>hiii</>} />
+        <Route path='units' element={<>Unit search page</>} />
       </Route>
     </Routes>
   )

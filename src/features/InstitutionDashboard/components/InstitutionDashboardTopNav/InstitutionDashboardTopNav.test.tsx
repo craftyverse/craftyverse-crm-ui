@@ -27,4 +27,23 @@ describe('InstitutionDashboardTopNav', () => {
     expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
     expect(screen.getByText('Switcher: institution-1')).toBeInTheDocument()
   })
+
+  it.each([
+    '/institution-1/unit/unit-1/overview',
+    '/institution-1/unit/unit-1/resources',
+    '/unit/unit-1/overview',
+    '/unit/create/faculty-1',
+  ])('omits headings on unit pages at %s', (path) => {
+    renderWithProviders(
+      <Routes>
+        <Route path='/unit/*' element={<InstitutionDashboardTopNav />} />
+        <Route path='/:institutionId/unit/*' element={<InstitutionDashboardTopNav />} />
+      </Routes>,
+      { initialEntries: [path], preloadedState: { user: mockCurrentUser } },
+    )
+
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+    expect(screen.getByText(/Switcher:/)).toBeInTheDocument()
+    expect(screen.getByText('Ada Lovelace')).toBeInTheDocument()
+  })
 })

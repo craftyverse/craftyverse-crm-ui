@@ -21,10 +21,12 @@ const meta = {
       options: ['start', 'end'],
     },
     disabled: { control: 'boolean' },
+    bordered: { control: 'boolean' },
   },
   args: {
     align: 'start',
     disabled: false,
+    bordered: false,
     items: [
       {
         id: 'edit',
@@ -48,6 +50,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const Bordered: Story = {
+  args: {
+    bordered: true,
+  },
+}
 
 export const Disabled: Story = {
   args: {

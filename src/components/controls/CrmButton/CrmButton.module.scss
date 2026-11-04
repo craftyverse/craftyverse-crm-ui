@@ -28,6 +28,12 @@
   z-index: 1;
 }
 
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
 .alignLeft {
   justify-content: flex-start;
   text-align: left;

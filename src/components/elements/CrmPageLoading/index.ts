@@ -1,1 +1,1 @@
-export { CrmPageLoading } from './CrmPageLoading'
+export { CrmPageLoading } from '@/components/elements/CrmPageLoading/CrmPageLoading'
