@@ -3,7 +3,8 @@ import { useParams } from 'react-router'
 
 export const InstitutionDashboardNav: React.FC = () => {
   const { institutionId } = useParams<{ institutionId: string }>()
-  const institutionPath = `/${encodeURIComponent(institutionId ?? '')}`
+  if (!institutionId) return null
+  const institutionPath = `/${encodeURIComponent(institutionId)}`
 
   return (
     <CrmSidebar
@@ -58,6 +59,7 @@ export const InstitutionDashboardNav: React.FC = () => {
                   tabIndex: 3,
                   requiresRole: ['platform-admin'],
                   salesRepOnly: true,
+                  matchPaths: [`${institutionPath}/unit/:unitId/*`],
                 },
               ],
             },

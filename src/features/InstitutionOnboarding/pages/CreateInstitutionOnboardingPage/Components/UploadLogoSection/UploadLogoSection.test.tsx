@@ -44,13 +44,13 @@ describe('UploadLogoSection', () => {
 
   it('disables uploads without a signed-in user', () => {
     renderSection(vi.fn(), false)
-    expect(screen.getByRole('button', { name: 'Browse' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Upload files' })).toBeDisabled()
   })
 
   it('disables uploads without a configured bucket', () => {
     vi.stubEnv('VITE_DOCUMENT_UPLOAD_BUCKET_NAME', '')
     renderSection()
-    expect(screen.getByRole('button', { name: 'Browse' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Upload files' })).toBeDisabled()
   })
 
   it.each([

@@ -1,5 +1,5 @@
+import { formatUpdatedAgo } from '@/utils/formatUpdatedAgo/formatUpdatedAgo'
 import { describe, expect, it, vi } from 'vitest'
-import { formatUpdatedAgo } from './formatUpdatedAgo'
 
 const now = Date.parse('2026-10-27T12:00:00Z')
 const minute = 60_000

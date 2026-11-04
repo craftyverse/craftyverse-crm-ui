@@ -14,10 +14,12 @@ export type IconName =
   | 'building'
   | 'check'
   | 'chevron-down'
+  | 'chevron-left'
   | 'chevron-right'
   | 'chevron-up'
   | 'clock'
   | 'dots-vertical'
+  | 'edit'
   | 'element-plus'
   | 'email-open'
   | 'email-primary'
@@ -42,13 +44,16 @@ export type IconName =
   | 'question-circle-outlined'
   | 'receipt'
   | 'repeat'
+  | 'rocket'
   | 'school'
   | 'search'
   | 'settings'
+  | 'share'
   | 'shield'
   | 'square-rounded-check'
   | 'trash'
   | 'user-primary'
+  | 'users'
   | 'x'
 
 export const IconNames: readonly IconName[] = [
@@ -61,10 +66,12 @@ export const IconNames: readonly IconName[] = [
   'building',
   'check',
   'chevron-down',
+  'chevron-left',
   'chevron-right',
   'chevron-up',
   'clock',
   'dots-vertical',
+  'edit',
   'element-plus',
   'email-open',
   'email-primary',
@@ -89,12 +96,15 @@ export const IconNames: readonly IconName[] = [
   'question-circle-outlined',
   'receipt',
   'repeat',
+  'rocket',
   'school',
   'search',
   'settings',
+  'share',
   'shield',
   'square-rounded-check',
   'trash',
   'user-primary',
+  'users',
   'x',
 ]

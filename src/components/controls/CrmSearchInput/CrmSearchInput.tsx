@@ -1,7 +1,7 @@
+import { CrmTextInput } from '@/components/controls/CrmInput'
 import { CrmIcon } from '@/components/elements'
 import { useDebounceValue } from '@/hooks/useDebounceValue/useDebounceValue'
 import { useEffect } from 'react'
-import { CrmTextInput } from '../CrmInput'
 
 /** Shared text-input props with internally managed search value and adornment. */
 type CrmSearchInputProps = Omit<

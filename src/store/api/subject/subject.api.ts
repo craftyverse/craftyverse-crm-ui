@@ -22,7 +22,16 @@ export const subjectApi = crmApi.injectEndpoints({
         params,
       }),
     }),
+    retrieveSubjectOverview: builder.query<
+      CrmType.subject.RetrieveSubjectOverviewReply,
+      CrmType.subject.RetrieveSubjectOverviewParam
+    >({
+      query: ({ subjectId }) => ({
+        method: 'GET',
+        url: `/subject/${encodeURIComponent(subjectId)}/overview`,
+      }),
+    }),
   }),
 })
 
-export const { useCreateSubjectMutation, useListSubjectsByFacultyQuery } = subjectApi
+export const { useCreateSubjectMutation, useListSubjectsByFacultyQuery, useRetrieveSubjectOverviewQuery } = subjectApi

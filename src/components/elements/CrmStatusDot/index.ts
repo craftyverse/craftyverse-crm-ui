@@ -1,2 +1,2 @@
-export { CrmStatusDot } from './CrmStatusDot'
-export type { CrmStatusDotProps } from './CrmStatusDot'
+export { CrmStatusDot } from '@/components/elements/CrmStatusDot/CrmStatusDot'
+export type { CrmStatusDotProps } from '@/components/elements/CrmStatusDot/CrmStatusDot'

@@ -1,18 +1,24 @@
 import styles from '@/components/elements/CrmProgressBar/CrmProgressBar.module.scss'
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 interface CrmProgressBarProps {
   leftAdornment?: ReactNode
   rightAdornment?: ReactNode
   value: number
   max?: number
+  /** Colour of the filled portion. */
+  fillColor?: string
+  /** Colour of the unfilled track. */
+  trackColor?: string
   className?: string
   wrapperClassName?: string
 }
 export const CrmProgressBar: React.FC<CrmProgressBarProps> = ({
   value,
   max = 100,
+  trackColor,
+  fillColor,
   className,
   wrapperClassName,
   leftAdornment,
@@ -29,11 +35,18 @@ export const CrmProgressBar: React.FC<CrmProgressBarProps> = ({
 
   return (
     <div className={clsx(styles.wrapper, wrapperClassName)}>
-      <div className={styles.adornments}>
-        <div>{leftAdornment}</div>
-        <div>{rightAdornment}</div>
-      </div>
-      <progress className={clsx(styles.progressBar, className)} value={progress} max={safeMaxValue} />
+      {(leftAdornment != null || rightAdornment != null) && (
+        <div className={styles.adornments}>
+          <div>{leftAdornment}</div>
+          <div>{rightAdornment}</div>
+        </div>
+      )}
+      <progress
+        className={clsx(styles.progressBar, className)}
+        value={progress}
+        max={safeMaxValue}
+        style={{ '--progress-track-color': trackColor, '--progress-fill-color': fillColor } as CSSProperties}
+      />
     </div>
   )
 }

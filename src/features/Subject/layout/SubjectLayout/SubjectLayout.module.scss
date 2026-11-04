@@ -1,0 +1,38 @@
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+
+  .pageHeader {
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing-8);
+    align-items: center;
+
+    .pageBackIconWrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-8);
+      border: 1px solid var(--color-greyscale-300);
+      padding: var(--spacing-4);
+      background-color: var(--color-greyscale-0);
+      cursor: pointer;
+
+      .backBtn {
+        transition: color 150ms ease;
+      }
+
+      &:hover .backBtn {
+        color: var(--color-primary-400);
+      }
+    }
+  }
+}
+
+.tabLayout {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-4);
+  align-items: center;
+}

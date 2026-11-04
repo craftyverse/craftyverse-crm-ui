@@ -4,7 +4,7 @@ import type { CrmType } from '@craftyverse/types'
 import type { ReactNode } from 'react'
 
 interface CrmTopBarProps {
-  title: string
+  title?: string
   subtitle?: string
   messageCount?: number
   notificationCount?: number
@@ -16,8 +16,8 @@ export const CrmTopNav: React.FC<CrmTopBarProps> = ({ title, subtitle, user, tra
   return (
     <div className={styles.container}>
       <div className={styles.titleContainer}>
-        <h5>{title}</h5>
-        <span className={styles.subtitle}>{subtitle}</span>
+        {title && <h5>{title}</h5>}
+        {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
       </div>
       <div className={styles.userContainer}>
         {trailingContent}

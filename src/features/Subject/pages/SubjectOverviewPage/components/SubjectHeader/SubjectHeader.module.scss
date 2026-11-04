@@ -1,0 +1,84 @@
+.wrapper {
+  .description {
+    display: block;
+    font-size: var(--font-body-small-size);
+    line-height: var(--font-body-small-line-height);
+    letter-spacing: var(--font-body-small-letter-spacing);
+    font-weight: var(--font-body-small-weight);
+    color: var(--color-greyscale-600);
+    max-width: 70%;
+  }
+
+  border: 1px solid var(--color-greyscale-300);
+  padding: var(--spacing-24);
+  border-radius: var(--radius-16);
+  background-color: var(--color-greyscale-0);
+
+  .headerContentWrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-16);
+
+    .headerContentTitles {
+      display: flex;
+      flex-direction: row;
+      gap: var(--spacing-16);
+      align-items: center;
+
+      .iconWrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        background-color: var(--color-primary-50);
+        border-radius: var(--radius-16);
+      }
+
+      .headerContents {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-8);
+
+        .name {
+          font-size: var(--font-body-default-bold-size);
+          line-height: var(--font-body-default-bold-line-height);
+          letter-spacing: var(--font-body-default-bold-letter-spacing);
+          font-weight: var(--font-body-default-bold-weight);
+        }
+
+        .contents {
+          display: flex;
+          flex-direction: row;
+          gap: var(--spacing-8);
+          align-items: center;
+
+          .code {
+            font-size: var(--font-body-small-semi-bold-size);
+            line-height: var(--font-body-small-semi-bold-line-height);
+            letter-spacing: var(--font-body-small-semi-bold-letter-spacing);
+            font-weight: var(--font-body-small-semi-bold-weight);
+            color: var(--color-primary-400);
+          }
+        }
+      }
+    }
+
+    .actionBtnWrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--spacing-8);
+      flex-shrink: 0;
+      .editBtn {
+        display: flex;
+        flex-direction: row;
+        gap: var(--spacing-4);
+        align-items: center;
+      }
+    }
+  }
+}

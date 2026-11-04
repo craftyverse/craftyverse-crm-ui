@@ -16,6 +16,8 @@ const meta = {
   argTypes: {
     value: { control: 'number' },
     max: { control: 'number' },
+    trackColor: { control: 'color', description: 'Colour of the unfilled track.' },
+    fillColor: { control: 'color', description: 'Colour of the filled portion.' },
     leftAdornment: { control: 'text', description: 'Content above the left side of the progress bar.' },
     rightAdornment: { control: 'text', description: 'Content above the right side of the progress bar.' },
   },

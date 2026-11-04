@@ -1,7 +1,7 @@
+import { CrmPageLoading } from '@/components/elements/CrmPageLoading/CrmPageLoading'
+import styles from '@/components/elements/CrmPageLoading/CrmPageLoading.module.scss'
 import { render, screen } from '@/test'
 import { describe, expect, it } from 'vitest'
-import { CrmPageLoading } from './CrmPageLoading'
-import styles from './CrmPageLoading.module.scss'
 
 describe('CrmPageLoading', () => {
   it('renders an accessible indeterminate loading indicator inside the page container', () => {
