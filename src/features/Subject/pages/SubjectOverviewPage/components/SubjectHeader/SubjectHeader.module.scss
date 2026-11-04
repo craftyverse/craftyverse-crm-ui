@@ -21,7 +21,6 @@
     align-items: center;
     padding-bottom: var(--spacing-16);
 
-
     .headerContentTitles {
       display: flex;
       flex-direction: row;
@@ -67,7 +66,7 @@
         }
       }
     }
-   
+
     .actionBtnWrapper {
       display: flex;
       flex-direction: row;
@@ -81,7 +80,5 @@
         align-items: center;
       }
     }
-    
-
   }
 }

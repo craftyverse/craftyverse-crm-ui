@@ -7,7 +7,10 @@ interface SubjectFacultySwitcherProps {
 }
 
 // TODO: Add faculty switcher later
-export const SubjectFacultySwitcher: React.FC<SubjectFacultySwitcherProps> = ({ currentFacultyName, institutionName }) => {
+export const SubjectFacultySwitcher: React.FC<SubjectFacultySwitcherProps> = ({
+  currentFacultyName,
+  institutionName,
+}) => {
   return (
     <div className={styles.wrapper}>
       <div className={styles.iconWrapper}>

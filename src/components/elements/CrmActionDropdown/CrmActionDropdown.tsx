@@ -39,7 +39,12 @@ const CrmActionDropdownItem: React.FC<CrmActionItem> = (props) => {
   )
 }
 
-export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({ disabled, bordered = false, align = 'end', items }) => {
+export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({
+  disabled,
+  bordered = false,
+  align = 'end',
+  items,
+}) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
 

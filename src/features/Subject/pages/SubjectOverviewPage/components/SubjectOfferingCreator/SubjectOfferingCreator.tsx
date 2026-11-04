@@ -1,5 +1,8 @@
 import { CrmButton, CrmIcon, CrmModal } from '@/components'
-import { SubjectSection, SubjectSectionHeader } from '@/features/Subject/components/SubjectSectionHeader/SubjectSectionHeader'
+import {
+  SubjectSection,
+  SubjectSectionHeader,
+} from '@/features/Subject/components/SubjectSectionHeader/SubjectSectionHeader'
 import styles from '@/features/Subject/pages/SubjectOverviewPage/components/SubjectOfferingCreator/SubjectOfferingCreator.module.scss'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import uploadOfferingIllustration from '@extras/illustrations/upload-offering-illustration.svg'
