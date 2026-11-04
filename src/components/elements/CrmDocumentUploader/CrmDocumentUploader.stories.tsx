@@ -36,7 +36,9 @@ const meta = {
     },
     multiple: { control: 'boolean' },
     disabled: { control: 'boolean' },
+    layout: { control: 'radio', options: ['compact', 'stacked'] },
     label: { control: 'text' },
+    subLabel: { control: 'text' },
     hint: { control: 'text' },
     className: { control: false },
     bucketName: { control: 'text' },
@@ -44,6 +46,7 @@ const meta = {
     folderPath: { control: 'text' },
     onUploaded: { control: false },
     onReject: { control: false },
+    onAddLink: { control: false },
   },
   args: {
     multiple: false,
@@ -60,6 +63,26 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const Stacked: Story = {
+  args: {
+    layout: 'stacked',
+    label: 'Drag & drop your logo',
+    subLabel: 'PNG or SVG · Transparent background preferred · Max 2MB',
+  },
+}
+
+export const DocumentsWithLinks: Story = {
+  args: {
+    subLabel: 'PDF, PPTX and DOCX · Add links separately',
+    accept: {
+      'application/pdf': ['.pdf'],
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation': ['.pptx'],
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
+    },
+    onAddLink: fn(),
+  },
+}
 
 export const PdfOnly: Story = {
   args: {

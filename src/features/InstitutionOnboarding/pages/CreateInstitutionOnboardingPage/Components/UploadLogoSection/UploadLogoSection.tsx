@@ -17,6 +17,7 @@ export const UploadLogoSection: React.FC<{ onUploaded: (url: string) => void }> 
     >
       <div className={styles.contentWrapper}>
         <CrmDocumentUploader
+          icon='photo'
           label='Drag & drop your logo'
           subLabel='PNG or SVG · Transparent background preferred · Max 2MB'
           accept={{ 'image/png': ['.png'], 'image/svg+xml': ['.svg'], 'image/jpg': ['.jpg'] }}
@@ -26,6 +27,7 @@ export const UploadLogoSection: React.FC<{ onUploaded: (url: string) => void }> 
           bucketName={import.meta.env.VITE_DOCUMENT_UPLOAD_BUCKET_NAME ?? ''}
           disabled={!userEmail}
           onUploaded={onUploaded}
+          layout='default'
         />
       </div>
     </FormSection>

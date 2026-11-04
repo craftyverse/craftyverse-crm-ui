@@ -2,6 +2,7 @@ import { CrmButton } from '@/components/controls/CrmButton'
 import styles from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader.module.scss'
 import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder'
 import { CrmIcon } from '@/components/elements/CrmIcon'
+import type { IconName } from '@/IconName'
 import { useUploadDocumentMutation } from '@/store/api/document-uploader/document-uploader.api'
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 import clsx from 'clsx'
@@ -18,11 +19,14 @@ export interface CrmDocumentUploaderProps {
   subLabel?: string
   hint?: string
   className?: string
+  layout?: 'compact' | 'default'
   bucketName: string
   userEmail: string
   folderPath: string
   onUploaded: (url: string) => void
   onReject?: (rejections: FileRejection[]) => void
+  onAddLink?: () => void
+  icon: IconName
 }
 
 type ShownDocument = {
@@ -75,14 +79,18 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
   maxFiles,
   multiple = false,
   disabled,
-  label,
+  label = 'Drop files here or upload',
   subLabel,
+  hint,
+  layout = 'compact',
   className,
   bucketName,
   userEmail,
   folderPath,
   onUploaded,
   onReject,
+  onAddLink,
+  icon,
 }) => {
   const [uploadDocument, { isLoading: isLoadingUpdateDocument }] = useUploadDocumentMutation()
   const [documents, setDocuments] = useState<ShownDocument[]>([])
@@ -139,6 +147,7 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
       {...getRootProps({
         className: clsx(
           styles.container,
+          layout === 'default' && styles.stacked,
           isDragActive && styles.active,
           isDragReject && styles.reject,
           isDisabled && styles.disabled,
@@ -147,23 +156,46 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
       })}
     >
       <input {...getInputProps()} />
-      <div className={styles.uploadWrapper}>
-        <CrmIcon name='photo' size='xxxlarge' color={'var(--color-greyscale-500)'} />
+      <div className={styles.uploadContent}>
+        <div className={styles.uploadWrapper}>
+          <CrmIcon
+            name={icon}
+            size={layout === 'default' ? 'xxxlarge' : 'large'}
+            color={'var(--color-greyscale-500)'}
+          />
+        </div>
+        <div className={styles.labelContainer}>
+          <span className={styles.label}>{label}</span>
+          {subLabel || hint ? <span className={styles.subLabel}>{subLabel || hint}</span> : null}
+        </div>
+        <div className={styles.actions}>
+          <CrmButton
+            type='button'
+            variant='outlined'
+            buttonColor='primary'
+            buttonSize='small'
+            isLoading={isLoadingUpdateDocument}
+            disabled={isDisabled}
+          >
+            Upload files
+          </CrmButton>
+          {onAddLink ? (
+            <CrmButton
+              type='button'
+              variant='tertiary'
+              buttonColor='primary'
+              buttonSize='small'
+              disabled={disabled}
+              onClick={(event) => {
+                event.stopPropagation()
+                onAddLink()
+              }}
+            >
+              Add link
+            </CrmButton>
+          ) : null}
+        </div>
       </div>
-      <div className={styles.labelContainer}>
-        <span className={styles.label}>{label}</span>
-        <span className={styles.subLabel}>{subLabel}</span>
-      </div>
-      <CrmButton
-        type={'button'}
-        variant='filled'
-        buttonColor={'primary'}
-        buttonSize={'small'}
-        isLoading={isLoadingUpdateDocument}
-        disabled={isDisabled}
-      >
-        Browse
-      </CrmButton>
       {errorMessage ? <span className={styles.error}>{errorMessage}</span> : null}
       <DocumentRow documents={documents} />
     </CrmDottedBorder>

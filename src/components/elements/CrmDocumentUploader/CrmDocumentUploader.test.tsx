@@ -12,6 +12,26 @@ afterEach(() => vi.unstubAllGlobals())
 const uploadedUrl = 'https://knowledge-base.s3.example.com/documents/user-id/logos/logo.png'
 
 describe('CrmDocumentUploader', () => {
+  it('calls the optional link action without opening file selection', () => {
+    const onAddLink = vi.fn()
+    const { container } = renderWithProviders(
+      <CrmDocumentUploader
+        bucketName='institution-assets'
+        userEmail='ada@example.com'
+        folderPath='documents'
+        onUploaded={vi.fn()}
+        onAddLink={onAddLink}
+      />,
+    )
+    const input = container.querySelector('input[type="file"]')!
+    const click = vi.spyOn(input, 'click')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add link' }))
+
+    expect(onAddLink).toHaveBeenCalledOnce()
+    expect(click).not.toHaveBeenCalled()
+  })
+
   it('uploads a dropped file and returns its URL', async () => {
     const onUploaded = vi.fn()
     const fetchMock = vi.fn(

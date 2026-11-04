@@ -39,7 +39,7 @@ describe('InstitutionDashboardRoutes', () => {
       { initialEntries: ['/institution-1/units'], preloadedState: { user: mockCurrentUser } },
     )
 
-    expect(screen.getByText('hiii')).toBeInTheDocument()
+    expect(screen.getByText('Unit search page')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Units' })).toBeInTheDocument()
   })
 
