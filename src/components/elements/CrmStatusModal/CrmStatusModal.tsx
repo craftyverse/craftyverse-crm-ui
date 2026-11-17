@@ -1,7 +1,8 @@
-import { CrmButton, CrmIcon } from '@/components'
+import { CrmButton } from '@/components'
 import { CrmModal } from '@/components/elements/CrmModal'
 import styles from '@/components/elements/CrmStatusModal/CrmStatusModal.module.scss'
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
@@ -54,7 +55,7 @@ export const CrmStatusModal: React.FC<CrmStatusModalProps> = (props) => {
           [styles.successWrapper]: props.variant === 'success',
         })}
       >
-        <CrmIcon name={props.icon} color={selectIconColor(props.variant)} className={styles.statusIcon} />
+        <DynamicIcon size={20} name={props.icon} color={selectIconColor(props.variant)} className={styles.statusIcon} />
       </div>
       <div className={styles.titleInfoContainer}>
         <span className={styles.title}>{props.title}</span>

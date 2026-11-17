@@ -9,7 +9,7 @@ export const UploadLogoSection: React.FC<{ onUploaded: (url: string) => void }> 
 
   return (
     <FormSection
-      icon='photo'
+      icon='image'
       title='Media'
       badge={<CrmPill title='Optional' type='neutral' />}
       defaultExpanded
@@ -17,7 +17,7 @@ export const UploadLogoSection: React.FC<{ onUploaded: (url: string) => void }> 
     >
       <div className={styles.contentWrapper}>
         <CrmDocumentUploader
-          icon='photo'
+          icon='image'
           label='Drag & drop your logo'
           subLabel='PNG or SVG · Transparent background preferred · Max 2MB'
           accept={{ 'image/png': ['.png'], 'image/svg+xml': ['.svg'], 'image/jpg': ['.jpg'] }}

@@ -1,6 +1,7 @@
-import { CrmIcon } from '@/components/elements'
 import styles from '@/features/Auth/components/OnboardingPaperHeading/OnboardingPaperHeading.module.scss'
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
+import { ArrowLeft } from 'lucide-react'
 
 interface OnboardingPaperHeadingProps {
   description: string
@@ -17,7 +18,7 @@ interface TopCtaProps {
 export const TopCta: React.FC<TopCtaProps> = ({ onClick }) => {
   return (
     <div className={styles.topCtaContainer} onClick={onClick}>
-      <CrmIcon name='arrow-left' size={'medium'} color='#a0aec0' />
+      <ArrowLeft size={20} color='#a0aec0' />
       <span>Back</span>
     </div>
   )
@@ -34,7 +35,7 @@ export const OnboardingPaperHeading: React.FC<OnboardingPaperHeadingProps> = ({
     <div className={styles.container}>
       {onBackClick && <TopCta onClick={onBackClick} />}
       <div className={styles.iconWrapper}>
-        <CrmIcon name={icon} size='xlarge' color='var(--color-primary-400)' />
+        <DynamicIcon name={icon} size={28} color='var(--color-primary-400)' />
       </div>
       <div className={styles.contents}>
         <h4>{title}</h4>

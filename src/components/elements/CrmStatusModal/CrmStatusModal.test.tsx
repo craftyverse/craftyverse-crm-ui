@@ -1,10 +1,8 @@
 import buttonStyles from '@/components/controls/CrmButton/CrmButton.module.scss'
 import { CrmStatusModal } from '@/components/elements/CrmStatusModal/CrmStatusModal'
 import styles from '@/components/elements/CrmStatusModal/CrmStatusModal.module.scss'
-import { IconContext } from '@/providers/Icon/IconContext'
 import { CrmModalManagerContext } from '@/providers/Modal/CrmModalManagerContext'
-import { fireEvent, renderWithProviders, screen } from '@/test'
-import { testIcons } from '@/test/icons'
+import { fireEvent, renderWithProviders, screen, waitFor } from '@/test'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -16,7 +14,7 @@ const renderModal = (overrides: Partial<StatusModalProps> = {}) => {
   const secondaryClick = vi.fn()
   const props: StatusModalProps = {
     variant: 'warning',
-    icon: 'alert-circle',
+    icon: 'circle-alert',
     title: 'Discard changes?',
     description: 'Your unsaved changes will be lost.',
     primaryCta: { label: 'Discard', onClick: primaryClick },
@@ -28,18 +26,7 @@ const renderModal = (overrides: Partial<StatusModalProps> = {}) => {
 
   const result = renderWithProviders(
     <CrmModalManagerContext value={{ activeModal: null, setActiveModal: vi.fn(), closeModal }}>
-      <IconContext
-        value={{
-          isLoaded: true,
-          icons: {
-            ...testIcons,
-            'alert-circle':
-              '<symbol id="alert-circle" viewBox="0 0 24 24"><path data-icon="alert-circle" d="M12 8v4" /></symbol>',
-          },
-        }}
-      >
-        <CrmStatusModal {...props} />
-      </IconContext>
+      <CrmStatusModal {...props} />
     </CrmModalManagerContext>,
   )
 
@@ -47,24 +34,25 @@ const renderModal = (overrides: Partial<StatusModalProps> = {}) => {
 }
 
 describe('CrmStatusModal', () => {
-  it('renders the supplied title, description, icon, and dialog width', () => {
+  it('renders the supplied title, description, icon, and dialog width', async () => {
     const { container } = renderModal()
 
     expect(screen.getByText('Discard changes?')).toBeInTheDocument()
     expect(screen.getByText('Your unsaved changes will be lost.')).toBeInTheDocument()
     expect(screen.getByRole('dialog')).toHaveStyle({ width: '480px' })
-    expect(container.querySelector(`.${styles.statusIcon} [data-icon="alert-circle"]`)).toBeInTheDocument()
+    await waitFor(() => expect(container.querySelector(`.${styles.statusIcon}`)).toBeInTheDocument())
   })
 
   it.each([
     ['success', 'success', styles.successWrapper, buttonStyles.success],
     ['warning', 'warning', styles.warningWrapper, buttonStyles.warning],
     ['alert', 'danger', styles.alertWrapper, buttonStyles.alert],
-  ] as const)('uses the %s variant for the icon and primary button', (variant, palette, wrapperClass, buttonClass) => {
+  ] as const)('uses the %s variant for the icon and primary button', async (variant, palette, wrapperClass, buttonClass) => {
     const { container } = renderModal({ variant })
+    await waitFor(() => expect(container.querySelector(`.${styles.statusIcon}`)).toBeInTheDocument())
     const icon = container.querySelector(`.${styles.statusIcon}`)
 
-    expect(icon).toHaveAttribute('color', `var(--color-${palette}-600)`)
+    expect(icon).toHaveAttribute('stroke', `var(--color-${palette}-600)`)
     expect(icon?.parentElement).toHaveClass(wrapperClass)
     expect(screen.getByRole('button', { name: 'Discard' })).toHaveClass(buttonStyles.filled, buttonClass)
   })

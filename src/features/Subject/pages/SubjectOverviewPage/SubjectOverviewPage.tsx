@@ -1,5 +1,6 @@
-import { CrmButton, CrmIcon } from '@/components'
+import { CrmButton } from '@/components'
 import type { SubjectLayoutContext } from '@/features/Subject/layout/SubjectLayout/SubjectLayout'
+import { Plus, Share2, Users } from 'lucide-react'
 import { useOutletContext } from 'react-router'
 import styles from './SubjectOverviewPage.module.scss'
 import { SubjectOfferingCreator } from './components/SubjectOfferingCreator/SubjectOfferingCreator'
@@ -35,7 +36,7 @@ export const SubjectOverviewPage = () => {
             console.log('TBI')
           }}
         >
-          <CrmIcon name={'plus'} size={'medium'} color={'var(--color-greyscale-400)'} />
+          <Plus size={20} color={'var(--color-greyscale-400)'} />
           Add offering
         </CrmButton>
       ),
@@ -56,7 +57,7 @@ export const SubjectOverviewPage = () => {
             console.log('TBI')
           }}
         >
-          <CrmIcon name={'share'} size={'medium'} color={'var(--color-greyscale-0)'} />
+          <Share2 size={20} color={'var(--color-greyscale-0)'} />
           Upload outline
         </CrmButton>
       ),
@@ -78,7 +79,7 @@ export const SubjectOverviewPage = () => {
             console.log('TBI')
           }}
         >
-          <CrmIcon name={'users'} size={'medium'} color={'var(--color-greyscale-900)'} />
+          <Users size={20} color={'var(--color-greyscale-900)'} />
           Invite people
         </CrmButton>
       ),

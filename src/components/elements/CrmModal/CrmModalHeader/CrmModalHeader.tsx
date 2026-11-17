@@ -1,5 +1,5 @@
-import { CrmIcon } from '@/components/elements/CrmIcon'
 import styles from '@/components/elements/CrmModal/CrmModalHeader/CrmModalHeader.module.scss'
+import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 export interface CrmModalHeaderProps {
@@ -23,7 +23,7 @@ export const CrmModalHeader: React.FC<CrmModalHeaderProps> = ({ showCloseButton,
 
         {showCloseButton && (
           <button type='button' aria-label='Close modal' onClick={onClose} className={styles.closeButton}>
-            <CrmIcon name='x' color='var(--color-greyscale-500)' />
+            <X size={20} color='var(--color-greyscale-500)' />
           </button>
         )}
       </div>

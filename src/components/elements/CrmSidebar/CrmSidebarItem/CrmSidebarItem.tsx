@@ -1,7 +1,7 @@
-import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { CrmSidebarItemConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarItem/CrmSidebarItem.module.scss'
 import { matchSidebarItemPath } from '@/components/elements/CrmSidebar/matchSidebarItemPath'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { motion, type Transition, type Variants } from 'framer-motion'
 import { Link, useLocation } from 'react-router'
 
@@ -48,7 +48,7 @@ export const CrmSidebarItem: React.FC<CrmSidebarItemProps> = ({ item }) => {
         variants={itemVariants}
         whileHover='hover'
       >
-        <CrmIcon color='currentColor' name={item.icon} />
+        {item.icon && <DynamicIcon size={20} color='currentColor' name={item.icon} />}
         <span>{item.label}</span>
       </motion.div>
     </Link>

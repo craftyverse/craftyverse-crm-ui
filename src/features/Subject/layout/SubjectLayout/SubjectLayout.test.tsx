@@ -121,7 +121,7 @@ describe('SubjectLayout', () => {
 
   it('navigates back to the previous page', async () => {
     const { container } = renderLayout()
-    fireEvent.click(container.querySelector(`.${styles.pageBackIconWrapper} > div`)!)
+    fireEvent.click(container.querySelector(`.${styles.pageBackIconWrapper} > svg`)!)
     expect(await screen.findByText('Previous page')).toBeInTheDocument()
   })
 })

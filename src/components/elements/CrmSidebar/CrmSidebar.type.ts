@@ -1,5 +1,5 @@
 import type { CrmDeepKey } from '@/components/utils/CrmDeepKey'
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
 import { CommonTypes } from '@craftyverse/types'
 
 interface SidebarAccess {

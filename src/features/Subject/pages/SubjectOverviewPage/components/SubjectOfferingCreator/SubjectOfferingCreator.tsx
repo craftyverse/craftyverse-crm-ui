@@ -1,4 +1,4 @@
-import { CrmButton, CrmIcon, CrmModal } from '@/components'
+import { CrmButton, CrmModal } from '@/components'
 import {
   SubjectSection,
   SubjectSectionHeader,
@@ -7,6 +7,7 @@ import styles from '@/features/Subject/pages/SubjectOverviewPage/components/Subj
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import uploadOfferingIllustration from '@extras/illustrations/upload-offering-illustration.svg'
 import clsx from 'clsx'
+import { Plus } from 'lucide-react'
 
 export const SubjectOfferingCreator = () => {
   const { setActiveModal, closeModal } = useCrmModalManager()
@@ -38,7 +39,7 @@ export const SubjectOfferingCreator = () => {
             buttonSize={'medium'}
             onClick={handleOpenOfferingModal}
           >
-            <CrmIcon name='plus' size='medium' color='var(--color-greyscale-0)' />
+            <Plus size={20} color='var(--color-greyscale-0)' />
             <span>Create Offering</span>
           </CrmButton>
         </div>

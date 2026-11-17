@@ -1,6 +1,6 @@
 import styles from '@/components/elements/CrmErrorMessage/CrmErrorMessage.module.scss'
-import { CrmIcon } from '@/components/elements/CrmIcon'
 import { motion, useReducedMotion, type MotionProps } from 'framer-motion'
+import { CircleAlert } from 'lucide-react'
 import { type ReactNode } from 'react'
 
 interface CrmErrorMessageProps {
@@ -43,7 +43,7 @@ export const CrmErrorMessage: React.FC<CrmErrorMessageProps> = ({ children, id }
       {...errorMessageAnimation(Boolean(shouldReduceMotion))}
     >
       <div className={styles.errorMsgContainer}>
-        <CrmIcon name='alert-circle' color='var(--color-danger-700)' size='medium' />
+        <CircleAlert color='var(--color-danger-700)' size={20} />
         <span>{children}</span>
       </div>
     </motion.div>

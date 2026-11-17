@@ -32,7 +32,10 @@ export const SubjectSharedResourcesUploader = () => {
           userEmail={userEmail}
           folderPath={`subjects/${subjectId}/shared-resources`}
           disabled={!subjectId}
-          onUploaded={() => {}}
+          onUploaded={(url) => {
+            console.log('url', url)
+          }}
+          showDocumentRow={false}
         />
       </div>
     </SubjectSection>

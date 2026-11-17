@@ -1,8 +1,9 @@
-import { CrmActionDropdown, CrmBadge, CrmIcon } from '@/components'
+import { CrmActionDropdown, CrmBadge } from '@/components'
 import { CrmAvatar } from '@/components/elements/CrmAvatar/CrmAvatar'
 import { CrmProgressBar } from '@/components/elements/CrmProgressBar/CrmProgressBar'
 import styles from '@/features/Subject/components/SubjectSummaryCard/SubjectSummaryCard.module.scss'
 import { formatUpdatedAgo } from '@/utils/formatUpdatedAgo/formatUpdatedAgo'
+import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 interface SubjectSummaryCardProps {
@@ -105,7 +106,7 @@ export const SubjectSummaryCard: React.FC<SubjectSummaryCardProps> = (props) => 
         <span className={styles.updatedAgo}>{formatUpdatedAgo(props.updatedAt)}</span>
         <div className={styles.subjectViewCta} onClick={() => navigate(overviewPath)}>
           <span>View Unit</span>
-          <CrmIcon name='arrow-right' size='small' />
+          <ArrowRight size={16} />
         </div>
       </section>
     </div>

@@ -1,8 +1,9 @@
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
 import styles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
-import { CrmIcon } from '@/components/elements/CrmIcon'
 import { useClickOutside } from '@/hooks/useClickOutside/useClickOutside'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import clsx from 'clsx'
+import { EllipsisVertical } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 type CrmActionItem = {
@@ -30,7 +31,7 @@ const CrmActionDropdownItem: React.FC<CrmActionItem> = (props) => {
     >
       <span>{props.label}</span>
       {props.icon && (
-        <CrmIcon
+        <DynamicIcon size={20}
           name={props.icon}
           color={props.variant === 'default' ? 'var(--color-greyscale-900)' : 'var(--color-danger-600)'}
         />
@@ -59,7 +60,7 @@ export const CrmActionDropdown: React.FC<CrmActionDropdownProps> = ({
   return (
     <div className={styles.componentWrapper} data-align={align} ref={wrapperRef}>
       <div className={clsx(styles.iconWrapper, { [styles.bordered]: bordered })} data-open={isDropdownOpen}>
-        <CrmIcon name='dots-vertical' color='var(--color-greyscale-600)' onClick={handleOpenActionDropdown} />
+        <EllipsisVertical size={20} color='var(--color-greyscale-600)' onClick={handleOpenActionDropdown} />
       </div>
       {isDropdownOpen && (
         <div className={styles.dropdownWrapper}>

@@ -1,17 +1,11 @@
 import { CrmBreadcrumb } from '@/components/elements/CrmBreadcrumb'
 import styles from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb.module.scss'
-import { TestIconProvider } from '@/test/icons'
 import { render, screen, within } from '@testing-library/react'
 import type { ComponentProps, ReactElement } from 'react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 
-const renderBreadcrumb = (ui: ReactElement) =>
-  render(
-    <MemoryRouter>
-      <TestIconProvider>{ui}</TestIconProvider>
-    </MemoryRouter>,
-  )
+const renderBreadcrumb = (ui: ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>)
 
 describe('CrmBreadcrumb', () => {
   it('renders nothing when the items array is empty', () => {

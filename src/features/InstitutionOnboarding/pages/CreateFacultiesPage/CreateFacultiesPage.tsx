@@ -1,5 +1,4 @@
 import { CrmButton } from '@/components/controls'
-import { CrmIcon } from '@/components/elements'
 import { CreateFacultySection } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultySection/CreateFacultySection'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/CreateFacultiesPage.module.scss'
 import type { RootState } from '@/store'
@@ -8,6 +7,7 @@ import {
   useUpdateInstitutionMutation,
 } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query/react'
+import { ArrowRight } from 'lucide-react'
 import { useSelector } from 'react-redux'
 import { Navigate, useNavigate, useParams } from 'react-router'
 
@@ -58,7 +58,7 @@ export const CreateFacultiesPage: React.FC = () => {
         onClick={handleClick}
         isLoading={isLoading}
       >
-        Create Institution <CrmIcon name='arrow-right' color='var(--color-greyscale-0)' />
+        Create Institution <ArrowRight size={20} color='var(--color-greyscale-0)' />
       </CrmButton>
     </div>
   )

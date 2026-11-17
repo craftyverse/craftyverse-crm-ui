@@ -1,6 +1,6 @@
 import { CrmButton } from '@/components/controls'
-import { CrmIcon } from '@/components/elements'
 import styles from '@/features/Auth/components/AuthSubmitButton/AuthSubmitButton.module.scss'
+import { ArrowRight } from 'lucide-react'
 import { type ReactNode } from 'react'
 
 interface AuthSubmitButtonProps {
@@ -20,7 +20,7 @@ export const AuthSubmitButton: React.FC<AuthSubmitButtonProps> = ({ children = '
       fullWidth
     >
       <span>{children}</span>
-      <CrmIcon name='arrow-right' size='medium' color='var(--color-greyscale-0)' />
+      <ArrowRight size={20} color='var(--color-greyscale-0)' />
     </CrmButton>
   )
 }

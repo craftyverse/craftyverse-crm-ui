@@ -44,7 +44,7 @@ const dashboardGroup = {
 const tasksItem = {
   id: 'tasks',
   label: 'Tasks',
-  icon: 'square-rounded-check',
+  icon: 'square-check',
   requiresRole: [],
   salesRepOnly: false,
   tabIndex: 3,
@@ -55,7 +55,7 @@ const tasksItem = {
 const customersGroup = {
   id: 'customers',
   label: 'Customers',
-  icon: 'user-primary',
+  icon: 'user',
   requiresRole: [],
   salesRepOnly: false,
   tabIndex: 4,
@@ -64,7 +64,7 @@ const customersGroup = {
     {
       id: 'all-customers',
       label: 'All customers',
-      icon: 'user-primary',
+      icon: 'user',
       requiresRole: [],
       salesRepOnly: false,
       tabIndex: 5,

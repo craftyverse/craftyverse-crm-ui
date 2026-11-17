@@ -1,5 +1,5 @@
-import { CrmIcon } from '@/components'
 import styles from '@/features/Subject/pages/SubjectCreatePage/components/SubjectFacultySwitcher/SubjectFacultySwitcher.module.scss'
+import { Book } from 'lucide-react'
 
 interface SubjectFacultySwitcherProps {
   currentFacultyName?: string
@@ -14,7 +14,7 @@ export const SubjectFacultySwitcher: React.FC<SubjectFacultySwitcherProps> = ({
   return (
     <div className={styles.wrapper}>
       <div className={styles.iconWrapper}>
-        <CrmIcon name='book' size='medium' color='var(--color-primary-400)' />
+        <Book size={20} color='var(--color-primary-400)' />
       </div>
       <div className={styles.heading}>
         <span className={styles.institutionName}>{institutionName?.toUpperCase()}</span>

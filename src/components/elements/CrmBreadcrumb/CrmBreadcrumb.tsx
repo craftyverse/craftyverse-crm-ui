@@ -1,6 +1,6 @@
 import styles from '@/components/elements/CrmBreadcrumb/CrmBreadcrumb.module.scss'
-import { CrmIcon } from '@/components/elements/CrmIcon'
 import clsx from 'clsx'
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 
 interface CrmBreadcrumbItem {
@@ -37,7 +37,7 @@ export const CrmBreadcrumb: React.FC<CrmBreadcrumbProps> = ({ items }) => {
               </span>
             )}
 
-            {!isLast && <CrmIcon name='chevron-right' size={14} />}
+            {!isLast && <ChevronRight size={14} />}
           </li>
         )
       })}

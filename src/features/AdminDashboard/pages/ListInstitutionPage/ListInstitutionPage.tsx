@@ -1,8 +1,9 @@
 import { CrmButton } from '@/components/controls'
-import { CrmCard, CrmIcon, CrmPageLoading } from '@/components/elements'
+import { CrmCard, CrmPageLoading } from '@/components/elements'
 import styles from '@/features/AdminDashboard/pages/ListInstitutionPage/ListInstitutionPage.module.scss'
 import { useListInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
+import { Landmark, Plus } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 const institutionStatusMapper = (status: string | undefined) => {
@@ -20,7 +21,7 @@ const AddInstitutionCard: React.FC<{ onClick: () => void }> = ({ onClick }) => {
   return (
     <div className={styles.addInstitutionCardContainer} onClick={onClick}>
       <div className={styles.addInstitutionCardIconWrapper}>
-        <CrmIcon name={'plus'} size={'xxxlarge'} color={'var(--color-primary-400)'} />
+        <Plus size={36} color={'var(--color-primary-400)'} />
       </div>
       <div className={styles.addInstitutionCardContents}>
         <p>Add Institution</p>
@@ -52,7 +53,7 @@ export const ListInstitutionPage = () => {
       <div className={styles.headingContainer}>
         <div className={styles.headingContent}>
           <div className={styles.headingIcon}>
-            <CrmIcon name='landmark' color='var(--color-primary-400)' />
+            <Landmark size={20} color='var(--color-primary-400)' />
           </div>
           <div>
             <p className={styles.headerTitle}>Our partner Network</p>
@@ -69,7 +70,7 @@ export const ListInstitutionPage = () => {
           onClick={handleCreateInstitution}
           className={styles.addInstitutionBtn}
         >
-          <CrmIcon name={'plus'} size={'medium'} color='var(--color-greyscale-0)' />
+          <Plus size={20} color='var(--color-greyscale-0)' />
           Add Institution
         </CrmButton>
       </div>

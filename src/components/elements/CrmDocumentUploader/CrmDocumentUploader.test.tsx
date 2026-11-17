@@ -76,4 +76,36 @@ describe('CrmDocumentUploader', () => {
     expect(body.indexOf('name="folderPath"')).toBeLessThan(body.indexOf('name="file"'))
     expect(body.indexOf('name="userEmail"')).toBeLessThan(body.indexOf('name="file"'))
   })
+
+  it('can hide the document row while still uploading', async () => {
+    const onUploaded = vi.fn()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ url: uploadedUrl }), {
+            status: 201,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+      ),
+    )
+    const { container } = renderWithProviders(
+      <CrmDocumentUploader
+        bucketName='institution-assets'
+        userEmail='ada@example.com'
+        folderPath='logos'
+        onUploaded={onUploaded}
+        icon='image'
+        showDocumentRow={false}
+      />,
+    )
+
+    fireEvent.change(container.querySelector('input[type="file"]')!, {
+      target: { files: [new File(['logo'], 'logo.png', { type: 'image/png' })] },
+    })
+
+    await waitFor(() => expect(onUploaded).toHaveBeenCalledExactlyOnceWith(uploadedUrl))
+    expect(screen.queryByText('logo.png')).not.toBeInTheDocument()
+    expect(screen.queryByText(uploadedUrl)).not.toBeInTheDocument()
+  })
 })

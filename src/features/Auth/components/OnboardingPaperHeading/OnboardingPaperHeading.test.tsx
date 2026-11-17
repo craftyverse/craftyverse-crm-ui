@@ -7,7 +7,7 @@ describe('OnboardingPaperHeading', () => {
     renderWithProviders(
       <OnboardingPaperHeading
         description='Please enter your details to sign in to your account.'
-        icon='email-primary'
+        icon='mail'
         subDescription='Use your work email'
         title='Welcome back'
       />,
@@ -24,7 +24,7 @@ describe('OnboardingPaperHeading', () => {
     renderWithProviders(
       <OnboardingPaperHeading
         description='Enter your details'
-        icon='email-primary'
+        icon='mail'
         onBackClick={onBackClick}
         title='Welcome back'
       />,

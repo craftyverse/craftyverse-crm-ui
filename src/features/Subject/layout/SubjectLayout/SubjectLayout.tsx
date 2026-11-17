@@ -1,10 +1,11 @@
-import { CrmBreadcrumb, CrmIcon, CrmPageLoading } from '@/components'
+import { CrmBreadcrumb, CrmPageLoading } from '@/components'
 import { SubjectTabs } from '@/features/Subject/components/SubjectTabs/SubjectTabs'
 import { SubjectHeader } from '@/features/Subject/pages/SubjectOverviewPage/components/SubjectHeader/SubjectHeader'
 import { useRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { useRetrieveSubjectOverviewQuery } from '@/store/api/subject/subject.api'
 import { skipToken } from '@reduxjs/toolkit/query'
+import { ChevronLeft, FolderOpen, LayoutGrid } from 'lucide-react'
 import { matchPath, Outlet, useLocation, useNavigate, useParams, useResolvedPath, useSearchParams } from 'react-router'
 import styles from './SubjectLayout.module.scss'
 
@@ -32,7 +33,7 @@ export const SubjectLayout = () => {
       id: 'overview',
       label: (
         <div className={styles.tabLayout}>
-          <CrmIcon name={'layout-grid'} color='currentColor' />
+          <LayoutGrid size={20} color='currentColor' />
           Overview
         </div>
       ),
@@ -41,7 +42,7 @@ export const SubjectLayout = () => {
       id: 'shared-resources',
       label: (
         <div className={styles.tabLayout}>
-          <CrmIcon name={'folder-open'} color='currentColor' />
+          <FolderOpen size={20} color='currentColor' />
           Shared Resources
         </div>
       ),
@@ -53,9 +54,8 @@ export const SubjectLayout = () => {
     <div className={styles.pageWrapper}>
       <div className={styles.pageHeader}>
         <div className={styles.pageBackIconWrapper}>
-          <CrmIcon
-            name='chevron-left'
-            size='large'
+          <ChevronLeft
+            size={24}
             color='currentColor'
             className={styles.backBtn}
             onClick={() => {

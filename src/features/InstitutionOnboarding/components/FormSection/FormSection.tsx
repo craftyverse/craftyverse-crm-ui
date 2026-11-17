@@ -1,8 +1,9 @@
-import { CrmIcon } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/components/FormSection/FormSection.module.scss'
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
+import { ChevronDown } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
 interface FormSectionProps {
@@ -66,7 +67,7 @@ export const FormSection: React.FC<FormSectionProps> = ({
       >
         <div className={styles.heading}>
           <div className={styles.icon}>
-            <CrmIcon color='var(--color-primary-400)' name={icon} size='medium' />
+            <DynamicIcon color='var(--color-primary-400)' name={icon} size={20} />
           </div>
           <div className={styles.headingText}>
             <div className={styles.title}>
@@ -78,7 +79,7 @@ export const FormSection: React.FC<FormSectionProps> = ({
         </div>
         {collapsible && (
           <span className={clsx(styles.toggleIcon, { [styles.toggleIconExpanded]: expanded })} aria-hidden='true'>
-            <CrmIcon name='chevron-down' color='var(--color-greyscale-500)' />
+            <ChevronDown size={20} color='var(--color-greyscale-500)' />
           </span>
         )}
       </div>

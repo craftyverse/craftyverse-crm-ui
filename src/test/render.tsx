@@ -1,6 +1,5 @@
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { createAppStore, type AppPreloadedState, type AppStore } from '@/store'
-import { TestIconProvider } from '@/test/icons'
 import { render, type RenderOptions } from '@testing-library/react'
 import type { PropsWithChildren, ReactElement, ReactNode } from 'react'
 import { Provider } from 'react-redux'
@@ -31,11 +30,7 @@ export const renderWithProviders = (
       modalContent
     )
 
-    return (
-      <Provider store={store}>
-        <TestIconProvider>{content}</TestIconProvider>
-      </Provider>
-    )
+    return <Provider store={store}>{content}</Provider>
   }
 
   return {

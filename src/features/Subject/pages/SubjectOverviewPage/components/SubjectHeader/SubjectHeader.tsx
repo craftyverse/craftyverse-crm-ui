@@ -1,5 +1,6 @@
-import { CrmActionDropdown, CrmButton, CrmIcon, CrmStatusBadge } from '@/components'
+import { CrmActionDropdown, CrmButton, CrmStatusBadge } from '@/components'
 import styles from '@/features/Subject/pages/SubjectOverviewPage/components/SubjectHeader/SubjectHeader.module.scss'
+import { Layers, Pencil } from 'lucide-react'
 
 interface SubjectHeaderProps {
   name: string
@@ -14,7 +15,7 @@ export const SubjectHeader: React.FC<SubjectHeaderProps> = (props) => {
       <div className={styles.headerContentWrapper}>
         <div className={styles.headerContentTitles}>
           <div className={styles.iconWrapper}>
-            <CrmIcon name='layers' size='large' color={'var(--color-primary-400)'} />
+            <Layers size={24} color={'var(--color-primary-400)'} />
           </div>
           <div className={styles.headerContents}>
             <div className={styles.contents}>
@@ -32,7 +33,7 @@ export const SubjectHeader: React.FC<SubjectHeaderProps> = (props) => {
             variant='filled'
             className={styles.editBtn}
           >
-            <CrmIcon name='pencil' size='large' color={'var(--color-greyscale-0)'} />
+            <Pencil size={24} color={'var(--color-greyscale-0)'} />
             Edit Unit
           </CrmButton>
           <CrmActionDropdown items={[]} bordered />

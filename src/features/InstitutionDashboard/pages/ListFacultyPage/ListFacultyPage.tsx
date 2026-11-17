@@ -1,17 +1,18 @@
 import { CrmButton } from '@/components/controls'
-import { CrmIcon, CrmPageLoading } from '@/components/elements'
+import { CrmPageLoading } from '@/components/elements'
 import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/ListFacltyPage.module.scss'
 import {
   CreateFacultyModal,
   type CreateFacultyFormValues,
 } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal'
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import type { RootState } from '@/store'
 import { useListFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useCreateFacultyMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query'
+import { Layers, Plus } from 'lucide-react'
 import { useSelector } from 'react-redux'
 import { useParams } from 'react-router'
 
@@ -44,7 +45,7 @@ export const ListFacultyPage = () => {
       <div className={styles.headingContainer}>
         <div className={styles.headingContent}>
           <div className={styles.headingIcon}>
-            <CrmIcon name='layers' color='var(--color-primary-400)' />
+            <Layers size={20} color='var(--color-primary-400)' />
           </div>
           <div>
             <p className={styles.headerTitle}>Our Faculties</p>
@@ -60,7 +61,7 @@ export const ListFacultyPage = () => {
           onClick={handleCreateFaculty}
           disabled={!institutionId || !currentUserId}
         >
-          <CrmIcon name='plus' size='medium' color='var(--color-greyscale-0)' />
+          <Plus size={20} color='var(--color-greyscale-0)' />
           Add Faculty
         </CrmButton>
       </div>

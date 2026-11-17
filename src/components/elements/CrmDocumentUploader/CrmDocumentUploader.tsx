@@ -1,11 +1,12 @@
 import { CrmButton } from '@/components/controls/CrmButton'
 import styles from '@/components/elements/CrmDocumentUploader/CrmDocumentUploader.module.scss'
 import { CrmDottedBorder } from '@/components/elements/CrmDottedBorder'
-import { CrmIcon } from '@/components/elements/CrmIcon'
-import type { IconName } from '@/IconName'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { useUploadDocumentMutation } from '@/store/api/document-uploader/document-uploader.api'
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 import clsx from 'clsx'
+import { Image } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useDropzone, type Accept, type FileRejection } from 'react-dropzone'
 
@@ -20,6 +21,7 @@ export interface CrmDocumentUploaderProps {
   hint?: string
   className?: string
   layout?: 'compact' | 'default'
+  showDocumentRow?: boolean
   bucketName: string
   userEmail: string
   folderPath: string
@@ -31,7 +33,10 @@ export interface CrmDocumentUploaderProps {
 
 type ShownDocument = {
   name: string
+  type: string
+  size: string
   url?: string
+  status: string
   isImage: boolean
 }
 
@@ -59,7 +64,7 @@ const DocumentRow: React.FC<{ documents: readonly ShownDocument[] }> = ({ docume
               {document.isImage && document.url ? (
                 <img className={styles.preview} src={document.url} alt={document.name} />
               ) : (
-                <CrmIcon name='photo' size='large' color={'var(--color-greyscale-500)'} />
+                <Image size={24} color={'var(--color-greyscale-500)'} />
               )}
             </div>
             <div className={styles.fileInfoContent}>
@@ -83,6 +88,7 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
   subLabel,
   hint,
   layout = 'compact',
+  showDocumentRow = true,
   className,
   bucketName,
   userEmail,
@@ -101,7 +107,13 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
     async (files: File[]) => {
       const pending = files.map((file) => ({
         file,
-        document: { name: file.name, isImage: file.type.startsWith('image/') },
+        document: {
+          name: file.name,
+          type: file.type,
+          size: String(file.size),
+          status: 'uploading',
+          isImage: file.type.startsWith('image/'),
+        },
       }))
 
       setErrorMessage(undefined)
@@ -110,7 +122,9 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
       for (const { file, document } of pending) {
         try {
           const uploaded = await uploadDocument({ file, folderPath, userEmail, bucketName }).unwrap()
-          setDocuments((current) => current.map((item) => (item === document ? { ...item, url: uploaded.url } : item)))
+          setDocuments((current) =>
+            current.map((item) => (item === document ? { ...item, url: uploaded.url, status: 'uploaded' } : item)),
+          )
           onUploaded(uploaded.url)
 
           // TODO: Update Iustitution
@@ -158,11 +172,7 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
       <input {...getInputProps()} />
       <div className={styles.uploadContent}>
         <div className={styles.uploadWrapper}>
-          <CrmIcon
-            name={icon}
-            size={layout === 'default' ? 'xxxlarge' : 'large'}
-            color={'var(--color-greyscale-500)'}
-          />
+          <DynamicIcon name={icon} size={layout === 'default' ? 36 : 24} color={'var(--color-greyscale-500)'} />
         </div>
         <div className={styles.labelContainer}>
           <span className={styles.label}>{label}</span>
@@ -197,7 +207,7 @@ export const CrmDocumentUploader: React.FC<CrmDocumentUploaderProps> = ({
         </div>
       </div>
       {errorMessage ? <span className={styles.error}>{errorMessage}</span> : null}
-      <DocumentRow documents={documents} />
+      {showDocumentRow && <DocumentRow documents={documents} />}
     </CrmDottedBorder>
   )
 }
