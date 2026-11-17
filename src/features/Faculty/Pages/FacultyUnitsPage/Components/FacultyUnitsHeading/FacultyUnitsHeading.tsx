@@ -1,8 +1,8 @@
 import { CrmButton, CrmStatusBadge, type CrmStatusBadgeType } from '@/components'
 import styles from '@/features/Faculty/Pages/FacultyUnitsPage/Components/FacultyUnitsHeading/FacultyUnitsHeading.module.scss'
+import { Plus } from 'lucide-react'
 import type { IconName } from 'lucide-react/dynamic'
 import { DynamicIcon } from 'lucide-react/dynamic'
-import { Plus } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 interface FacultyUnitsHeadingProps {

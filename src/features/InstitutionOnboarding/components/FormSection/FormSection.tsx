@@ -1,9 +1,9 @@
 import styles from '@/features/InstitutionOnboarding/components/FormSection/FormSection.module.scss'
-import type { IconName } from 'lucide-react/dynamic'
-import { DynamicIcon } from 'lucide-react/dynamic'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { useState, type ReactNode } from 'react'
 
 interface FormSectionProps {

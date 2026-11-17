@@ -1,8 +1,8 @@
-import type { IconName } from 'lucide-react/dynamic'
 import { CrmPill } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow.module.scss'
-import { DynamicIcon } from 'lucide-react/dynamic'
 import { Pencil, Trash2 } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 
 interface FacultyRowProps {
   icon: IconName

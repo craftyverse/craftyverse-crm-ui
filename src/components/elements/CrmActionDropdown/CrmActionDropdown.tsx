@@ -1,9 +1,9 @@
-import type { IconName } from 'lucide-react/dynamic'
 import styles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
 import { useClickOutside } from '@/hooks/useClickOutside/useClickOutside'
-import { DynamicIcon } from 'lucide-react/dynamic'
 import clsx from 'clsx'
 import { EllipsisVertical } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { useRef, useState } from 'react'
 
 type CrmActionItem = {
@@ -31,7 +31,8 @@ const CrmActionDropdownItem: React.FC<CrmActionItem> = (props) => {
     >
       <span>{props.label}</span>
       {props.icon && (
-        <DynamicIcon size={20}
+        <DynamicIcon
+          size={20}
           name={props.icon}
           color={props.variant === 'default' ? 'var(--color-greyscale-900)' : 'var(--color-danger-600)'}
         />

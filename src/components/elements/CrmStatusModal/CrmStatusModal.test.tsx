@@ -47,15 +47,18 @@ describe('CrmStatusModal', () => {
     ['success', 'success', styles.successWrapper, buttonStyles.success],
     ['warning', 'warning', styles.warningWrapper, buttonStyles.warning],
     ['alert', 'danger', styles.alertWrapper, buttonStyles.alert],
-  ] as const)('uses the %s variant for the icon and primary button', async (variant, palette, wrapperClass, buttonClass) => {
-    const { container } = renderModal({ variant })
-    await waitFor(() => expect(container.querySelector(`.${styles.statusIcon}`)).toBeInTheDocument())
-    const icon = container.querySelector(`.${styles.statusIcon}`)
+  ] as const)(
+    'uses the %s variant for the icon and primary button',
+    async (variant, palette, wrapperClass, buttonClass) => {
+      const { container } = renderModal({ variant })
+      await waitFor(() => expect(container.querySelector(`.${styles.statusIcon}`)).toBeInTheDocument())
+      const icon = container.querySelector(`.${styles.statusIcon}`)
 
-    expect(icon).toHaveAttribute('stroke', `var(--color-${palette}-600)`)
-    expect(icon?.parentElement).toHaveClass(wrapperClass)
-    expect(screen.getByRole('button', { name: 'Discard' })).toHaveClass(buttonStyles.filled, buttonClass)
-  })
+      expect(icon).toHaveAttribute('stroke', `var(--color-${palette}-600)`)
+      expect(icon?.parentElement).toHaveClass(wrapperClass)
+      expect(screen.getByRole('button', { name: 'Discard' })).toHaveClass(buttonStyles.filled, buttonClass)
+    },
+  )
 
   it('calls only the primary CTA handler when the primary button is clicked', () => {
     const { primaryClick, secondaryClick, closeModal } = renderModal()

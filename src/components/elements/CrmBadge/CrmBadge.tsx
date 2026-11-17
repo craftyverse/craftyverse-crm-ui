@@ -1,7 +1,7 @@
 import styles from '@/components/elements/CrmBadge/CrmBadge.module.scss'
+import clsx from 'clsx'
 import type { IconName } from 'lucide-react/dynamic'
 import { DynamicIcon } from 'lucide-react/dynamic'
-import clsx from 'clsx'
 
 interface CrmBadgeProps {
   icon?: IconName

@@ -1,6 +1,6 @@
-import type { IconName } from 'lucide-react/dynamic'
 import { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow'
 import { fireEvent, render, screen, waitFor } from '@/test'
+import type { IconName } from 'lucide-react/dynamic'
 import { describe, expect, it, vi } from 'vitest'
 
 const props = {

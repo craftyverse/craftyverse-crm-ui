@@ -1,10 +1,10 @@
 import { CrmButton } from '@/components'
 import { CrmModal } from '@/components/elements/CrmModal'
 import styles from '@/components/elements/CrmStatusModal/CrmStatusModal.module.scss'
-import type { IconName } from 'lucide-react/dynamic'
-import { DynamicIcon } from 'lucide-react/dynamic'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import clsx from 'clsx'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import type { ReactNode } from 'react'
 
 type CrmStatusModalVariant = 'success' | 'warning' | 'alert'

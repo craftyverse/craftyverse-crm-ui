@@ -1,7 +1,7 @@
 import dropdownStyles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
 import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile.module.scss'
-import { fireEvent, renderWithProviders, screen, within, waitFor } from '@/test'
+import { fireEvent, renderWithProviders, screen, waitFor, within } from '@/test'
 import type { ComponentProps } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -16,9 +16,7 @@ const contents = {
 const header = { icon: 'book' as const, iconColor: '#123456', status: 'active' }
 
 const renderTile = (props: ComponentProps<typeof FacultyTile> = { header, contents }) =>
-  renderWithProviders(
-    <FacultyTile {...props} />,
-  )
+  renderWithProviders(<FacultyTile {...props} />)
 
 const UnitsDestination = () => {
   const { pathname, search, state } = useLocation()

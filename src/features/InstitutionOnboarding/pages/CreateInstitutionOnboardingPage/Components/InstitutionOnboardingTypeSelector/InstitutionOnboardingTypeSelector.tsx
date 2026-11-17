@@ -1,7 +1,7 @@
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingTypeSelector/InstitutionOnboardingTypeSelector.module.scss'
+import clsx from 'clsx'
 import type { IconName } from 'lucide-react/dynamic'
 import { DynamicIcon } from 'lucide-react/dynamic'
-import clsx from 'clsx'
 
 interface InstitutionOnboardingTypeSelectorProps {
   icon: IconName

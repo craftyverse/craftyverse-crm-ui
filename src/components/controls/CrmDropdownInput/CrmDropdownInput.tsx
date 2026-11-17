@@ -1,9 +1,9 @@
 import styles from '@/components/controls/CrmDropdownInput/CrmDropdownInput.module.scss'
 import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
-import type { IconName } from 'lucide-react/dynamic'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
 import { useId, useState, type ReactNode } from 'react'
 
 export type DropdownInputOption<T = string | number> = {

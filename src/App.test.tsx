@@ -15,8 +15,7 @@ vi.mock('@/store/api/auth/auth.api', async (importOriginal) => {
   }
 })
 
-vi.mock('@/providers', () => ({
-}))
+vi.mock('@/providers', () => ({}))
 
 vi.mock('@/features/Auth/AuthRoutes', () => ({
   AuthRoutes: () => <div>Auth routes</div>,

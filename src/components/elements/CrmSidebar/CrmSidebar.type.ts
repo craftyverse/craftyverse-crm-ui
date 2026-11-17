@@ -1,6 +1,6 @@
 import type { CrmDeepKey } from '@/components/utils/CrmDeepKey'
-import type { IconName } from 'lucide-react/dynamic'
 import { CommonTypes } from '@craftyverse/types'
+import type { IconName } from 'lucide-react/dynamic'
 
 interface SidebarAccess {
   requiresRole: CommonTypes.UserRole[]

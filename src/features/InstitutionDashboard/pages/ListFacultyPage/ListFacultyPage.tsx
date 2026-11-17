@@ -6,13 +6,13 @@ import {
   CreateFacultyModal,
   type CreateFacultyFormValues,
 } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/CreateFacultyModal'
-import type { IconName } from 'lucide-react/dynamic'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import type { RootState } from '@/store'
 import { useListFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useCreateFacultyMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { Layers, Plus } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
 import { useSelector } from 'react-redux'
 import { useParams } from 'react-router'
 

@@ -1,7 +1,7 @@
 import styles from '@/features/Auth/components/OnboardingPaperHeading/OnboardingPaperHeading.module.scss'
+import { ArrowLeft } from 'lucide-react'
 import type { IconName } from 'lucide-react/dynamic'
 import { DynamicIcon } from 'lucide-react/dynamic'
-import { ArrowLeft } from 'lucide-react'
 
 interface OnboardingPaperHeadingProps {
   description: string

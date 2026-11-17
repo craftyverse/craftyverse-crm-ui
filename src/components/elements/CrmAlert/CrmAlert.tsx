@@ -1,8 +1,8 @@
 import styles from '@/components/elements/CrmAlert/CrmAlert.module.scss'
-import type { IconName } from 'lucide-react/dynamic'
-import { DynamicIcon } from 'lucide-react/dynamic'
 import clsx from 'clsx'
 import { X } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { type ReactNode } from 'react'
 
 type CrmAlertVariant = 'success' | 'warning' | 'error' | 'info'
