@@ -1,4 +1,3 @@
-import { CrmIcon } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcher/InstitutionSwitcher.module.scss'
 import { InstitutionSwitcherDropdown } from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown'
 import { useClickOutside } from '@/hooks/useClickOutside/useClickOutside'
@@ -6,6 +5,7 @@ import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { AnimatePresence } from 'framer-motion'
+import { ChevronUp } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 interface InstitutionSwitcherProps {
@@ -37,7 +37,7 @@ export const InstitutionSwitcher: React.FC<InstitutionSwitcherProps> = ({ instit
             </span>
           </div>
         </div>
-        <CrmIcon name='chevron-up' color='var(--color-greyscale-600)' className={styles.chevron} data-open={isOpened} />
+        <ChevronUp size={20} color='var(--color-greyscale-600)' className={styles.chevron} data-open={isOpened} />
       </div>
       <AnimatePresence>
         {isOpened && (

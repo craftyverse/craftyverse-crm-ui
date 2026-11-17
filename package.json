@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "dev:local": "vite",
-    "build:icons": "pnpm exec tsx scripts/buildIcons.ts && prettier --log-level silent --write src/IconName.ts",
     "build": "tsc -b && vite build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -24,6 +23,7 @@
     "@reduxjs/toolkit": "^2.12.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
+    "lucide-react": "^1.73.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-dropzone": "^20.1.2",

@@ -1,6 +1,5 @@
 import App from '@/App'
 import { renderWithProviders, screen } from '@/test'
-import type { ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 const { useCurrentActiveUserQuery } = vi.hoisted(() => ({
@@ -16,9 +15,7 @@ vi.mock('@/store/api/auth/auth.api', async (importOriginal) => {
   }
 })
 
-vi.mock('@/providers', () => ({
-  IconProvider: ({ children }: { children?: ReactNode }) => children,
-}))
+vi.mock('@/providers', () => ({}))
 
 vi.mock('@/features/Auth/AuthRoutes', () => ({
   AuthRoutes: () => <div>Auth routes</div>,

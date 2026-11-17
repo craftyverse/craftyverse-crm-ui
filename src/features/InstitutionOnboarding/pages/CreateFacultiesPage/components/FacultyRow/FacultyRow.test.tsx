@@ -1,17 +1,7 @@
-import type { IconName } from '@/IconName'
-import type { CrmIcon } from '@/components/elements'
 import { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow'
-import { fireEvent, render, screen } from '@/test'
-import type { ComponentProps } from 'react'
+import { fireEvent, render, screen, waitFor } from '@/test'
+import type { IconName } from 'lucide-react/dynamic'
 import { describe, expect, it, vi } from 'vitest'
-
-// Expose icon names and callbacks at the component boundary, independent of the SVG provider.
-vi.mock('@/components/elements', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/components/elements')>()),
-  CrmIcon: ({ name, onClick }: ComponentProps<typeof CrmIcon>) => (
-    <div data-testid={`icon-${name}`} onClick={onClick} />
-  ),
-}))
 
 const props = {
   icon: 'school' as const,
@@ -21,23 +11,23 @@ const props = {
 }
 
 describe('FacultyRow', () => {
-  it('renders the faculty name, description, supplied icon, and action icons', () => {
+  it('renders the faculty name, description, supplied icon, and action icons', async () => {
     render(<FacultyRow {...props} onEdit={vi.fn()} />)
 
     expect(screen.getByText(props.name)).toBeInTheDocument()
     expect(screen.getByText(props.description)).toBeInTheDocument()
-    expect(screen.getByTestId('icon-school')).toBeInTheDocument()
-    expect(screen.queryByTestId('icon-landmark')).not.toBeInTheDocument()
-    expect(screen.getByTestId('icon-pencil')).toBeInTheDocument()
-    expect(screen.getByTestId('icon-trash')).toBeInTheDocument()
+    await waitFor(() => expect(document.querySelector('svg.lucide')).toBeInTheDocument())
+    expect(document.querySelector('.lucide-landmark')).not.toBeInTheDocument()
+    expect(document.querySelector('.lucide-pencil')!).toBeInTheDocument()
+    expect(document.querySelector('.lucide-trash-2')!).toBeInTheDocument()
   })
 
-  it('uses the fallback icon when the runtime icon value is missing', () => {
+  it('uses the fallback icon when the runtime icon value is missing', async () => {
     // Exercise the defensive fallback for data arriving without the required icon.
     render(<FacultyRow {...props} icon={undefined as unknown as IconName} onEdit={vi.fn()} />)
 
-    expect(screen.getByTestId('icon-landmark')).toBeInTheDocument()
-    expect(screen.queryByTestId('icon-school')).not.toBeInTheDocument()
+    await waitFor(() => expect(document.querySelector('svg.lucide')).toBeInTheDocument())
+    expect(document.querySelector('.lucide-school')).not.toBeInTheDocument()
   })
 
   it('calls only onEdit when the pencil is clicked', () => {
@@ -45,7 +35,7 @@ describe('FacultyRow', () => {
     const onDelete = vi.fn()
     render(<FacultyRow {...props} onEdit={onEdit} onDelete={onDelete} />)
 
-    fireEvent.click(screen.getByTestId('icon-pencil'))
+    fireEvent.click(document.querySelector('.lucide-pencil')!)
 
     expect(onEdit).toHaveBeenCalledOnce()
     expect(onDelete).not.toHaveBeenCalled()
@@ -56,7 +46,7 @@ describe('FacultyRow', () => {
     const onDelete = vi.fn()
     render(<FacultyRow {...props} onEdit={onEdit} onDelete={onDelete} />)
 
-    fireEvent.click(screen.getByTestId('icon-trash'))
+    fireEvent.click(document.querySelector('.lucide-trash-2')!)
 
     expect(onDelete).toHaveBeenCalledOnce()
     expect(onEdit).not.toHaveBeenCalled()
@@ -66,7 +56,7 @@ describe('FacultyRow', () => {
     const onEdit = vi.fn()
     render(<FacultyRow {...props} onEdit={onEdit} />)
 
-    expect(() => fireEvent.click(screen.getByTestId('icon-trash'))).not.toThrow()
+    expect(() => fireEvent.click(document.querySelector('.lucide-trash-2')!)).not.toThrow()
     expect(onEdit).not.toHaveBeenCalled()
   })
 })

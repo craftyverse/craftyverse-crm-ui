@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { IconNames } from '@/IconName'
 import { CrmDropdownInput } from '@/components/controls/CrmDropdownInput'
+import { iconNames as IconNames } from 'lucide-react/dynamic'
 
 const institutionOptions = [
   { label: 'University', value: 'university' },

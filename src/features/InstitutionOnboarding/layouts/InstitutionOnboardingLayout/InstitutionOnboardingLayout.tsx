@@ -1,10 +1,11 @@
 import { CrmButton } from '@/components/controls'
-import { CrmBreadcrumb, CrmIcon } from '@/components/elements'
+import { CrmBreadcrumb } from '@/components/elements'
 import {
   InstitutionOnboardingProgress,
   type InstitutionOnboardingStep,
 } from '@/features/InstitutionOnboarding/components'
 import styles from '@/features/InstitutionOnboarding/layouts/InstitutionOnboardingLayout/InstitutionOnboardingLayout.module.scss'
+import { X } from 'lucide-react'
 import { matchPath, Outlet, useLocation } from 'react-router'
 
 interface InstitutionOnboardingContent {
@@ -59,7 +60,7 @@ export const InstitutionOnboardingLayout: React.FC = () => {
           width='76px'
           className={styles.exitButton}
         >
-          <CrmIcon name='x' color='var(--color-greyscale-800)' size={'small'} />
+          <X color='var(--color-greyscale-800)' size={16} />
           <span>Exit</span>
         </CrmButton>
       </div>

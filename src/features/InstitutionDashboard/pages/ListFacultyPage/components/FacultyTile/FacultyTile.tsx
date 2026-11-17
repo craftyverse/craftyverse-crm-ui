@@ -1,6 +1,8 @@
-import { CrmActionDropdown, CrmIcon, CrmStatusBadge, CrmTile, type CrmStatusBadgeType } from '@/components/elements'
+import { CrmActionDropdown, CrmStatusBadge, CrmTile, type CrmStatusBadgeType } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile.module.scss'
-import type { IconName } from '@/IconName'
+import { ArrowRight, Layers } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import type { CSSProperties } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
@@ -32,9 +34,9 @@ const FacultyTileHeading: React.FC<FacultyTileHeaderProps> = ({ icon, iconColor,
     <div className={styles.headingContainer}>
       <div className={styles.headingIconWrapper} style={iconWrapperStyle}>
         {icon ? (
-          <CrmIcon name={icon} color={iconColor} />
+          <DynamicIcon size={20} name={icon} color={iconColor} />
         ) : (
-          <CrmIcon name={'layers'} color='var(--color-primary-400)' />
+          <Layers size={20} color='var(--color-primary-400)' />
         )}
       </div>
       <div className={styles.actionsContainer}>
@@ -100,7 +102,7 @@ const FacultyTileFooter: React.FC<{ facultyId: string }> = ({ facultyId }) => {
       }}
     >
       <span>View Units</span>
-      <CrmIcon name='arrow-right' color='var(--color-primary-400)' />
+      <ArrowRight size={20} color='var(--color-primary-400)' />
     </div>
   )
 }

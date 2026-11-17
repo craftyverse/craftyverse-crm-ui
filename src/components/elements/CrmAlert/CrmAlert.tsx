@@ -1,7 +1,8 @@
 import styles from '@/components/elements/CrmAlert/CrmAlert.module.scss'
-import { CrmIcon } from '@/components/elements/CrmIcon'
-import type { IconName } from '@/IconName'
 import clsx from 'clsx'
+import { X } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { type ReactNode } from 'react'
 
 type CrmAlertVariant = 'success' | 'warning' | 'error' | 'info'
@@ -19,10 +20,10 @@ interface CrmAlertProps {
 }
 
 const defaultIconByVariant: Record<CrmAlertVariant, IconName> = {
-  success: 'square-rounded-check',
-  warning: 'alert-square-rounded',
-  error: 'alert-square-rounded',
-  info: 'alert-square-rounded',
+  success: 'square-check',
+  warning: 'square-exclamation-point',
+  error: 'square-exclamation-point',
+  info: 'square-exclamation-point',
 }
 
 const iconColorByVariant: Record<CrmAlertVariant, string> = {
@@ -47,7 +48,7 @@ export const CrmAlert: React.FC<CrmAlertProps> = ({
 
   return (
     <div className={clsx(styles.container, styles[variant], mode === 'inline' && styles.inline, className)}>
-      <CrmIcon className={styles.icon} name={iconName} color={iconColorByVariant[variant]} />
+      <DynamicIcon size={20} className={styles.icon} name={iconName} color={iconColorByVariant[variant]} />
 
       <div className={styles.heading}>
         <div className={styles.headingInfo}>
@@ -57,7 +58,7 @@ export const CrmAlert: React.FC<CrmAlertProps> = ({
 
         {showCloseButton && (
           <button>
-            <CrmIcon name={'x'} onClick={onClose} />
+            <X size={20} onClick={onClose} />
           </button>
         )}
       </div>

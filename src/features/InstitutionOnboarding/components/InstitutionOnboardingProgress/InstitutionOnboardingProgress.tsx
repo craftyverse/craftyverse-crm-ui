@@ -1,6 +1,6 @@
-import { CrmIcon } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/components/InstitutionOnboardingProgress/InstitutionOnboardingProgress.module.scss'
 import clsx from 'clsx'
+import { Check, Pencil } from 'lucide-react'
 
 export type InstitutionOnboardingStep = 'basic-details' | 'create-faculties' | 'review'
 
@@ -38,13 +38,13 @@ export const InstitutionOnboardingBadge: React.FC<InstitutionOnboardingBadgeProp
     <div className={clsx(styles.badgeContainer, { [styles.activeBadge]: isActive })}>
       {isCompleted ? (
         <div className={styles.completedStepIcon} role='img' aria-label='Completed'>
-          <CrmIcon name='check' color='var(--color-greyscale-0)' stroke='currentColor' size={'medium'} />
+          <Check color='var(--color-greyscale-0)' stroke='currentColor' size={20} />
         </div>
       ) : !isActive ? (
         <div className={styles.uncheckedChecker} />
       ) : (
         <div className={styles.activeStepIcon}>
-          <CrmIcon name='pencil-filled' color='var(--color-greyscale-0)' stroke='currentColor' size={'medium'} />
+          <Pencil color='var(--color-greyscale-0)' stroke='currentColor' size={20} />
         </div>
       )}
       <div className={styles.badgeContents}>

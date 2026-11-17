@@ -1,9 +1,7 @@
 import dropdownStyles from '@/components/elements/CrmActionDropdown/CrmActionDropdown.module.scss'
 import { FacultyTile } from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile'
 import styles from '@/features/InstitutionDashboard/pages/ListFacultyPage/components/FacultyTile/FacultyTile.module.scss'
-import { IconContext } from '@/providers/Icon/IconContext'
-import { fireEvent, renderWithProviders, screen, within } from '@/test'
-import { testIcons } from '@/test/icons'
+import { fireEvent, renderWithProviders, screen, waitFor, within } from '@/test'
 import type { ComponentProps } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -18,20 +16,7 @@ const contents = {
 const header = { icon: 'book' as const, iconColor: '#123456', status: 'active' }
 
 const renderTile = (props: ComponentProps<typeof FacultyTile> = { header, contents }) =>
-  renderWithProviders(
-    <IconContext
-      value={{
-        isLoaded: true,
-        icons: {
-          ...testIcons,
-          book: '<symbol viewBox="0 0 24 24"><path data-icon="book" /></symbol>',
-          layers: '<symbol viewBox="0 0 24 24"><path data-icon="layers" /></symbol>',
-        },
-      }}
-    >
-      <FacultyTile {...props} />
-    </IconContext>,
-  )
+  renderWithProviders(<FacultyTile {...props} />)
 
 const UnitsDestination = () => {
   const { pathname, search, state } = useLocation()
@@ -58,12 +43,12 @@ describe('FacultyTile', () => {
     expect(screen.getByText('View Units')).toBeInTheDocument()
   })
 
-  it('uses the saved icon and colour', () => {
+  it('uses the saved icon and colour', async () => {
     const { container } = renderTile()
     const wrapper = container.querySelector(`.${styles.headingIconWrapper}`)!
 
-    expect(wrapper.querySelector('[data-icon="book"]')).toBeInTheDocument()
-    expect(wrapper.querySelector('svg')).toHaveAttribute('color', header.iconColor)
+    await waitFor(() => expect(wrapper.querySelector('svg')).toBeInTheDocument())
+    expect(wrapper.querySelector('svg')).toHaveAttribute('stroke', header.iconColor)
     expect(wrapper).toHaveStyle({ '--icon-color': header.iconColor })
   })
 
@@ -71,8 +56,8 @@ describe('FacultyTile', () => {
     const { container } = renderTile({ header: { icon: undefined, iconColor, status: 'draft' }, contents })
     const wrapper = container.querySelector(`.${styles.headingIconWrapper}`)!
 
-    expect(wrapper.querySelector('[data-icon="layers"]')).toBeInTheDocument()
-    expect(wrapper.querySelector('svg')).toHaveAttribute('color', 'var(--color-primary-400)')
+    expect(wrapper.querySelector('.lucide-layers')).toBeInTheDocument()
+    expect(wrapper.querySelector('svg')).toHaveAttribute('stroke', 'var(--color-primary-400)')
   })
 
   it('renders zero counts when there is no description', () => {
@@ -87,7 +72,7 @@ describe('FacultyTile', () => {
     const { container } = renderTile()
     expect(screen.queryByText('Edit Faculty')).not.toBeInTheDocument()
 
-    fireEvent.click(container.querySelector(`.${dropdownStyles.iconWrapper} > div`)!)
+    fireEvent.click(container.querySelector(`.${dropdownStyles.iconWrapper} > svg`)!)
 
     for (const label of ['View Details', 'Edit Faculty', 'Delete Faculty']) {
       expect(screen.getByText(label)).toBeInTheDocument()

@@ -4,9 +4,9 @@ import { fn } from 'storybook/test'
 
 import { CrmButton } from '@/components/controls/CrmButton/CrmButton'
 import { CrmStatusModal } from '@/components/elements/CrmStatusModal/CrmStatusModal'
-import { IconNames } from '@/IconName'
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
+import { iconNames as IconNames } from 'lucide-react/dynamic'
 
 const StatusModalPreview = ({ args }: { args: ComponentProps<typeof CrmStatusModal> }) => {
   const { setActiveModal, closeModal } = useCrmModalManager()
@@ -93,7 +93,7 @@ export const Success: Story = {}
 export const Warning: Story = {
   args: {
     variant: 'warning',
-    icon: 'alert-square-rounded',
+    icon: 'square-exclamation-point',
     title: 'Discard changes?',
     description: 'Your unsaved changes will be lost.',
     primaryCta: { label: 'Discard changes', onClick: fn() },
@@ -104,7 +104,7 @@ export const Warning: Story = {
 export const Error: Story = {
   args: {
     variant: 'alert',
-    icon: 'alert-circle',
+    icon: 'circle-alert',
     title: 'Unable to save changes',
     description: 'Something went wrong. Please try again.',
     primaryCta: { label: 'Try again', onClick: fn() },

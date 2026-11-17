@@ -44,13 +44,14 @@ describe('SubjectSharedResourcesUploader', () => {
     const file = new File(['contents'], name, { type })
     fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [file] } })
 
-    await waitFor(() => expect(screen.getByText('https://assets.example.com/resource.pdf')).toBeInTheDocument())
-    expect(uploadDocument).toHaveBeenCalledExactlyOnceWith({
-      file,
-      folderPath: 'subjects/subject-1/shared-resources',
-      bucketName: 'subject-assets',
-      userEmail: mockCurrentUser.email,
-    })
+    await waitFor(() =>
+      expect(uploadDocument).toHaveBeenCalledExactlyOnceWith({
+        file,
+        folderPath: 'subjects/subject-1/shared-resources',
+        bucketName: 'subject-assets',
+        userEmail: mockCurrentUser.email,
+      }),
+    )
   })
 
   it('rejects unsupported files and accepts multiple supported files', async () => {

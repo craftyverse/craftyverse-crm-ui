@@ -1,9 +1,10 @@
-import { CrmIcon, CrmPill, CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements'
+import { CrmPill, CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherDropdown/InstitutionSwitcherDropdown.module.scss'
 import { InstitutionSwitcherRow } from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow'
 import { useListInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { capitalise } from '@/utils/capitalise/capitalise'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { ChevronRight, Landmark, MapPin, Plus } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 interface InstitutionSwitcherDropdownProps {
@@ -67,7 +68,7 @@ export const InstitutionSwitcherDropdown: React.FC<InstitutionSwitcherDropdownPr
             <span>{fields.name}</span>
             <CrmPill title={capitalise(fields?.type || 'unknown')} type={'neutral'} />
             <div className={styles.activeInstitutionLocation}>
-              <CrmIcon name='map-pin' size={'small'} color='var(--color-greyscale-600)' />
+              <MapPin size={16} color='var(--color-greyscale-600)' />
               <span>
                 {fields?.city}, {fields?.state}
               </span>
@@ -99,17 +100,17 @@ export const InstitutionSwitcherDropdown: React.FC<InstitutionSwitcherDropdownPr
       <div className={styles.ctaSection}>
         <div className={styles.createInstitutionCta} onClick={handleCreateInstitution}>
           <div className={styles.iconWrapper}>
-            <CrmIcon name={'plus'} color='var(--color-greyscale-0)' />
+            <Plus size={20} color='var(--color-greyscale-0)' />
           </div>
           <div className={styles.createInstitutionCtaInfo}>
             <span>Create Institution</span>
             <span className={styles.createInstitutionCtaDescription}>Onboard a new school, university or provider</span>
           </div>
-          <CrmIcon name='chevron-right' color='var(--color-greyscale-0)' />
+          <ChevronRight size={20} color='var(--color-greyscale-0)' />
         </div>
         <div className={styles.manageInstitutionsCta} onClick={handleManageInstitutions}>
           <div className={styles.iconWrapper}>
-            <CrmIcon name={'landmark'} color='var(--color-greyscale-600)' />
+            <Landmark size={20} color='var(--color-greyscale-600)' />
           </div>
           <div className={styles.manageInstitutionsCtaInfo}>
             <span>Manage Institutions</span>
@@ -117,7 +118,7 @@ export const InstitutionSwitcherDropdown: React.FC<InstitutionSwitcherDropdownPr
               View, edit, archive &amp; configure all institutions
             </span>
           </div>
-          <CrmIcon name='chevron-right' color='var(--color-greyscale-500)' />
+          <ChevronRight size={20} color='var(--color-greyscale-500)' />
         </div>
       </div>
     </motion.div>

@@ -1,9 +1,9 @@
 import styles from '@/components/controls/CrmDropdownInput/CrmDropdownInput.module.scss'
 import { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
-import { CrmIcon } from '@/components/elements/CrmIcon'
-import type { IconName } from '@/IconName'
 import clsx from 'clsx'
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'framer-motion'
+import { ChevronDown } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
 import { useId, useState, type ReactNode } from 'react'
 
 export type DropdownInputOption<T = string | number> = {
@@ -125,7 +125,7 @@ export const CrmDropdownInput: React.FC<CrmDropdownInputProps> = ({
               className={styles.dropdownChevron}
               transition={shouldReduceMotion ? { duration: 0 } : dropdownChevronTransition}
             >
-              <CrmIcon name='chevron-down' color='var(--color-greyscale-500)' />
+              <ChevronDown size={20} color='var(--color-greyscale-500)' />
             </motion.div>
           </div>
         </button>

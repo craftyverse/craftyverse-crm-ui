@@ -1,5 +1,5 @@
 import styles from '@/components/elements/CrmAvatar/CrmAvatar.module.scss'
-import { CrmIcon } from '@/components/elements/CrmIcon'
+import { User } from 'lucide-react'
 
 import clsx from 'clsx'
 
@@ -21,7 +21,7 @@ export const CrmAvatar: React.FC<CrmAvatarProps> = ({ profileHref, initials, siz
 
     return (
       <span role='img' aria-label='Default profile avatar'>
-        <CrmIcon name='user-primary' color='var(--color-greyscale-0)' className={styles.profileIcon} />
+        <User size={20} color='var(--color-greyscale-0)' className={styles.profileIcon} />
       </span>
     )
   }

@@ -1,5 +1,5 @@
 import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput'
-import { CrmIcon } from '@/components/elements/CrmIcon'
+import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 
 type CrmPasswordInputType = 'password'
@@ -40,7 +40,7 @@ export const CrmPasswordInput: React.FC<CrmPasswordInputProps> = ({
         aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
         onClick={handleVisibility}
       >
-        <CrmIcon name={isPasswordVisible ? 'eye-off' : 'eye'} />
+        {isPasswordVisible ? <EyeOff size={20} /> : <Eye size={20} />}
       </button>
     )
   }

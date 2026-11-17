@@ -141,7 +141,7 @@ describe('SubjectOverviewPage', () => {
       </Routes>,
       { initialEntries: ['/previous', '/institution-1/subject/subject-1'] },
     )
-    fireEvent.click(container.querySelector(`.${styles.pageBackIconWrapper} > div`)!)
+    fireEvent.click(container.querySelector(`.${styles.pageBackIconWrapper} > svg`)!)
     expect(await screen.findByText('Previous page')).toBeInTheDocument()
   })
 })

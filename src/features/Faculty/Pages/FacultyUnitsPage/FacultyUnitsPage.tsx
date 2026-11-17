@@ -5,12 +5,12 @@ import { SubjectOverallSummary } from '@/features/Subject/components/SubjectOver
 import { SubjectSummaryCard } from '@/features/Subject/components/SubjectSummaryCard/SubjectSummaryCard'
 import { SubjectTabs, type SubjectTabId } from '@/features/Subject/components/SubjectTabs/SubjectTabs'
 import { SubjectToolbar } from '@/features/Subject/components/SubjectToolbar/SubjectToolbar'
-import type { IconName } from '@/IconName'
 import { useRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { useListSubjectsByFacultyQuery } from '@/store/api/subject/subject.api'
 import type { CrmType } from '@craftyverse/types'
 import { skipToken } from '@reduxjs/toolkit/query'
+import type { IconName } from 'lucide-react/dynamic'
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 

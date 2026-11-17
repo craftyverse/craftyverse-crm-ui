@@ -1,6 +1,6 @@
 import { CrmTextInput } from '@/components/controls/CrmInput'
-import { CrmIcon } from '@/components/elements'
 import { useDebounceValue } from '@/hooks/useDebounceValue/useDebounceValue'
+import { Search } from 'lucide-react'
 import { useEffect } from 'react'
 
 /** Shared text-input props with internally managed search value and adornment. */
@@ -49,7 +49,7 @@ export const CrmSearchInput: React.FC<CrmSearchInputProps> = ({
       {...props}
       type='search'
       value={searchQuery}
-      startAdornment={<CrmIcon name='search' size={'medium'} />}
+      startAdornment={<Search size={20} />}
       onChange={(event) => setSearchQuery(event.target.value)}
       onClear={() => setSearchQuery('')}
     />

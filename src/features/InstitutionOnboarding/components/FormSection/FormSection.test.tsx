@@ -20,7 +20,7 @@ describe('FormSection', () => {
     }
   })
 
-  it('renders its icon, title, and contents in the section layout', () => {
+  it('renders its icon, title, and contents in the section layout', async () => {
     const { container } = renderWithProviders(
       <FormSection icon='building' title='Basic Information'>
         <span>Section contents</span>
@@ -30,7 +30,7 @@ describe('FormSection', () => {
     expect(screen.getByText('Basic Information').closest('section')).toHaveClass(styles.container)
     expect(screen.getByText('Section contents')).toBeInTheDocument()
     expect(container.querySelector(`.${styles.header}`)).toBeInTheDocument()
-    expect(container.querySelector(`.${styles.icon} svg`)).toHaveAttribute('width', '20')
+    await waitFor(() => expect(container.querySelector(`.${styles.icon} svg`)).toHaveAttribute('width', '20'))
     expect(container.querySelector(`.${styles.content}`)).toContainElement(screen.getByText('Section contents'))
   })
 

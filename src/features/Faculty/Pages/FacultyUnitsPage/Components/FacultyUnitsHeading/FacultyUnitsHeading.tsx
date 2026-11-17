@@ -1,6 +1,8 @@
-import { CrmButton, CrmIcon, CrmStatusBadge, type CrmStatusBadgeType } from '@/components'
+import { CrmButton, CrmStatusBadge, type CrmStatusBadgeType } from '@/components'
 import styles from '@/features/Faculty/Pages/FacultyUnitsPage/Components/FacultyUnitsHeading/FacultyUnitsHeading.module.scss'
-import type { IconName } from '@/IconName'
+import { Plus } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { useNavigate } from 'react-router'
 
 interface FacultyUnitsHeadingProps {
@@ -23,7 +25,7 @@ export const FacultyUnitsHeading: React.FC<FacultyUnitsHeadingProps> = (props) =
     <div className={styles.container}>
       <div className={styles.infoContainer}>
         <div className={styles.iconBackground}>
-          <CrmIcon name={props.icon || 'layers'} color={props.iconColor || 'var(--color-primary-400)'} />
+          <DynamicIcon size={20} name={props.icon || 'layers'} color={props.iconColor || 'var(--color-primary-400)'} />
         </div>
 
         <div className={styles.infoText}>
@@ -50,7 +52,7 @@ export const FacultyUnitsHeading: React.FC<FacultyUnitsHeadingProps> = (props) =
         className={styles.ctaBtn}
         onClick={handleClick}
       >
-        <CrmIcon name={'plus'} size={'small'} color={'var(--color-greyscale-0)'} />
+        <Plus size={16} color={'var(--color-greyscale-0)'} />
         Create Unit
       </CrmButton>
     </div>

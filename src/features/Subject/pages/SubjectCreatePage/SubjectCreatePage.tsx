@@ -1,4 +1,3 @@
-import { CrmIcon } from '@/components'
 import { CrmStatusModal } from '@/components/elements/CrmStatusModal'
 import {
   SubjectCreateForm,
@@ -11,6 +10,7 @@ import { useRetrieveFacultyQuery } from '@/store/api/faculty/faculty.api'
 import { useRetrieveInstitutionQuery } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import { useCreateSubjectMutation } from '@/store/api/subject/subject.api'
 import { skipToken } from '@reduxjs/toolkit/query'
+import { ArrowLeft } from 'lucide-react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useNavigate, useParams } from 'react-router'
 
@@ -86,7 +86,7 @@ export const SubjectCreatePage = () => {
     <div className={styles.wrapper}>
       <div className={styles.container}>
         <div className={styles.backCta} onClick={handleBackClick}>
-          <CrmIcon name='arrow-left' color='var(--color-greyscale-500)' size={'medium'} />
+          <ArrowLeft color='var(--color-greyscale-500)' size={20} />
           <span>Back to Units</span>
         </div>
         <div className={styles.headingContent}>

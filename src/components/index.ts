@@ -30,7 +30,6 @@ export {
   CrmDocumentUploader,
   CrmDottedBorder,
   CrmErrorMessage,
-  CrmIcon,
   CrmModal,
   CrmModalHeader,
   CrmPageLoading,
@@ -60,6 +59,5 @@ export type {
   CrmSidebarSectionConfig,
   CrmStatusBadgeType,
   CrmStatusDotProps,
-  IconSize,
 } from '@/components/elements'
 export type { CrmDeepKey } from '@/components/utils'

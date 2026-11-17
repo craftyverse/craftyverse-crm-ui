@@ -11,8 +11,6 @@ export type { CrmDocumentUploaderProps } from '@/components/elements/CrmDocument
 export { CrmDottedBorder } from '@/components/elements/CrmDottedBorder'
 export type { CrmDottedBorderProps } from '@/components/elements/CrmDottedBorder'
 export { CrmErrorMessage } from '@/components/elements/CrmErrorMessage'
-export { CrmIcon } from '@/components/elements/CrmIcon'
-export type { IconSize } from '@/components/elements/CrmIcon'
 export { CrmModal, CrmModalHeader } from '@/components/elements/CrmModal'
 export type { CrmModalHeaderProps } from '@/components/elements/CrmModal'
 export { CrmPageLoading } from '@/components/elements/CrmPageLoading'

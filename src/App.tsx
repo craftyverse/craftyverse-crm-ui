@@ -4,7 +4,6 @@ import { AuthRoutes } from '@/features/Auth/AuthRoutes'
 import { InstitutionDashboardRoutes } from '@/features/InstitutionDashboard/InstitutionDashboardRoutes'
 import { InstitutionOnboardingRoutes } from '@/features/InstitutionOnboarding/InstitutionOnboardingRoutes'
 import { SubjectRoutes } from '@/features/Subject/SubjectRoutes'
-import { IconProvider } from '@/providers'
 import { CrmModalManagerProvider } from '@/providers/Modal/CrmModalManagerProvider'
 import { useCurrentActiveUserQuery } from '@/store/api/auth/auth.api'
 import type { PropsWithChildren } from 'react'
@@ -25,19 +24,17 @@ const AuthBootstrap = ({ children }: PropsWithChildren) => {
 
 function App() {
   return (
-    <IconProvider>
-      <BrowserRouter>
-        <CrmModalManagerProvider>
-          <AuthBootstrap>
-            <AuthRoutes />
-            <AdminDashboardRoutes />
-            <InstitutionOnboardingRoutes />
-            <InstitutionDashboardRoutes />
-            <SubjectRoutes />
-          </AuthBootstrap>
-        </CrmModalManagerProvider>
-      </BrowserRouter>
-    </IconProvider>
+    <BrowserRouter>
+      <CrmModalManagerProvider>
+        <AuthBootstrap>
+          <AuthRoutes />
+          <AdminDashboardRoutes />
+          <InstitutionOnboardingRoutes />
+          <InstitutionDashboardRoutes />
+          <SubjectRoutes />
+        </AuthBootstrap>
+      </CrmModalManagerProvider>
+    </BrowserRouter>
   )
 }
 

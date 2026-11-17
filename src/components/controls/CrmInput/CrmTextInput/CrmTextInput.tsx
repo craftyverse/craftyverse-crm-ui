@@ -1,5 +1,5 @@
 import { CrmBaseInput } from '@/components/controls/CrmInput/CrmBaseInput'
-import { CrmIcon } from '@/components/elements/CrmIcon'
+import { X } from 'lucide-react'
 import { type ReactNode } from 'react'
 
 /** HTML input types intended for text-based values. */
@@ -46,7 +46,7 @@ export const CrmTextInput: React.FC<CrmTextInputProps> = ({
     if (clearable && hasValue && !disabled && !readOnly) {
       return (
         <button type='button' onClick={handleClear}>
-          <CrmIcon name='x' />
+          <X size={20} />
         </button>
       )
     } else {

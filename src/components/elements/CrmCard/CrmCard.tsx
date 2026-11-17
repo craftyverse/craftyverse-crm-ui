@@ -1,7 +1,7 @@
 import { CrmButton } from '@/components/controls/CrmButton'
 import { CrmBadge } from '@/components/elements/CrmBadge'
 import styles from '@/components/elements/CrmCard/CrmCard.module.scss'
-import { CrmIcon } from '@/components/elements/CrmIcon'
+import { ArrowRight, FolderOpen, GraduationCap } from 'lucide-react'
 
 type CrmCardLocation = {
   city: string
@@ -49,7 +49,7 @@ export const CrmCard: React.FC<CrmCardProps> = ({
                 {logo ? (
                   <img className={styles.logo} src={logo} alt={`${name} logo`} />
                 ) : (
-                  <CrmIcon name='graduation-cap' size={'xxlarge'} color='var(--color-primary-400)' />
+                  <GraduationCap size={32} color='var(--color-primary-400)' />
                 )}
               </div>
             </div>
@@ -61,7 +61,7 @@ export const CrmCard: React.FC<CrmCardProps> = ({
               {location.city}, {location.state}
             </span>
             <div className={styles.facultyInfoContainer}>
-              <CrmIcon name={'folder-open'} size={'small'} color='var(--color-greyscale-500)' />
+              <FolderOpen size={16} color='var(--color-greyscale-500)' />
               <span>{facultyCount} faculties</span>
             </div>
           </div>
@@ -80,12 +80,12 @@ export const CrmCard: React.FC<CrmCardProps> = ({
               {!ctaLabel ? (
                 <>
                   <span>View Institution</span>
-                  <CrmIcon name='arrow-right' color={'var(--color-primary-400)'} />
+                  <ArrowRight size={20} color={'var(--color-primary-400)'} />
                 </>
               ) : (
                 <>
                   <span>{ctaLabel}</span>
-                  <CrmIcon name='arrow-right' color={'var(--color-primary-400)'} />
+                  <ArrowRight size={20} color={'var(--color-primary-400)'} />
                 </>
               )}
             </CrmButton>

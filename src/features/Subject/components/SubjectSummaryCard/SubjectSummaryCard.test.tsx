@@ -113,7 +113,7 @@ describe('SubjectSummaryCard', () => {
         <Location />
       </>,
     )
-    fireEvent.click(container.querySelector(`.${dropdownStyles.iconWrapper} > div`)!)
+    fireEvent.click(container.querySelector(`.${dropdownStyles.iconWrapper} > svg`)!)
     fireEvent.click(screen.getByText('View Details'))
     expect(screen.getByLabelText('Current location')).toHaveTextContent(
       `/${props.institutionId}/unit/${encodeURIComponent(props.id)}/overview`,

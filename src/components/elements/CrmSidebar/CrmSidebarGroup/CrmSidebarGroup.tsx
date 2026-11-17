@@ -1,9 +1,10 @@
-import { CrmIcon } from '@/components/elements/CrmIcon'
 import type { CrmSidebarGroupConfig } from '@/components/elements/CrmSidebar'
 import styles from '@/components/elements/CrmSidebar/CrmSidebarGroup/CrmSidebarGroup.module.scss'
 import { CrmSidebarItem } from '@/components/elements/CrmSidebar/CrmSidebarItem'
 import { matchSidebarItemPath } from '@/components/elements/CrmSidebar/matchSidebarItemPath'
 import { AnimatePresence, motion, type Transition, type Variants } from 'framer-motion'
+import { ChevronDown, ChevronUp } from 'lucide-react'
+import { DynamicIcon } from 'lucide-react/dynamic'
 import { useState } from 'react'
 import { useLocation } from 'react-router'
 
@@ -68,17 +69,13 @@ export const CrmSidebarGroup: React.FC<CrmSidebarGroupProps> = ({ group }) => {
       >
         <div className={styles.leftContent}>
           <div className={styles.left}>
-            <CrmIcon color='currentColor' name={group.icon} />
+            {group.icon && <DynamicIcon size={20} color='currentColor' name={group.icon} />}
           </div>
           <div className={styles.label}>{group.label}</div>
         </div>
 
         <div className={styles.rightContent}>
-          {!isExpanded ? (
-            <CrmIcon color='currentColor' name={'chevron-down'} />
-          ) : (
-            <CrmIcon color='currentColor' name='chevron-up' />
-          )}
+          {!isExpanded ? <ChevronDown size={20} color='currentColor' /> : <ChevronUp size={20} color='currentColor' />}
         </div>
       </motion.div>
       <AnimatePresence initial={false}>

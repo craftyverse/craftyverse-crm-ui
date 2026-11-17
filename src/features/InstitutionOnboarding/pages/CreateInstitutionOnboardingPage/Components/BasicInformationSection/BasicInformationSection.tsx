@@ -3,8 +3,8 @@ import { FormSection } from '@/features/InstitutionOnboarding/components'
 import styles from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/BasicInformationSection/BasicInformationSection.module.scss'
 import type { CreateInstitutionOnboardingFormValues } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/CreateInstitutionOnboardingForm'
 import { InstitutionOnboardingTypeSelector } from '@/features/InstitutionOnboarding/pages/CreateInstitutionOnboardingPage/Components/InstitutionOnboardingTypeSelector'
-import type { IconName } from '@/IconName'
 import type { CommonTypes } from '@craftyverse/types'
+import type { IconName } from 'lucide-react/dynamic'
 import { type Control, useController } from 'react-hook-form'
 
 interface BasicInformationSectionProps {

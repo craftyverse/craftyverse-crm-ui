@@ -1,6 +1,8 @@
-import type { IconName } from '@/IconName'
-import { CrmIcon, CrmPill } from '@/components/elements'
+import { CrmPill } from '@/components/elements'
 import styles from '@/features/InstitutionOnboarding/pages/CreateFacultiesPage/components/FacultyRow/FacultyRow.module.scss'
+import { Pencil, Trash2 } from 'lucide-react'
+import type { IconName } from 'lucide-react/dynamic'
+import { DynamicIcon } from 'lucide-react/dynamic'
 
 interface FacultyRowProps {
   icon: IconName
@@ -20,7 +22,7 @@ export const FacultyRow: React.FC<FacultyRowProps> = ({ icon, name, code, descri
     <div className={styles.container}>
       <div className={styles.contents}>
         <div className={styles.iconContainer}>
-          <CrmIcon name={icon ?? 'landmark'} size={'medium'} color='var(--color-info-700)' />
+          <DynamicIcon name={icon ?? 'landmark'} size={20} color='var(--color-info-700)' />
         </div>
         <div className={styles.contentInfo}>
           <div className={styles.contentHeading}>
@@ -32,20 +34,8 @@ export const FacultyRow: React.FC<FacultyRowProps> = ({ icon, name, code, descri
         </div>
       </div>
       <div className={styles.actions}>
-        <CrmIcon
-          name='pencil'
-          size='medium'
-          onClick={onEdit}
-          color='var(--color-greyscale-600)'
-          className={styles.actionBtn}
-        />
-        <CrmIcon
-          name='trash'
-          size='medium'
-          onClick={onDelete}
-          color='var(--color-danger-400)'
-          className={styles.actionBtn}
-        />
+        <Pencil size={20} onClick={onEdit} color='var(--color-greyscale-600)' className={styles.actionBtn} />
+        <Trash2 size={20} onClick={onDelete} color='var(--color-danger-400)' className={styles.actionBtn} />
       </div>
     </div>
   )

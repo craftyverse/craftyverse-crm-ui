@@ -1,7 +1,7 @@
-import { CrmIcon } from '@/components'
 import { CrmProgressBar } from '@/components/elements/CrmProgressBar/CrmProgressBar'
 import styles from '@/features/Subject/pages/SubjectOverviewPage/components/SubjectOnboardingStep/SubjectOnboardingStep.module.scss'
 import clsx from 'clsx'
+import { Check, Rocket } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 export type SubjectOnboardingStep = {
@@ -25,7 +25,7 @@ const SubjectOnboardingStepCard: React.FC<SubjectOnboardingStep> = (props) => {
       <div className={styles.cardHeader}>
         {props.done ? (
           <div className={styles.doneIconWrapper}>
-            <CrmIcon name={'check'} color='var(--color-success-900)' size={'medium'} />
+            <Check color='var(--color-success-900)' size={20} />
           </div>
         ) : (
           <div className={clsx(styles.cardIconWrapper, { [styles.recommendedIcon]: props.recomended })}>
@@ -52,7 +52,7 @@ export const SubjectOnboardingSteps: React.FC<SubjectOnboardingStepProps> = ({ s
       <div className={styles.header}>
         <div className={styles.headerTitle}>
           <div className={styles.iconWrapper}>
-            <CrmIcon name='rocket' color='var(--color-primary-400)' />
+            <Rocket size={20} color='var(--color-primary-400)' />
           </div>
           <div className={styles.headerText}>
             <span className={styles.title}>Let's set up your subject</span>

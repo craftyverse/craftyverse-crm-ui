@@ -57,7 +57,7 @@ export const LoginPaper: React.FC<LoginPaperProps> = ({ onSubmit }) => {
       heading={
         <OnboardingPaperHeading
           description='Please enter your details to sign in to your account.'
-          icon='email-primary'
+          icon='mail'
           title='Welcome back'
         />
       }

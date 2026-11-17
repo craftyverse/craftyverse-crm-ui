@@ -1,6 +1,7 @@
-import { CrmIcon, CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements'
+import { CrmStatusBadge, type CrmStatusBadgeType } from '@/components/elements'
 import styles from '@/features/InstitutionDashboard/components/InstitutionSwitcherRow/InstitutionSwitcherRow.module.scss'
 import { capitalise } from '@/utils/capitalise/capitalise'
+import { GraduationCap } from 'lucide-react'
 
 type Location = {
   state?: string
@@ -32,7 +33,7 @@ export const InstitutionSwitcherRow: React.FC<InstitutionSwitcherRowProps> = ({
         <img src={logo} alt={`${name} logo`} className={styles.logo} />
       ) : (
         <div className={styles.headingIcon}>
-          <CrmIcon name='graduation-cap' color='var(--color-primary-400)' />
+          <GraduationCap size={20} color='var(--color-primary-400)' />
         </div>
       )}
       <div className={styles.content}>

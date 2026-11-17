@@ -1,5 +1,4 @@
 import { CrmButton } from '@/components/controls'
-import { CrmIcon } from '@/components/elements'
 import { FormSection } from '@/features/InstitutionOnboarding/components'
 import {
   CreateFacultyModal,
@@ -10,6 +9,7 @@ import { FacultyRow } from '@/features/InstitutionOnboarding/pages/CreateFaculti
 import { useCrmModalManager } from '@/providers/Modal/useCrmModalManager'
 import { useCreateFacultyMutation } from '@/store/api/institution-onboarding/institution-onboarding.api'
 import type { CrmType } from '@craftyverse/types'
+import { FolderOpen, Plus } from 'lucide-react'
 
 interface CreateFacultySectionProps {
   institutionId: string
@@ -21,7 +21,7 @@ const CreateFacultyEmptyState: React.FC<{ onAdd: () => void }> = ({ onAdd }) => 
   return (
     <div className={styles.contents}>
       <div className={styles.iconWrapper}>
-        <CrmIcon name='folder-open' color='var(--color-greyscale-600)' />
+        <FolderOpen size={20} color='var(--color-greyscale-600)' />
       </div>
       <span>No Faculties yet</span>
       <p>Create your first faculty to organise your academic structure.</p>
@@ -33,7 +33,7 @@ const CreateFacultyEmptyState: React.FC<{ onAdd: () => void }> = ({ onAdd }) => 
         className={styles.addFacultyBtn}
         onClick={onAdd}
       >
-        <CrmIcon name='plus' color='var(--color-greyscale-0)' /> Add Faculty
+        <Plus size={20} color='var(--color-greyscale-0)' /> Add Faculty
       </CrmButton>
     </div>
   )
@@ -72,7 +72,7 @@ export const CreateFacultySection: React.FC<CreateFacultySectionProps> = ({
               />
             ))}
             <div className={styles.emptyFacultyRow} onClick={() => handleOpenModal()}>
-              <CrmIcon name={'plus'} size={'medium'} color='var(--color-greyscale-600)' />
+              <Plus size={20} color='var(--color-greyscale-600)' />
               <span>Add Faculty</span>
             </div>
           </>

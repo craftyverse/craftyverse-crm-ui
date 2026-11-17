@@ -37,9 +37,9 @@ const createItems = () => {
 }
 
 const getTrigger = (container: HTMLElement) => {
-  const trigger = container.querySelector(`.${styles.iconWrapper} > div`)
+  const trigger = container.querySelector(`.${styles.iconWrapper} > svg`)
 
-  if (!(trigger instanceof HTMLElement)) throw new Error('Action dropdown trigger was not rendered')
+  if (!(trigger instanceof SVGElement)) throw new Error('Action dropdown trigger was not rendered')
 
   return trigger
 }
@@ -54,7 +54,7 @@ describe('CrmActionDropdown', () => {
     expect(screen.queryByText('Edit faculty')).not.toBeInTheDocument()
   })
 
-  it('opens and closes from the trigger while rendering every item style', () => {
+  it('opens and closes from the trigger while rendering every item style', async () => {
     const { items } = createItems()
     const { container } = renderWithProviders(<CrmActionDropdown align='start' items={items} />)
     const trigger = getTrigger(container)
@@ -70,9 +70,9 @@ describe('CrmActionDropdown', () => {
 
     expect(editItem).toHaveClass(styles.itemWrapper)
     expect(editItem).not.toHaveClass(styles.danger)
-    expect(editItem?.querySelector('svg')).toHaveAttribute('color', 'var(--color-greyscale-900)')
+    await waitFor(() => expect(editItem?.querySelector('svg')).toHaveAttribute('stroke', 'var(--color-greyscale-900)'))
     expect(deleteItem).toHaveClass(styles.itemWrapper, styles.danger)
-    expect(deleteItem?.querySelector('svg')).toHaveAttribute('color', 'var(--color-danger-600)')
+    await waitFor(() => expect(deleteItem?.querySelector('svg')).toHaveAttribute('stroke', 'var(--color-danger-600)'))
     expect(archiveItem?.querySelector('svg')).not.toBeInTheDocument()
 
     fireEvent.click(trigger)

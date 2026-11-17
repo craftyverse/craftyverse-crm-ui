@@ -14,46 +14,30 @@ export type IconName =
   | 'building'
   | 'check'
   | 'chevron-down'
-  | 'chevron-left'
   | 'chevron-right'
   | 'chevron-up'
   | 'clock'
-  | 'dots-vertical'
-  | 'edit'
-  | 'element-plus'
   | 'email-open'
   | 'email-primary'
   | 'eye-off'
   | 'eye'
-  | 'flask'
-  | 'folder-open'
   | 'global'
   | 'graduation-cap'
   | 'landmark'
-  | 'layers'
   | 'layout-grid'
-  | 'log-out'
   | 'map-pin'
-  | 'network'
   | 'pencil-filled'
   | 'pencil'
-  | 'photo'
   | 'plug-connected'
-  | 'plus'
   | 'presentation'
   | 'question-circle-outlined'
   | 'receipt'
   | 'repeat'
-  | 'rocket'
   | 'school'
-  | 'search'
   | 'settings'
-  | 'share'
   | 'shield'
   | 'square-rounded-check'
-  | 'trash'
   | 'user-primary'
-  | 'users'
   | 'x'
 
 export const IconNames: readonly IconName[] = [
@@ -66,45 +50,29 @@ export const IconNames: readonly IconName[] = [
   'building',
   'check',
   'chevron-down',
-  'chevron-left',
   'chevron-right',
   'chevron-up',
   'clock',
-  'dots-vertical',
-  'edit',
-  'element-plus',
   'email-open',
   'email-primary',
   'eye-off',
   'eye',
-  'flask',
-  'folder-open',
   'global',
   'graduation-cap',
   'landmark',
-  'layers',
   'layout-grid',
-  'log-out',
   'map-pin',
-  'network',
   'pencil-filled',
   'pencil',
-  'photo',
   'plug-connected',
-  'plus',
   'presentation',
   'question-circle-outlined',
   'receipt',
   'repeat',
-  'rocket',
   'school',
-  'search',
   'settings',
-  'share',
   'shield',
   'square-rounded-check',
-  'trash',
   'user-primary',
-  'users',
   'x',
 ]

@@ -12,7 +12,7 @@ interface DigitalIdentitySectionProps {
 export const DigitalIdentitySection: React.FC<DigitalIdentitySectionProps> = ({ control }) => {
   return (
     <FormSection
-      icon='global'
+      icon='globe'
       title='Digital Identity'
       subtitle='Website URL and email domain for SSO and staff invitations.'
       badge={<CrmPill title='Optional' type='neutral' />}

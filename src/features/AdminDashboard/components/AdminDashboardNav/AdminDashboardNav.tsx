@@ -21,7 +21,7 @@ export const AdminDashboardNav: React.FC = () => {
             {
               id: 'institutions',
               label: 'Institutions',
-              icon: 'building-with-plant',
+              icon: 'building-2',
               tabIndex: 2,
               type: 'internal',
               requiresRole: ['platform-admin'],
@@ -31,7 +31,7 @@ export const AdminDashboardNav: React.FC = () => {
             {
               id: 'integrations',
               label: 'Integrations',
-              icon: 'plug-connected',
+              icon: 'plug',
               tabIndex: 3,
               type: 'internal',
               requiresRole: ['platform-admin'],
@@ -67,7 +67,7 @@ export const AdminDashboardNav: React.FC = () => {
             {
               id: 'help',
               label: 'Help Center',
-              icon: 'question-circle-outlined',
+              icon: 'circle-help',
               tabIndex: 6,
               type: 'internal',
               requiresRole: ['platform-admin'],
